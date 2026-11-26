@@ -1,0 +1,20 @@
+USER    PID   TT   %CPU STAT PRI     STIME     UTIME COMMAND
+fizzy 69343   ??   90.2 R    31T   0:02.43   3:05.20 /opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u partition_polynomial_research/research.py search --name initial_v2 --nmax 160 --jmin 4 --jmax 40 --seconds 1200 --sturm-n 40 --sturm-stride 20
+USER    PID   TT   %CPU STAT PRI     STIME     UTIME COMMAND
+fizzy 69343   ??   99.1 R    31T   0:02.81   3:47.17 /opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u partition_polynomial_research/research.py search --name initial_v2 --nmax 160 --jmin 4 --jmax 40 --seconds 1200 --sturm-n 40 --sturm-stride 20
+USER    PID   TT   %CPU STAT PRI     STIME     UTIME COMMAND
+fizzy 69343   ??   99.1 R    31T   0:03.56   4:47.31 /opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u partition_polynomial_research/research.py search --name initial_v2 --nmax 160 --jmin 4 --jmax 40 --seconds 1200 --sturm-n 40 --sturm-stride 20
+USER    PID   TT   %CPU STAT PRI     STIME     UTIME COMMAND
+fizzy 69551   ??   97.5 R    31T   0:01.10   0:57.79 /opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u partition_polynomial_research/research.py search --name grid_v3 --nmax 160 --jmin 4 --jmax 40 --seconds 900 --sturm-n 40 --sturm-stride 20 --sturm-max-degree 25
+USER    PID   TT   %CPU STAT PRI     STIME     UTIME COMMAND
+fizzy 69551   ??   98.7 R    31T   0:01.63   1:46.09 /opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u partition_polynomial_research/research.py search --name grid_v3 --nmax 160 --jmin 4 --jmax 40 --seconds 900 --sturm-n 40 --sturm-stride 20 --sturm-max-degree 25
+USER    PID   TT   %CPU STAT PRI     STIME     UTIME COMMAND
+fizzy 69551   ??   99.2 R    31T   0:02.47   2:51.30 /opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u partition_polynomial_research/research.py search --name grid_v3 --nmax 160 --jmin 4 --jmax 40 --seconds 900 --sturm-n 40 --sturm-stride 20 --sturm-max-degree 25
+USER    PID   TT   %CPU STAT PRI     STIME     UTIME COMMAND
+fizzy 69551   ??   97.8 R    31T   0:03.07   3:37.11 /opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u partition_polynomial_research/research.py search --name grid_v3 --nmax 160 --jmin 4 --jmax 40 --seconds 900 --sturm-n 40 --sturm-stride 20 --sturm-max-degree 25
+USER    PID   TT   %CPU STAT PRI     STIME     UTIME COMMAND
+fizzy 69551   ??   96.9 R    31T   0:03.58   4:08.96 /opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u partition_polynomial_research/research.py search --name grid_v3 --nmax 160 --jmin 4 --jmax 40 --seconds 900 --sturm-n 40 --sturm-stride 20 --sturm-max-degree 25
+USER   PID   TT   %CPU STAT PRI     STIME     UTIME COMMAND
+USER    PID   TT   %CPU STAT PRI     STIME     UTIME COMMAND
+fizzy 69770   ??  100.0 R    31T   0:01.03   0:49.96 /opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -u partition_polynomial_research/audit.py partition_polynomial_research/results/grid_v3 --seconds 300 --sturm-through 100
+USER   PID   TT   %CPU STAT PRI     STIME     UTIME COMMAND

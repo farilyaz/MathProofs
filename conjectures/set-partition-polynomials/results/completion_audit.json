@@ -1,0 +1,85 @@
+{
+  "completion_checks": "passed",
+  "grid": {
+    "j_min": 4,
+    "j_max": 40,
+    "n_min": 0,
+    "n_max": 160
+  },
+  "pairs": 5920,
+  "polynomial_parameter_cases": 5957,
+  "vacuous_constant_pairs": 777,
+  "nonconstant_later_polynomials": 5143,
+  "positive_principal_determinants_recorded": 28778,
+  "optional_sturm_skips_n_j": [
+    [
+      120,
+      4
+    ],
+    [
+      140,
+      4
+    ],
+    [
+      160,
+      4
+    ],
+    [
+      140,
+      5
+    ],
+    [
+      160,
+      5
+    ],
+    [
+      160,
+      6
+    ]
+  ],
+  "independently_replayed_nonempty_small_matrices": 336,
+  "independently_replayed_empty_matrices": 587,
+  "timed_wall_seconds_including_final_tests": 681.8365248330775,
+  "timed_cpu_seconds_including_final_tests": 664.0563520000001,
+  "under_1800_second_allowance": true,
+  "single_worker_fraction_of_8_cpus": 0.125,
+  "coverage_n_upper_by_j": {
+    "4": 160,
+    "5": 160,
+    "6": 160,
+    "7": 160,
+    "8": 160,
+    "9": 160,
+    "10": 160,
+    "11": 160,
+    "12": 160,
+    "13": 160,
+    "14": 160,
+    "15": 160,
+    "16": 160,
+    "17": 160,
+    "18": 160,
+    "19": 160,
+    "20": 160,
+    "21": 160,
+    "22": 160,
+    "23": 160,
+    "24": 160,
+    "25": 160,
+    "26": 160,
+    "27": 160,
+    "28": 160,
+    "29": 160,
+    "30": 160,
+    "31": 160,
+    "32": 160,
+    "33": 160,
+    "34": 160,
+    "35": 160,
+    "36": 160,
+    "37": 160,
+    "38": 160,
+    "39": 160,
+    "40": 160
+  }
+}

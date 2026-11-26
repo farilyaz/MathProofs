@@ -1,0 +1,499 @@
+{
+  "status": "passed",
+  "pairs": 20176,
+  "coverage": [
+    {
+      "j": 4,
+      "last_later_index": 16,
+      "minimum_nonempty_minor": 5
+    },
+    {
+      "j": 5,
+      "last_later_index": 20,
+      "minimum_nonempty_minor": 15
+    },
+    {
+      "j": 6,
+      "last_later_index": 24,
+      "minimum_nonempty_minor": 52
+    },
+    {
+      "j": 7,
+      "last_later_index": 28,
+      "minimum_nonempty_minor": 203
+    },
+    {
+      "j": 8,
+      "last_later_index": 32,
+      "minimum_nonempty_minor": 877
+    },
+    {
+      "j": 9,
+      "last_later_index": 36,
+      "minimum_nonempty_minor": 4140
+    },
+    {
+      "j": 10,
+      "last_later_index": 40,
+      "minimum_nonempty_minor": 21147
+    },
+    {
+      "j": 11,
+      "last_later_index": 44,
+      "minimum_nonempty_minor": 115975
+    },
+    {
+      "j": 12,
+      "last_later_index": 48,
+      "minimum_nonempty_minor": 678570
+    },
+    {
+      "j": 13,
+      "last_later_index": 52,
+      "minimum_nonempty_minor": 4213597
+    },
+    {
+      "j": 14,
+      "last_later_index": 56,
+      "minimum_nonempty_minor": 27644437
+    },
+    {
+      "j": 15,
+      "last_later_index": 60,
+      "minimum_nonempty_minor": 190899322
+    },
+    {
+      "j": 16,
+      "last_later_index": 64,
+      "minimum_nonempty_minor": 1382958545
+    },
+    {
+      "j": 17,
+      "last_later_index": 68,
+      "minimum_nonempty_minor": 10480142147
+    },
+    {
+      "j": 18,
+      "last_later_index": 72,
+      "minimum_nonempty_minor": 82864869804
+    },
+    {
+      "j": 19,
+      "last_later_index": 76,
+      "minimum_nonempty_minor": 682076806159
+    },
+    {
+      "j": 20,
+      "last_later_index": 80,
+      "minimum_nonempty_minor": 5832742205057
+    },
+    {
+      "j": 21,
+      "last_later_index": 84,
+      "minimum_nonempty_minor": 51724158235372
+    },
+    {
+      "j": 22,
+      "last_later_index": 88,
+      "minimum_nonempty_minor": 474869816156751
+    },
+    {
+      "j": 23,
+      "last_later_index": 92,
+      "minimum_nonempty_minor": 4506715738447323
+    },
+    {
+      "j": 24,
+      "last_later_index": 96,
+      "minimum_nonempty_minor": 44152005855084346
+    },
+    {
+      "j": 25,
+      "last_later_index": 100,
+      "minimum_nonempty_minor": 445958869294805289
+    },
+    {
+      "j": 26,
+      "last_later_index": 104,
+      "minimum_nonempty_minor": 4638590332229999353
+    },
+    {
+      "j": 27,
+      "last_later_index": 108,
+      "minimum_nonempty_minor": 49631246523618756274
+    },
+    {
+      "j": 28,
+      "last_later_index": 112,
+      "minimum_nonempty_minor": 545717047936059989389
+    },
+    {
+      "j": 29,
+      "last_later_index": 116,
+      "minimum_nonempty_minor": 6160539404599934652455
+    },
+    {
+      "j": 30,
+      "last_later_index": 120,
+      "minimum_nonempty_minor": 71339801938860275191172
+    },
+    {
+      "j": 31,
+      "last_later_index": 124,
+      "minimum_nonempty_minor": 846749014511809332450147
+    },
+    {
+      "j": 32,
+      "last_later_index": 128,
+      "minimum_nonempty_minor": 10293358946226376485095653
+    },
+    {
+      "j": 33,
+      "last_later_index": 132,
+      "minimum_nonempty_minor": 128064670049908713818925644
+    },
+    {
+      "j": 34,
+      "last_later_index": 136,
+      "minimum_nonempty_minor": 1629595892846007606764728147
+    },
+    {
+      "j": 35,
+      "last_later_index": 140,
+      "minimum_nonempty_minor": 21195039388640360462388656799
+    },
+    {
+      "j": 36,
+      "last_later_index": 144,
+      "minimum_nonempty_minor": 281600203019560266563340426570
+    },
+    {
+      "j": 37,
+      "last_later_index": 148,
+      "minimum_nonempty_minor": 3819714729894818339975525681317
+    },
+    {
+      "j": 38,
+      "last_later_index": 152,
+      "minimum_nonempty_minor": 52868366208550447901945575624941
+    },
+    {
+      "j": 39,
+      "last_later_index": 156,
+      "minimum_nonempty_minor": 746289892095625330523099540639146
+    },
+    {
+      "j": 40,
+      "last_later_index": 160,
+      "minimum_nonempty_minor": 10738823330774692832768857986425209
+    },
+    {
+      "j": 41,
+      "last_later_index": 164,
+      "minimum_nonempty_minor": 157450588391204931289324344702531067
+    },
+    {
+      "j": 42,
+      "last_later_index": 168,
+      "minimum_nonempty_minor": 2351152507740617628200694077243788988
+    },
+    {
+      "j": 43,
+      "last_later_index": 172,
+      "minimum_nonempty_minor": 35742549198872617291353508656626642567
+    },
+    {
+      "j": 44,
+      "last_later_index": 176,
+      "minimum_nonempty_minor": 552950118797165484321714693280737767385
+    },
+    {
+      "j": 45,
+      "last_later_index": 180,
+      "minimum_nonempty_minor": 8701963427387055089023600531855797148876
+    },
+    {
+      "j": 46,
+      "last_later_index": 184,
+      "minimum_nonempty_minor": 139258505266263669602347053993654079693415
+    },
+    {
+      "j": 47,
+      "last_later_index": 188,
+      "minimum_nonempty_minor": 2265418219334494002928484444705392276158355
+    },
+    {
+      "j": 48,
+      "last_later_index": 192,
+      "minimum_nonempty_minor": 37450059502461511196505342096431510120174682
+    },
+    {
+      "j": 49,
+      "last_later_index": 196,
+      "minimum_nonempty_minor": 628919796303118415420210454071849537746015761
+    },
+    {
+      "j": 50,
+      "last_later_index": 200,
+      "minimum_nonempty_minor": 10726137154573358400342215518590002633917247281
+    },
+    {
+      "j": 51,
+      "last_later_index": 204,
+      "minimum_nonempty_minor": 185724268771078270438257767181908917499221852770
+    },
+    {
+      "j": 52,
+      "last_later_index": 208,
+      "minimum_nonempty_minor": 3263983870004111524856951830191582524419255819477
+    },
+    {
+      "j": 53,
+      "last_later_index": 212,
+      "minimum_nonempty_minor": 58205338024195872785464627063218599149503972126463
+    },
+    {
+      "j": 54,
+      "last_later_index": 216,
+      "minimum_nonempty_minor": 1052928518014714166107781298021583534928402714242132
+    },
+    {
+      "j": 55,
+      "last_later_index": 220,
+      "minimum_nonempty_minor": 19317287589145618265728950069285503257349832850302011
+    },
+    {
+      "j": 56,
+      "last_later_index": 224,
+      "minimum_nonempty_minor": 359334085968622831041960188598043661065388726959079837
+    },
+    {
+      "j": 57,
+      "last_later_index": 228,
+      "minimum_nonempty_minor": 6775685320645824322581483068371419745979053216268760300
+    },
+    {
+      "j": 58,
+      "last_later_index": 232,
+      "minimum_nonempty_minor": 129482661947506964462616580633806000917491602609372517195
+    },
+    {
+      "j": 59,
+      "last_later_index": 236,
+      "minimum_nonempty_minor": 2507136358984296114560786627437574942253015623445622326263
+    },
+    {
+      "j": 60,
+      "last_later_index": 240,
+      "minimum_nonempty_minor": 49176743336309621659000944152624896853591018248919168867818
+    },
+    {
+      "j": 61,
+      "last_later_index": 244,
+      "minimum_nonempty_minor": 976939307467007552986994066961675455550246347757474482558637
+    },
+    {
+      "j": 62,
+      "last_later_index": 248,
+      "minimum_nonempty_minor": 19652364471547941482114228389322789963345673460673370562378245
+    },
+    {
+      "j": 63,
+      "last_later_index": 252,
+      "minimum_nonempty_minor": 400237304821454786230522819234667544935526963060240082269259738
+    },
+    {
+      "j": 64,
+      "last_later_index": 256,
+      "minimum_nonempty_minor": 8250771700405624889912456724304738028450190134337110943817172961
+    },
+    {
+      "j": 65,
+      "last_later_index": 260,
+      "minimum_nonempty_minor": 172134143357358850934369963665272571125557575184049758045339873395
+    },
+    {
+      "j": 66,
+      "last_later_index": 264,
+      "minimum_nonempty_minor": 3633778785457899322415257682767737441410036994560435982365219287372
+    },
+    {
+      "j": 67,
+      "last_later_index": 268,
+      "minimum_nonempty_minor": 77605907238843669482155930857960017792778059887519278038000759795263
+    },
+    {
+      "j": 68,
+      "last_later_index": 272,
+      "minimum_nonempty_minor": 1676501284301523453367212880854005182365748317589888660477021013719409
+    },
+    {
+      "j": 69,
+      "last_later_index": 276,
+      "minimum_nonempty_minor": 36628224206696135478834640618028539032699174847931909480671725803995436
+    },
+    {
+      "j": 70,
+      "last_later_index": 280,
+      "minimum_nonempty_minor": 809212768387947836336846277707066239391942323998649273771736744420003007
+    },
+    {
+      "j": 71,
+      "last_later_index": 284,
+      "minimum_nonempty_minor": 18075003898340511237556784424498369141305841234468097908227993035088029195
+    },
+    {
+      "j": 72,
+      "last_later_index": 288,
+      "minimum_nonempty_minor": 408130093410464274259945600962134706689859323636922532443365594726056131962
+    },
+    {
+      "j": 73,
+      "last_later_index": 292,
+      "minimum_nonempty_minor": 9314528182092653288251451483527341806516792394674496725578935706029134658745
+    },
+    {
+      "j": 74,
+      "last_later_index": 296,
+      "minimum_nonempty_minor": 214834623568478894452765605511928333367140719361291003997161390043701285425833
+    },
+    {
+      "j": 75,
+      "last_later_index": 300,
+      "minimum_nonempty_minor": 5006908024247925379707076470957722220463116781409659160159536981161298714301202
+    },
+    {
+      "j": 76,
+      "last_later_index": 304,
+      "minimum_nonempty_minor": 117896026920858300966730642538212084059025603061199813571998059942386637656568797
+    },
+    {
+      "j": 77,
+      "last_later_index": 308,
+      "minimum_nonempty_minor": 2804379077740744643020190973126488180455295657360401565474468309847623573788115607
+    },
+    {
+      "j": 78,
+      "last_later_index": 312,
+      "minimum_nonempty_minor": 67379449595254843852699636792665969652321946648374400833740986348378276368807261348
+    },
+    {
+      "j": 79,
+      "last_later_index": 316,
+      "minimum_nonempty_minor": 1635000770532737216633829256032779450518375544542935181844299348876855151241590189395
+    },
+    {
+      "j": 80,
+      "last_later_index": 320,
+      "minimum_nonempty_minor": 40064166844084356404509204005730815621427040237270563024820379702392240194729249115029
+    },
+    {
+      "j": 81,
+      "last_later_index": 324,
+      "minimum_nonempty_minor": 991267988808424794443839434655920239360814764000951599022939879419136287216681744888844
+    },
+    {
+      "j": 82,
+      "last_later_index": 328,
+      "minimum_nonempty_minor": 24761288718465863816962119279306788401954401906692653427329808967315171931611751006838915
+    },
+    {
+      "j": 83,
+      "last_later_index": 332,
+      "minimum_nonempty_minor": 624387454429479848302014120414448006907125370284776661891529899343806658375826740689137423
+    },
+    {
+      "j": 84,
+      "last_later_index": 336,
+      "minimum_nonempty_minor": 15892292813296951899433594303207669496517041849871581501737510069308817348770226226653966474
+    },
+    {
+      "j": 85,
+      "last_later_index": 340,
+      "minimum_nonempty_minor": 408248141291805738980141314733701533991578374164094348787738475995651988600158415299211778933
+    },
+    {
+      "j": 86,
+      "last_later_index": 344,
+      "minimum_nonempty_minor": 10583321873228234424552137744344434100391955309436425797852108559510434249855735357360593574749
+    },
+    {
+      "j": 87,
+      "last_later_index": 348,
+      "minimum_nonempty_minor": 276844443054160876160126038812506987515878490163433019207947986484590126191194780416973565092618
+    },
+    {
+      "j": 88,
+      "last_later_index": 352,
+      "minimum_nonempty_minor": 7306720755827530589639480511232846731775215754200303890190355852772713202556415109429779445622537
+    },
+    {
+      "j": 89,
+      "last_later_index": 356,
+      "minimum_nonempty_minor": 194553897403965647871786295024290690576513032341195649821051001205884166153194143340809062985041067
+    },
+    {
+      "j": 90,
+      "last_later_index": 360,
+      "minimum_nonempty_minor": 5225728505358477773256348249698509144957920836936865715700797250722975706153317517427783066539250012
+    },
+    {
+      "j": 91,
+      "last_later_index": 364,
+      "minimum_nonempty_minor": 141580318123392930464192819123202606981284563291786545804370223525364095085412667328027643050802912567
+    },
+    {
+      "j": 92,
+      "last_later_index": 368,
+      "minimum_nonempty_minor": 3868731362280702160655673912482765098905555785458740412264329844745080937342264610781770223818259614025
+    },
+    {
+      "j": 93,
+      "last_later_index": 372,
+      "minimum_nonempty_minor": 106611797892739782364113678801520610524431974731789913132104301942153476208366519192812848588253648356364
+    },
+    {
+      "j": 94,
+      "last_later_index": 376,
+      "minimum_nonempty_minor": 2962614388531218251190227244935749736828675583113926711461226180042633884248639975904464409686755210349399
+    },
+    {
+      "j": 95,
+      "last_later_index": 380,
+      "minimum_nonempty_minor": 83012043550967281787120476720274991081436431402381752242504514629481800064636673934392827445150961387102019
+    },
+    {
+      "j": 96,
+      "last_later_index": 384,
+      "minimum_nonempty_minor": 2345129936856330144543337656630809098301482271000632150222900693128839447045930834163493232282141300734566042
+    },
+    {
+      "j": 97,
+      "last_later_index": 388,
+      "minimum_nonempty_minor": 66790853422797408533421892496106177820862555650400879850993569405575404871887998514898872210341414631481213729
+    },
+    {
+      "j": 98,
+      "last_later_index": 392,
+      "minimum_nonempty_minor": 1917593350464112616752757157565032460248311804906650215954187246738986739924580790084847891233423398173059771233
+    },
+    {
+      "j": 99,
+      "last_later_index": 396,
+      "minimum_nonempty_minor": 55494677927746340698788238667452126040563242441827634980157203368430358083090722409217101274455481270374885095618
+    },
+    {
+      "j": 100,
+      "last_later_index": 400,
+      "minimum_nonempty_minor": 1618706027446068305855680628161135741330684513088812399898409470089128730792407044351108134019449028191480663320741
+    }
+  ],
+  "source_hashes": {
+    "verify_interlacing_strip.py": "10e90321e2bda4f9dd1d08740e6ff2bb3e0e9583d1450e72012473943ccadc96",
+    "research.py": "4c10037cf9bb87ef3f1225b4222bd6b97c09d1827dc0475cf1cd56501aaaa2fa"
+  },
+  "logical_cpus": 8,
+  "workers": 1,
+  "wall_seconds": 6.189735499967355,
+  "cpu_seconds": 5.852423000000001
+}

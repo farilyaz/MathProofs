@@ -1,0 +1,1 @@
+{"status": "passed", "tests": ["two recurrences agree for j=2..8,n=0..14; direct enumeration for n=0..8", "six published j=4 coefficient rows reproduced", "positive/negative root-order controls and repeated-root fallback", "Bezout coefficients checked symbolically; Bareiss checked against direct determinants"], "sympy": "1.14.0"}
