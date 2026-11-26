@@ -1,12 +1,12 @@
-# Open problems that one finite counterexample could settle
+# Problems that one finite counterexample can settle
 
-Checked: **26 November 2026**. Companion to `OPEN_MATH_PROBLEMS_REFERENCE.md`.
+Originally checked **26 November 2026**. A5 status updated **27 November 2026**. Companion to `OPEN_MATH_PROBLEMS_REFERENCE.md`.
 
 These ten targets fit the requested logic: **one finite, exactly verified object can give a complete negative answer to the stated universal claim**. The search space across all sizes remains infinite. Failure within a finite search range proves only that bounded result.
 
 I would start with **A1, A2, and A4**, then A3. This ranks ease of building an informative search, not the likelihood that the conjecture is false. The first shortlist favors relatively specialized questions. The second contains established, heavily investigated problems and is included for comparison, not as a recommendation to brute-force them.
 
-The cited sources present the included general questions as unresolved; I did not locate a full resolution in the searches made for this file. This is a dated screen, not exhaustive certification of openness. In particular, Vatter's November 2026 survey explicitly retains some historical problem statements despite subsequent developments; its final progress notes were checked as well. None of these entries is certified to have no active researchers. No new counterexample search was run while preparing this reference.
+The original screen treated these questions as open. A5 has since been marked disproved on this shortlist. This is a dated screen, not exhaustive certification of openness. In particular, Vatter's November 2026 survey explicitly retains some historical problem statements despite subsequent developments; its final progress notes were checked as well. None of these entries is certified to have no active researchers. The original screen preceded the computational searches.
 
 ## Shortlist A: better starting points for a small research project
 
@@ -16,7 +16,7 @@ The cited sources present the included general questions as unresolved; I did no
 | A2 | Set-partition polynomial | One nonreal-rooted polynomial or failed interlacing pair | Good recurrence-based search |
 | A3 | Parking-function polynomial | One nonreal-rooted polynomial or failed interlacing pair | Clear target; efficient counting is the challenge |
 | A4 | Integer composition | One nonunimodal rank sequence | Small witness format; highly structured search |
-| A5 | Pair of permutations | One nonunimodal interval rank sequence | Flexible search space; avoid duplicate patterns |
+| A5 | Pair of permutations | One nonunimodal interval rank sequence | **Disproved** · [Replay and search notes](../conjectures/permutation-interval-unimodality/SEARCH_REPORT.md) |
 | A6 | Pattern-avoidance counting sequence | One negative finite Hankel minor | Exact determinant certificate; enumeration can be costly |
 
 ### A1. Excedances of permutations with no short cycles
@@ -68,13 +68,7 @@ A composition is a finite word of positive integers. Write `u<=w` if `u` embeds 
 
 ### A5. Rank-unimodality of permutation-pattern intervals
 
-For permutations `sigma<=pi` in classical pattern containment, count distinct permutations `tau` with `sigma<=tau<=pi` by length. The conjecture asserts that this rank sequence is unimodal. [Vatter, Conjecture 2.2](https://arxiv.org/html/2602.16355v3). A host whose entire pattern downset is nonunimodal would also refute the weaker Conjecture 2.1.
-
-**Search plan, proposed here:** build distinct subpatterns by deleting entries and standardizing, retaining each resulting permutation only once. Vary both interval endpoints. Use permutation symmetries to remove redundant searches, and mutations that change block structure. Search for a valley in the coefficient sequence; unimodality does not require a unique maximum.
-
-**Certificate:** two permutations, the relevant exact rank counts, and independently reproduced containment tests. Counting index subsets instead of distinct resulting patterns would test a different claim.
-
-**Assessment:** more flexible than testing a one-parameter polynomial family, but subpattern storage can grow exponentially. Composition hosts in A4 correspond to layered permutations, so A4 and this entry are related opportunities, not independent conjectures.
+**Disproved.** A public construction has a strict dip at relative ranks 44–46. Our search report reproduces those coefficients and gives a smaller witness of top length 372. The related principal-downset conjecture, which requires an empty lower endpoint, remains separate. [Written counterexample](https://itsdavis.com/solved-conjectures/results/mcnamara-steingrimsson-rank-unimodality/proof/) · [Replay and search notes](../conjectures/permutation-interval-unimodality/SEARCH_REPORT.md)
 
 ### A6. Stieltjes moments from avoiding a single permutation
 

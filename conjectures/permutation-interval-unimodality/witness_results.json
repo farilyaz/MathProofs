@@ -1,0 +1,113 @@
+{
+  "literal_small_interval_controls": 24,
+  "seed": 20261127,
+  "distinct_short_layer_words_searched": 12070,
+  "published_counterexample": {
+    "short_layer_sizes": [
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "long_layer_count": 33,
+    "long_copies_in_top": 1628,
+    "bottom_length": 109051,
+    "top_length": 109118,
+    "relative_ranks": [
+      44,
+      45,
+      46
+    ],
+    "rank_counts": [
+      8598793292661,
+      8598464986146,
+      8599053474845
+    ]
+  },
+  "shortest_in_local_search": {
+    "short_layer_sizes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "long_layer_count": 19,
+    "long_copies_in_top": 9,
+    "bottom_length": 333,
+    "top_length": 372,
+    "relative_ranks": [
+      22,
+      23,
+      24
+    ],
+    "rank_counts": [
+      4779709,
+      4778890,
+      4786406
+    ]
+  },
+  "compact_witness_closed_form": [
+    {
+      "relative_rank": 22,
+      "f_long": 46135,
+      "correction": 4364494,
+      "interval_size": 4779709
+    },
+    {
+      "relative_rank": 23,
+      "f_long": 73440,
+      "correction": 4117930,
+      "interval_size": 4778890
+    },
+    {
+      "relative_rank": 24,
+      "f_long": 113590,
+      "correction": 3764096,
+      "interval_size": 4786406
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "status": "no_counterexample_in_completed_search",
+  "workers": 1,
+  "logical_cpus": 8,
+  "exhaustive_by_alphabet": {
+    "1,2,3": {
+      "7": {
+        "hosts": 2187,
+        "hosts_above_weight_34": 0
+      },
+      "8": {
+        "hosts": 6561,
+        "hosts_above_weight_34": 0
+      },
+      "9": {
+        "hosts": 19683,
+        "hosts_above_weight_34": 0
+      },
+      "10": {
+        "hosts": 59049,
+        "hosts_above_weight_34": 0
+      }
+    },
+    "1,4,10": {
+      "7": {
+        "hosts": 2187,
+        "hosts_above_weight_34": 1030
+      },
+      "8": {
+        "hosts": 6561,
+        "hosts_above_weight_34": 4729
+      },
+      "9": {
+        "hosts": 19683,
+        "hosts_above_weight_34": 16157
+      },
+      "10": {
+        "hosts": 59049,
+        "hosts_above_weight_34": 52551
+      }
+    }
+  },
+  "random_by_family": {
+    "0": {
+      "hosts": 3000,
+      "hosts_above_weight_34": 2998
+    },
+    "1": {
+      "hosts": 3000,
+      "hosts_above_weight_34": 2997
+    },
+    "2": {
+      "hosts": 3000,
+      "hosts_above_weight_34": 2955
+    },
+    "3": {
+      "hosts": 3000,
+      "hosts_above_weight_34": 3000
+    }
+  },
+  "seed": 20261127,
+  "independent_controls": 364,
+  "wall_seconds": 24.39900337503059,
+  "cpu_seconds": 23.249678
+}

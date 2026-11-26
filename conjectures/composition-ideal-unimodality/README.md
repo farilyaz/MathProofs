@@ -2,6 +2,8 @@
 
 Research candidate from the [original shortlist](../../catalog/FINITE_COUNTEREXAMPLE_SHORTLIST.md).
 
+
+See the [exact counterexample search](SEARCH_REPORT.md) for the method, coverage, and reproducible results.
 A composition is a finite word of positive integers. Write `u<=w` if `u` embeds as a subsequence of `w`, with each entry at most its matched entry. Count **distinct words** `u`, not embeddings, by their weight `sum(u_i)`. Is the resulting rank sequence always unimodal? The unrestricted conjecture remains open in [Lizhong Chen's October 2026 revision](https://ssrn.com/abstract=7385218), which proves the case of at most six parts.
 
 **Search plan, proposed here:** start with at least seven parts. Explore alternating small/large entries, asymmetric peaks, and several separated peaks. Use canonical sets of words or a deduplicating automaton. Optimize for a strict drop followed later by a strict rise in the rank sequence. Reduce any candidate by deleting or decreasing entries while retaining failure.

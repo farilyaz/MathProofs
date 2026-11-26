@@ -1,11 +1,9 @@
 # Rank-unimodality of permutation-pattern intervals
 
-Research candidate from the [original shortlist](../../catalog/FINITE_COUNTEREXAMPLE_SHORTLIST.md).
+**Status as of 27 November 2026. Disproved.** The public construction gives a classical pattern interval with a strict rank dip. Its authors report a Lean verification of the actual interval, and our [replay](SEARCH_REPORT.md) reproduces the decisive coefficients using exact integers. [Written disproof](https://itsdavis.com/solved-conjectures/results/mcnamara-steingrimsson-rank-unimodality/proof/) · [Lean scope](https://itsdavis.com/solved-conjectures/results/mcnamara-steingrimsson-rank-unimodality/formalization/)
 
-For permutations `sigma<=pi` in classical pattern containment, count distinct permutations `tau` with `sigma<=tau<=pi` by length. The conjecture asserts that this rank sequence is unimodal. [Vatter, Conjecture 2.2](https://arxiv.org/html/2602.16355v3). A host whose entire pattern downset is nonunimodal would also refute the weaker Conjecture 2.1.
+The problem asks whether for every pair of permutations `bottom <= top`, the counts of distinct patterns in the interval by length form a unimodal sequence. This is McNamara and Steingrímsson's Conjecture 9.4, restated as Vatter's Conjecture 2.2. The published witness has a nonempty lower endpoint, so the principal-downset conjecture remains a separate question. [Vatter, §2](https://arxiv.org/html/2602.16355v3)
 
-**Search plan, proposed here:** build distinct subpatterns by deleting entries and standardizing, retaining each resulting permutation only once. Vary both interval endpoints. Use permutation symmetries to remove redundant searches, and mutations that change block structure. Search for a valley in the coefficient sequence; unimodality does not require a unique maximum.
+Our follow-up search found a counterexample of top length 372 using the same direct-sum construction. The report includes the endpoints and an exact binomial check of the three decisive ranks. [Length-372 counterexample](SEARCH_REPORT.md#replay-and-smaller-counterexample)
 
-**Certificate:** two permutations, the relevant exact rank counts, and independently reproduced containment tests. Counting index subsets instead of distinct resulting patterns would test a different claim.
-
-**Assessment:** more flexible than testing a one-parameter polynomial family, but subpattern storage can grow exponentially. Composition hosts in A4 correspond to layered permutations, so A4 and this entry are related opportunities, not independent conjectures.
+See the [original shortlist](../../catalog/FINITE_COUNTEREXAMPLE_SHORTLIST.md) and our [search report](SEARCH_REPORT.md).

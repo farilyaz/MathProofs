@@ -1,0 +1,68 @@
+{
+  "workers": 1,
+  "logical_cpus": 8,
+  "seed": 20261127,
+  "exhaustive_by_length": {
+    "0": {
+      "hosts": 1,
+      "intervals": 1
+    },
+    "1": {
+      "hosts": 1,
+      "intervals": 2
+    },
+    "2": {
+      "hosts": 2,
+      "intervals": 6
+    },
+    "3": {
+      "hosts": 6,
+      "intervals": 28
+    },
+    "4": {
+      "hosts": 24,
+      "intervals": 178
+    },
+    "5": {
+      "hosts": 120,
+      "intervals": 1474
+    },
+    "6": {
+      "hosts": 720,
+      "intervals": 15224
+    },
+    "7": {
+      "hosts": 5040,
+      "intervals": 189524
+    },
+    "8": {
+      "hosts": 40320,
+      "intervals": 2767428
+    }
+  },
+  "sampled_by_family": {
+    "uniform": {
+      "hosts": 200,
+      "intervals": 12032
+    },
+    "alternating_values": {
+      "hosts": 200,
+      "intervals": 12538
+    },
+    "mixed_monotone_blocks": {
+      "hosts": 200,
+      "intervals": 11269
+    },
+    "shuffled_blocks": {
+      "hosts": 200,
+      "intervals": 12356
+    }
+  },
+  "sample_min_length": 9,
+  "sample_max_length": 16,
+  "sample_bottoms_per_rank": 6,
+  "independent_control_intervals": 1689,
+  "status": "no_counterexample_in_completed_search",
+  "wall_seconds": 49.51543887500884,
+  "cpu_seconds": 44.954806999999995
+}

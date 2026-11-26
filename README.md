@@ -46,7 +46,7 @@ The work proves real-rootedness through degree three, gives a further analytic r
 - [Counting blocks above a size threshold](conjectures/set-partition-polynomials/README.md)
 - [Excedances of parking functions](conjectures/parking-function-excedances/README.md)
 - [Unimodality of composition ideals](conjectures/composition-ideal-unimodality/README.md)
-- [Rank-unimodality of permutation-pattern intervals](conjectures/permutation-interval-unimodality/README.md)
+- [Rank-unimodality of permutation-pattern intervals](conjectures/permutation-interval-unimodality/README.md) (disproved)
 - [Stieltjes moments from avoiding a single permutation](conjectures/stieltjes-pattern-avoidance/README.md)
 - [Erdős–Gyárfás: avoiding all power-of-two cycles](conjectures/erdos-gyarfas-cycles/README.md)
 - [Tuza's triangle packing–covering conjecture](conjectures/tuza-triangle-cover/README.md)
