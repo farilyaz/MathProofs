@@ -59,3 +59,4 @@ The work proves real-rootedness through degree three, gives a further analytic r
 - [Gao–Gu Conjecture 4.12 exact replay](conjectures/gao-gu-4-12/README.md)
 - [Counterexamples to Postnikov's 5-adic Morse link conjecture](conjectures/morse-link-valuations/README.md)
 - [Valuation counterexample shortlist](catalog/VALUATION_COUNTEREXAMPLE_SHORTLIST.md)
+- [36 open problems with exact search routes](catalog/EXACT_SEARCH_SHORTLIST_36.md)
