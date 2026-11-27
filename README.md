@@ -52,3 +52,8 @@ The work proves real-rootedness through degree three, gives a further analytic r
 - [Tuza's triangle packing–covering conjecture](conjectures/tuza-triangle-cover/README.md)
 - [The 1/3–2/3 conjecture for finite posets](conjectures/one-third-two-thirds-posets/README.md)
 - [A new Erdős–Selfridge divisor-function exception — #647](conjectures/erdos-647/README.md)
+
+## Counterexample workflow
+
+- [Search and Lean verification workflow](catalog/COUNTEREXAMPLE_WORKFLOW.md)
+- [Gao–Gu Conjecture 4.12 exact replay](conjectures/gao-gu-4-12/README.md)
