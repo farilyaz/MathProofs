@@ -34,7 +34,8 @@ def checkCycle : Bool := Id.run do
     evenStates := evenStates ++ [state]
     state := scaledStep (scaledStep state)
   return evenStates[8]! == evenStates[2]! &&
-    ([3, 5, 7].map fun i => dot initial evenStates[i]!) == [9, 9, 9]
+    ((List.range 8).map fun i => dot initial evenStates[i]!) ==
+      [11, 18, 18, 9, 18, 9, 18, 9]
 
 theorem finiteTransientCycle : checkCycle = true := by
   native_decide

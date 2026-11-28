@@ -14,7 +14,7 @@ def symmetric_transfer(height_count):
     return transfer
 
 
-def stable_differences():
+def stable_differences(bases=(3, 5, 7), stride=6, terms=4, offset=1):
     modulus = 3**7
     height_count = cutoff(modulus)
     if height_count != 8:
@@ -22,9 +22,9 @@ def stable_differences():
     transfer = symmetric_transfer(height_count)
     unit = [1] + [0] * (height_count - 1)
     output = {}
-    for base in (3, 5, 7):
-        row = [(apply_power(transfer, 4 * modulus + 2 * (base + 6 * j), unit, modulus)[0] - 1)
-               % modulus for j in range(4)]
+    for base in bases:
+        row = [(apply_power(transfer, 4 * modulus + 2 * (base + stride * j), unit, modulus)[0]
+                - offset) % modulus for j in range(terms)]
         differences = []
         while row:
             differences.append(row[0])
@@ -56,8 +56,8 @@ def transient_cycle():
     if states[8] != states[2]:
         raise ArithmeticError("Transient state did not repeat at the certified indices")
     residues = [sum(a * b for a, b in zip(vector, state)) % 27 for state in states[:8]]
-    if residues[3:8:2] != [9, 9, 9]:
-        raise ArithmeticError("Transient residue differs on an odd index")
+    if residues != [11, 18, 18, 9, 18, 9, 18, 9]:
+        raise ArithmeticError("Unexpected transient residue")
     return residues
 
 

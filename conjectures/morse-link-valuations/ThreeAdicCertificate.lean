@@ -31,9 +31,14 @@ def bits (n : Nat) : Nat → List Bool
   | 0 => []
   | fuel + 1 => if n == 0 then [] else (n % 2 == 1) :: bits (n / 2) fuel
 
+def firstCoordinate (exponent : Nat) : Nat :=
+  (powerOn transfer [1, 0, 0, 0, 0, 0, 0, 0] (bits exponent 16))[0]!
+
+def stableValue (n : Nat) : Nat :=
+  firstCoordinate (4 * modulus + 2 * n)
+
 def stableMinusOne (n : Nat) : Nat :=
-  let v := powerOn transfer [1, 0, 0, 0, 0, 0, 0, 0] (bits (4 * modulus + 2 * n) 16)
-  (v[0]! + modulus - 1) % modulus
+  (stableValue n + modulus - 1) % modulus
 
 def differences : Nat → List Nat → List Nat
   | 0, _ => []
@@ -52,6 +57,24 @@ theorem finiteDifferenceTable :
     stableDifferenceRow 7 = [729, 729, 729, 0] := by
   decide
 
+def parityDifferenceRow (a : Nat) : List Nat :=
+  differences 7 ((List.range 7).map fun k => stableValue (a + 2 * k))
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+theorem finiteParityTable :
+    parityDifferenceRow 0 = [1846, 351, 2106, 1944, 1458, 0, 0] ∧
+    parityDifferenceRow 1 = [730, 1782, 1296, 1701, 729, 0, 0] := by
+  decide
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+theorem truncatedPeriodWitness :
+    firstCoordinate (2 * 1) = 1 ∧ firstCoordinate (2 * 163) = 730 := by
+  decide
+
 #print axioms finiteDifferenceTable
+#print axioms finiteParityTable
+#print axioms truncatedPeriodWitness
 
 end MorseLink

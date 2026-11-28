@@ -108,6 +108,8 @@ The odd part of the Bernoulli generating function at $1/4$ is $-t/(4\cosh(t/4))$
 
 Differentiating gives an exact recurrence via $(L-1)'=(1-(L-1)^2)\sum_{j\ge1}4^{j-1}E^+_{2j}y^{j-1}$. The Python replay agrees with exact weighted paths through index 96. The secant-number expression gives a separate route to study the divisibility of $L_n-1$ at the exceptional indices.
 
+The same stable transfer gives the least eventual periods and their exact starting indices. [Period theorem](THREE_ADIC_PERIODS.md)
+
 ## Reproduce
 
 Run from the repository root.
