@@ -1,6 +1,6 @@
 # Gao–Gu Conjecture 4.14 · 3-adic interpolation and residue search
 
-**Status.** The conjecture asks whether the valuation of $L_n-1$ for odd $n\ge3$ is determined by the first nonzero digit and the valuation of $n-\alpha$ for some $\alpha\in\mathbb Z_3$. The computation forces 96 digits. The argument below gives a formula at every depth for a 3-adic limit of the Morse link counts, and compares that limit to the original counts. The remaining case for the original conjecture is an unusually close approximation of $\alpha$ by an odd positive integer. [Gao and Gu, Conjecture 4.14](https://arxiv.org/pdf/1908.03914#page=26)
+**Status.** The conjecture asks whether the valuation of $L_n-1$ for odd $n\ge3$ is determined by the first nonzero digit and the valuation of $n-\alpha$ for some $\alpha\in\mathbb Z_3$. The direct search forces 96 digits. A Newton lift independently reproduces them and computes 2,049 digits in total. The argument below gives a formula at every depth for a 3-adic limit of the Morse link counts, and compares that limit to the original counts. The remaining case for the original conjecture is an unusually close approximation of $\alpha$ by an odd positive integer. [Gao and Gu, Conjecture 4.14](https://arxiv.org/pdf/1908.03914#page=26)
 
 ## Exact search
 
@@ -79,6 +79,35 @@ Every valuation in the 96-level search is below its comparison precision. Conseq
 
 For any proposed root other than $\alpha$, choose two sufficiently large odd integers in distinct valuation shells about $\alpha$ inside the first residue class separating the two roots. By taking the indices large enough for the comparison, their valuations differ, although their distances and leading digits relative to the other proposed root agree. Hence only $\alpha$ can satisfy the full conjecture. For finite $d$, the remaining obstruction is exactly an odd index with $d>2n$, or $d=2n$ with leading digit 2. Each would disagree with sufficiently large odd indices in its same shell and leading-digit class. A possible positive odd integer root itself must also be addressed because its first nonzero digit is undefined. The digit search has yet to settle these all-index cases.
 
+## Faster lifting from a short block of ordinary counts
+
+Write $F(t)=(S_{5+6t}-1)/3^5$ as above. For target precision $K$, let $J=\lceil 2(K+5)/3\rceil$. The same forward-difference coefficient bound $2j$ holds after translation to any integer center $b$, since the transfer formula simply starts at $5+6b$. For $j\ge J$,
+$$
+v_3\!\left(\frac{\Delta^j S_{5+6b}}{3^5 j!}\right)
+\ge 2j-5-v_3(j!)\ge 3j/2-5\ge K.
+$$
+Here $\Delta$ advances the index by six. Thus, writing the binomial basis as falling factorials divided by $j!$, only the first $J$ coefficients of the translated expansion are needed modulo $3^K$. Each retained power coefficient is integral. This follows from the bounds for the original power series at center zero and translation over $\mathbb Z_3$, or directly by expanding its integral power series in the falling factorial basis. For the latter, the integers expressing monomials in falling factorials show that $\Delta^j F(b)$ is divisible by $j!$.
+
+Compute the short window of $J$ consecutive terms at indices $5+6(b+i)$ to precision $R=K+5+v_3((J-1)!)$. Choose $b$ large enough that the transient comparison allows ordinary weighted path counts to replace $S$ throughout the window. The finite differences give a polynomial for $F(b+x)\bmod3^K$. Newton iteration doubles the precision since the derivative is a unit and the Taylor remainder is divisible by the square of the correction. The root starts at $x=2-b\bmod3$.
+
+At $K=2048$, the window is only $1373,1379,\ldots,9581$. The resulting residue for $\alpha=5+6\beta$ is given in [the Newton certificate](three-adic-newton.json). It agrees with all 96 digits from the transfer search. The highest nonzero digit in this prefix is at position 2047. For every $n<3^{2047}$ other than the representative modulo $3^{2047}$, this bounds $v_3(n-\alpha)<2047$. At the representative the valuation is exactly 2047. A small check at indices with $2n<2047$ completes the comparison. Thus the original pattern is proved for **every odd $3\le n<3^{2047}$**.
+
+If two positive integers $n<m$ both satisfy the necessary condition $v_3(n-\alpha)\ge2n$ and $v_3(m-\alpha)\ge2m$, then $3^{2n}$ divides $m-n$. Hence consecutive candidates for an exception are separated by at least $3^{2n}$. This gives a way to organize the remaining search. An all-index proof still needs a bound on how closely positive integers can approximate this particular $\alpha$.
+
+## An independent recurrence from the secant numbers
+
+Let $E^+_{2j}=(2j)![z^{2j}]\sec z$. The ordinary generating function $L(y)=\sum_{n\ge0}L_ny^n$ has the formal identity
+$$
+L(y)=1+\tanh\!\left(\sum_{j\ge1}\frac{4^{j-1}E^+_{2j}}{j}y^j\right).
+$$
+For the derivation, set $y=-1/(64x^2)$ in the Brouncker-type continued fraction recorded by Flajolet. The formal expansion $G(y)$ of $x\{\Gamma(x+1/4)/\Gamma(x+3/4)\}^2$ is the same weighted continued fraction as $L(y)$ with its first weight doubled. Thus $1/G=2/L-1$. The Bernoulli-polynomial expansion of the log gamma ratio gives
+$$
+[x^{-2j}]\log G=-4B_{2j+1}(1/4)/(2j(2j+1)).
+$$
+The odd part of the Bernoulli generating function at $1/4$ is $-t/(4\cosh(t/4))$, which gives $B_{2j+1}(1/4)=-(2j+1)(-1)^j E^+_{2j}/4^{2j+1}$. Substitution proves the identity. [Flajolet's continued fraction](https://wis.kuleuven.be/events/archive/OPSFA/OPSFA10/files/presentations/flajolet.pdf/%40%40download/file/flajolet.pdf#page=26)
+
+Differentiating gives an exact recurrence via $(L-1)'=(1-(L-1)^2)\sum_{j\ge1}4^{j-1}E^+_{2j}y^{j-1}$. The Python replay agrees with exact weighted paths through index 96. The secant-number expression gives a separate route to study the divisibility of $L_n-1$ at the exceptional indices.
+
 ## Reproduce
 
 Run from the repository root.
@@ -86,12 +115,15 @@ Run from the repository root.
 ~~~sh
 PYTHONDONTWRITEBYTECODE=1 python3 conjectures/morse-link-valuations/lift_three_adic.py
 PYTHONDONTWRITEBYTECODE=1 python3 conjectures/morse-link-valuations/three_adic_stable.py
+PYTHONDONTWRITEBYTECODE=1 python3 conjectures/morse-link-valuations/newton_three_adic.py --precision 2048
+PYTHONDONTWRITEBYTECODE=1 python3 conjectures/morse-link-valuations/secant_recurrence.py
 ~~~
 
-Lean 4.19.0 checks the finite-difference table using kernel reduction. The theorem's printed axiom list is empty. The transient cycle and residue probes are checked by the exact Python scripts, and the interpolation and comparison proofs are written above.
+Lean 4.19.0 checks the finite-difference table using kernel reduction. The theorem's printed axiom list is empty. The transient cycle is checked by two calculations. The Python check uses modular matrix powers, and the Lean check applies the sparse transfer directly to vectors. The latter uses `native_decide` and reports `propext` and `Lean.ofReduceBool`. The root lifts are checked by exact Python arithmetic, with the interpolation and comparison proofs written above.
 
 ~~~sh
 lean +leanprover/lean4:v4.19.0 conjectures/morse-link-valuations/ThreeAdicCertificate.lean
+lean +leanprover/lean4:v4.19.0 conjectures/morse-link-valuations/ThreeAdicTransient.lean
 ~~~
 
 [Residue tree data](three-adic-lifts.json) · [Original finite scan and 5-adic result](README.md)
