@@ -1,5 +1,7 @@
 # 36 open problems with exact search routes
 
+[Additional FrontierMath targets #37–46](FRONTIERMATH_SHORTLIST_ADDENDUM.md)
+
 Literature screened **28 November 2026**. Each entry has a finite certificate that could settle the stated question in one direction. The order reflects how quickly we can build a useful search, how much prior coverage we would have to beat, and whether a promising family is available. A quick test can still belong to a hard conjecture. Targeted literature checks found no complete resolution for the scopes listed below. The citations give the original statements, author-maintained statements, and material status updates.
 
 **Where I would start.** Try **#1** because we already have a working search and a forced 3-adic residue. Try **#2** or **#3** for a fresh recurrence-based project. Pick **#5** or **#7** for arithmetic with a certificate small enough to inspect by hand. Each of these can yield a useful bounded result even if the conjecture survives the first search.
