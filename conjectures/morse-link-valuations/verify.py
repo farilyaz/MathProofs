@@ -32,7 +32,7 @@ def path_counts(limit, modulus):
         yield even[0]
 
 
-def continued_fraction_counts(limit, height_count, modulus):
+def continued_fraction_polynomials(height_count, modulus):
     numerator, denominator = [1], [1]
     for h in range(height_count - 2, -1, -1):
         next_denominator = [0] * max(len(denominator), len(numerator) + 1)
@@ -41,6 +41,11 @@ def continued_fraction_counts(limit, height_count, modulus):
             next_denominator[i] = (next_denominator[i] - weight(h) * coefficient) % modulus
         numerator, denominator = denominator, next_denominator
 
+    return numerator, denominator
+
+
+def continued_fraction_counts(limit, height_count, modulus):
+    numerator, denominator = continued_fraction_polynomials(height_count, modulus)
     coefficients = []
     for n in range(limit + 1):
         initial = numerator[n] if n < len(numerator) else 0

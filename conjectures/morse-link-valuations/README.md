@@ -43,3 +43,5 @@ The original manuscript already singled out 785 as the third predicted record in
 For odd $n\ge3$, the conjecture says that $v_3(L_n-1)$ depends only on $v_3(n-\alpha)$ and its first nonzero ternary digit, for some $\alpha\in\mathbb Z_3$. At a node of the ternary residue tree containing $\alpha$, the two child classes away from $\alpha$ must each have constant $v_3(L_n-1)$. So two varying children at any forced node would give a finite disproof. [Gao and Gu, Conjecture 4.14](https://arxiv.org/pdf/1908.03914#page=26)
 
 The optional scan found no contradiction for the 99,999 odd indices from 3 through 199,999 at modulus $3^{24}$. It forces $\alpha\equiv7892\pmod{19683}$ from those data. Inside that forced class all observed children modulo $59049$ have constant valuations. This records a finite constraint on $\alpha$.
+
+The follow-up forced 96 ternary digits and proved a valuation formula for the stable interpolation. [3-adic search and proof](THREE_ADIC.md)
