@@ -10,7 +10,7 @@ $$
 $$
 The pure-periodicity assertion, interpreted even from $n=1$, fails already at $r=7$. In fact $L_1\equiv1$ and $L_{163}\equiv730\pmod{2187}$, although $163-1=2\cdot3^4$.
 
-Postnikov conjectured the period $2\cdot3^{r-3}$ for $r\ge3$. Gao and Gu explicitly state the pure-periodicity interpretation and prove an eventual period dividing that length. The proof here gives minimality of the eventual period and its exact starting index. A targeted search on 28 November 2026 found no earlier reference for these two exact claims. [Postnikov, Conjecture 4.3(1)](https://math.mit.edu/~apost/papers/morse-brief.pdf#page=7) · [Gao and Gu, Conjecture 4.7 and Theorem 4.8](https://arxiv.org/pdf/1908.03914#page=21)
+Postnikov conjectured the period $2\cdot3^{r-3}$ for $r\ge3$. Gao and Gu explicitly state the pure-periodicity interpretation and prove an eventual period dividing that length. The proof here gives minimality of the eventual period and its exact starting index. Vidvuds publicly posted the same least eventual period and the same counterexample to pure periodicity before our recorded GitHub push of this proof. The [priority audit](PRIOR_ART.md) compares those results with the general formula for the first periodic index proved here. [Postnikov, Conjecture 4.3(1)](https://math.mit.edu/~apost/papers/morse-brief.pdf#page=7) · [Gao and Gu, Conjecture 4.7 and Theorem 4.8](https://arxiv.org/pdf/1908.03914#page=21)
 
 ## Stable subsequences
 

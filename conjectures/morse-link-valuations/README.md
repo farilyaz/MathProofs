@@ -36,7 +36,7 @@ python3 conjectures/morse-link-valuations/verify.py --scan-three-adic
 
 The script checks the two matrix congruences with exact integers. A step-by-step weighted-path calculation and an independent coefficient extraction from the finite continued fraction agree at every index through 785. For the latter, $F_{17}(x)=1$ and $F_h(x)=(1-b(h)xF_{h+1}(x))^{-1}$, by splitting an excursion into successive first returns. The coefficient of $x^n$ in $F_0$ counts the restricted paths. The first failure in the checked range $4\le n\le785$ occurs at 785. The calculations were replayed in Python. A Lean formalization has not been run.
 
-The original manuscript already singled out 785 as the third predicted record index from its conjecture and reported checks through 300. It did not state the valuation at 785. The targeted search on 27 November 2026 found no earlier report of this failure or the counterexample progression. Publication priority remains unconfirmed. [Postnikov, Conjecture 4.4 and Theorem 4.5](https://math.mit.edu/~apost/papers/morse-brief.pdf#page=8)
+Postnikov’s manuscript singled out 785 as a predicted record index and reported checks through 300. The public `vidvudsc/maths` repository gives the same witness and progression, along with a Lean formalization. The [priority audit](PRIOR_ART.md) records the private and public GitHub timestamps. [Postnikov, §4](https://math.mit.edu/~apost/papers/morse-brief.pdf#page=7) · [Public proof and certificate](https://github.com/vidvudsc/maths/tree/2a48bf166d34b71f8991eedb55eaa80cb961900e/gao-gu-conjecture-4-13)
 
 ## Related open target · Conjecture 4.14
 
