@@ -79,6 +79,12 @@ The same 12 geometries give a computer-assisted proof for **every skew shape wit
 
 For each geometry the [verifier](verify_three_row_atlas.py) splits every width into $1,2,3,4,$ or at least $5$. The [five-letter certificates](three_row_atlas_k5_signs.json) cover all 9,400 regions. The replay uses 243,012 exact coefficient rows, including exact Sturm counts in the regions consisting of one point. In the other regions the codegree is constant and the mixed forward differences certify alternating numerator signs at ordered rational points for the entire region. Widths marked at least five vary independently without upper bounds.
 
+### All two-row shapes over six through ten letters
+
+Up to translation, a connected two-row shape with two varying boundaries has exactly three runs $((1,2),(0,2),(0,1))$. The middle run is the overlap, and the outer runs are the two overhangs. Straight shapes, their rotations, and disconnected shapes are covered by the existing closure arguments.
+
+The [two-row certificates](two_row_atlas_signs.json) prove real-rootedness for this geometry over every alphabet size from five through ten. For alphabet size $k$, the [verifier](verify_three_row_atlas.py) splits each run width into the choices $1,2,\ldots,k-1,$ or at least $k$ and replays the signs for all $k^3$ regions. Across the six alphabet sizes this covers 2,925 regions and uses 25,991 exact coefficient rows. Together with the existing results for smaller alphabets, this gives real-rootedness for all two-row shapes over at most ten letters.
+
 ## All runs wide at arbitrary relative rates
 
 For a fixed geometry and $n\ge1$, the expansion of each transfer gives
@@ -98,6 +104,7 @@ python3 -B certify_wide_run.py 5,3,2 2,1 5 1
 python3 -B certify_width_geometry.py
 python3 -B verify_three_row_atlas.py --alphabet 4
 python3 -B verify_three_row_atlas.py --alphabet 5
+for k in 5 6 7 8 9 10; do python3 -B verify_three_row_atlas.py --rows 2 --alphabet "$k" || exit; done
 uv run --with python-flint python -B wide_run.py --verify-through 0 --search-through 12 --max-alphabet 8 --flint
 ```
 

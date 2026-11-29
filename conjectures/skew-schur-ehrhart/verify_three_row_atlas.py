@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify all nonstraight three-row skew geometries over four or five letters."""
+"""Verify exact atlases for connected skew shapes with two or three rows."""
 
 import argparse
 import json
@@ -31,12 +31,19 @@ def skew_geometries(rows):
                 yield path
 
 
-def verify(alphabet=4):
-    filename = 'three_row_atlas_signs.json' if alphabet == 4 else 'three_row_atlas_k5_signs.json'
-    path = Path(__file__).with_name(filename)
-    records = json.loads(path.read_text())
+THREE_ROW_FILES = {4: 'three_row_atlas_signs.json', 5: 'three_row_atlas_k5_signs.json'}
+TWO_ROW_ALPHABETS = range(5, 11)
+
+
+def verify(alphabet=4, rows=3):
+    if rows == 2:
+        path = Path(__file__).with_name('two_row_atlas_signs.json')
+        records = json.loads(path.read_text())[str(alphabet)]
+    else:
+        path = Path(__file__).with_name(THREE_ROW_FILES[alphabet])
+        records = json.loads(path.read_text())
     geometries = [tuple(map(tuple, geometry)) for geometry, _ in records]
-    expected = set(skew_geometries(3))
+    expected = set(skew_geometries(rows))
     assert len(geometries) == len(expected) and set(geometries) == expected
     count = evaluations = 0
     for geometry, (_, regions) in zip(geometries, records):
@@ -50,5 +57,10 @@ def verify(alphabet=4):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--alphabet', type=int, choices=(4, 5), default=4)
-    verify(parser.parse_args().alphabet)
+    parser.add_argument('--alphabet', type=int, default=4)
+    parser.add_argument('--rows', type=int, choices=(2, 3), default=3)
+    args = parser.parse_args()
+    supported = TWO_ROW_ALPHABETS if args.rows == 2 else THREE_ROW_FILES
+    if args.alphabet not in supported:
+        parser.error(f'available alphabets for {args.rows} rows: {", ".join(map(str, supported))}')
+    verify(args.alphabet, args.rows)
