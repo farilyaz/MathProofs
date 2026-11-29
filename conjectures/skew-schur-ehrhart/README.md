@@ -331,6 +331,10 @@ Hence $N(N+1)f/f\le\alpha(\alpha-1)-w\alpha(1-\alpha/p)\le0$, since $w\ge2(\alph
 
 The [wide-run notes](WIDE_RUNS.md) derive the leading polynomial in a single width and an exact codegree cutoff for any skew shape. They give verified five-letter examples with unbounded widths, a proof for all shapes with at most three nonempty rows over four letters, and a column-transfer proof of eventual real-rootedness when all runs in a fixed geometry become wide.
 
+## High-dimensional counterexample searches
+
+[Search extensions](SEARCH_EXTENSIONS.md) give exact coefficient tests at either end of the numerator, plus a large-alphabet limit that can transfer a certified obstruction to arbitrarily large finite alphabets.
+
 ## Search results and reproduction
 
 There were 32,078 passing pairs of shape and alphabet in the exact scan of connected nonstraight inputs through outer size 17 and alphabet size 8. The search enumerated all such shapes with nonempty tableau polytopes and normalized the inner partition to end in zero. The extra search at outer sizes 18 through 21 omitted saturated columns and checked another 98,209 instances. No counterexample appeared in those ranges. A separate seeded scan with larger, irregular row lengths and alphabets up to nine passed 1,514 exact checks. The targeted scan for alphabets nine and ten through outer size 13 passed 1,927 exact checks after excluding saturated columns and product cuts. The height-two scan passed 2,814 exact checks through six runs of widths one through four, identifying reversed run sequences. The certified scan for alphabets 11 through 16 and outer size through 12 passed 3,468 checks after excluding saturated columns and forced cuts. Another seeded irregular-shape scan passed 4,592 checks, with alphabets up to 18 and counting dimension at most 75. The scan at outer sizes 22 through 24 and alphabets four through six, after excluding saturated columns and forced cuts, passed 71,372 checks. A further scan at outer sizes four through twelve and alphabets 17 through 24, with the same exclusions, passed 4,624 checks.

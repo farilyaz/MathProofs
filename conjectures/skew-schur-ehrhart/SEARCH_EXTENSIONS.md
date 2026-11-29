@@ -1,0 +1,42 @@
+# High-dimensional counterexample searches
+
+The unrestricted conjecture asks whether the Ehrhart numerator has only real zeros for every skew shape and alphabet. These tests can disprove it using a few coefficients, even when the dimension makes computing the complete numerator expensive. Passing a test gives a necessary condition for real-rootedness. [Conjecture and proved families](README.md)
+
+## Exact coefficients at both ends
+
+Let $d$ be the dimension, $c$ the codegree, $e=d+1-c$, and $E(n)=s_{n\lambda/n\mu}(1^k)$. Let $H(z)$ be the numerator with denominator $(1-z)^{d+1}$. Ehrhart reciprocity gives
+
+$$ z^e H(1/z)=(1-z)^{d+1}\sum_{j\ge0}(-1)^d E(-c-j)z^j. $$
+
+Thus the first few coefficients at either end can be recovered from just a few evaluations of $E$, even if $e$ is very large. To evaluate the counting polynomial at negative integers, use polynomial continuation of the Jacobi–Trudi determinant. In entry $(i,j)$, write $a=\lambda_i-\mu_j$ and $b=j-i$. If $a>0$, the entry agrees for sufficiently large positive $n$ with the polynomial
+
+$$ \frac{(an+b+1)(an+b+2)\cdots(an+b+k-1)}{(k-1)!}. $$
+
+If $a<0$, the matrix entry is eventually zero. If $a=0$, use the constant entry associated with $b$, including zero for $b<0$. These choices give the right determinant on infinitely many nonnegative integers, so the determinant is identically $E(n)$. The codegree can be computed by a binary search from $1$ through $d+1$ using the earliest allowed integer value at each free Gelfand–Tsetlin coordinate. The greedy test is feasible precisely when every earliest value fits below its strict upper bound. [Path formula for codegree](WIDE_RUNS.md#exact-codegree-and-the-stabilization-width)
+
+Suppose a polynomial of degree $e$ with coefficients $a_i$ and $a_0>0$ has only negative real roots. Write it as $a_0\prod_{i=1}^e(1+z\beta_i)$, where $\beta_i>0$. Newton identities recover the moments $p_j=\sum_i\beta_i^j$ from the first coefficients, with $p_0=e$. The ordinary and shifted Hankel matrices with entries $p_{i+j}$ and $p_{i+j+1}$ are positive semidefinite because their quadratic forms are sums of squares with nonnegative weights. The integer implementation instead uses $a_0^j p_j$, the moments of $a_0\beta_i$. A negative principal minor is a finite exact obstruction. Applying the test to the reversed polynomial checks the opposite end of the root distribution.
+
+The [tail search](tail_search.py) agreed with the ordinary numerator and path-codegree implementations in 2,292 cross-checks. The seeded search passed 2,991 shapes using the first seven coefficients at each end, with maximum dimension 910 and alphabets from five through 32. A separate sample of 250 shapes in dimensions 76 through 160 passed complete certified root counts.
+
+## The large-alphabet limit
+
+Fix a skew shape with $S\ge2$ cells, and let the alphabet size $k$ tend to infinity. For each fixed $n$, the coefficient of $k^{nS}$ in $E_k(n)$ is
+
+$$ A_n=\det\left[\frac{1}{(n(\lambda_i-\mu_j)+j-i)!}\right]_{i,j}, $$
+
+where a negative factorial argument gives zero. In the Jacobi–Trudi determinant, every nonzero product uses indices summing to $nS$. Each factor with index $m$ has leading coefficient $1/m!$ as a polynomial in $k$. Equivalently, $A_n$ is the number of standard tableaux of the stretched shape divided by $(nS)!$, by isolating the semistandard tableaux with distinct entries.
+
+The dimension is $O(k)$ at fixed row count. In the expression for $[z^j]H_k(z)$, the contribution from $E_k(j-i)$ has order at most $k^{i+(j-i)S}$, so every $i>0$ disappears after division by $k^{jS}$. Consequently
+
+$$ [z^j]H_k(z/k^S)\longrightarrow A_j. $$
+
+This induces necessary conditions on the entire series $G(z)=\sum_{n\ge0}A_nz^n$. For example, a negative shifted moment minor from the $A_j$ gives counterexamples at every sufficiently large finite alphabet, by continuity of Newton identities and the determinant. The ordinary moment $p_0$ depends on the degree and is omitted in this limit. Alternatively, if a sequence of arbitrarily large alphabets has real-rooted numerators, those scaled polynomials converge uniformly on compact sets. Indeed, the coefficients of each are bounded above by $b_1^j/j!$, where $b_1$ is its bounded scaled linear coefficient. Thus a verified nonreal zero of $G$ would also disprove the original conjecture for all sufficiently large alphabets.
+
+The [alphabet-limit search](alphabet_limit.py) uses exact factorial determinants and shifted moment matrices. It found no obstruction in 1,626 connected shapes through outer size 14 using the first eight coefficients. A useful independent bound for future complex-zero searches is $A_n\le\prod_i (n(\lambda_i-\mu_i))!^{-1}$, obtained by dropping column comparisons on a random ordering of the cells. It gives a geometric bound on the series tail on each fixed disk after a sufficiently large truncation.
+
+## Replay
+
+```sh
+uv run --with python-flint python -B tail_search.py --trials 3000 --flint
+python3 -B alphabet_limit.py --last-size 14 --length 8
+```
