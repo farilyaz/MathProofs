@@ -1,0 +1,90 @@
+# Varying the widths of column runs
+
+A run consists of consecutive columns with identical top and bottom rows. Fix the geometry of all runs and allow the widths to vary over positive integers. Let $E_{\mathbf W}(n)$ be the number of semistandard tableaux after horizontal stretch by $n$, and let $H_{\mathbf W}(z)$ be its Ehrhart numerator. The dimension $d$ depends only on the order and equalities of the marked boundaries, so it is constant for positive widths. [Dimension and the conjecture](README.md)
+
+## Leading coefficient in one width
+
+For a height-$h$ run over $[k]$, its possible fillings are the $h$-element increasing tuples, ordered by coordinatewise comparison. Let $S$ be the strict-order matrix on these tuples. The transfer for a run of length $N$ is
+
+$$ (I+S)^{N-1}=\sum_{j=0}^{r}\binom{N-1}{j}S^j,\qquad r=h(k-h). $$
+
+Indeed, the excess of the entry sum over its minimum is a rank function. Its range is $0$ through $r$, and maximal chains increase it by one at every step. The only nonzero entry of $S^r$ goes from the minimum tuple $(1,\ldots,h)$ to the maximum tuple $(k-h+1,\ldots,k)$. When $r=0$ there is just one tuple. The coefficient of $N^r$ in its transfer entry is
+
+$$ C^{-1},\qquad C=\prod_{i=1}^{h}\prod_{j=1}^{k-h}(i+j-1). $$
+
+This follows by taking the leading coefficient of the rectangular count $\prod_{i,j}(N+i+j-1)/(i+j-1)$, since summing every transfer entry has the same leading coefficient as the minimum-to-maximum entry.
+
+For a selected run of width $W$, let $L(n)$ count the stretched segment to its left with the minimum tuple as its fixed right neighbor. Let $R(n)$ count the right segment with the maximum tuple as its fixed left neighbor. The interfaces constrain only shared rows. With $N=nW$, the highest coefficient is therefore
+
+$$ [W^r]E_W(n)=\frac{n^r}{C}L(n)R(n). $$
+
+The formula includes $n=0$ with the empty-tableau convention. At every positive $n$ the minimum tableau on the left and the maximum tableau on the right show $L(n),R(n)>0$. Thus the degree in $W$ is exactly $r$ when $n>0$. This proves that $C W^{-r}H_W(z)$ tends coefficientwise to the numerator formed from $n^r L(n)R(n)$ using denominator $(1-z)^{d+1}$. The [independent verifier](wide_run.py) checks this leading coefficient by taking $r$ finite differences of Jacobi–Trudi evaluations in $W$.
+
+If the limit polynomial has a nonreal zero, then $H_W$ does as well for every sufficiently large $W$. One can take a closed disk around a nonreal root with no real points in the disk and no root on its boundary, then use coefficientwise convergence and Rouché's theorem. The search doubles $W$ to find a finite witness and replays any witness by both tableau-counting methods. A real-rooted limit with simple roots also gives eventual real-rootedness when the numerator degrees agree. The next section gives the exact cutoff for degree agreement.
+
+## Exact codegree and the stabilization width
+
+The codegree is the first positive integer stretch with a relative-interior lattice point. Use the propagated lower and upper marks $L_v,U_v$ of the [skew Gelfand–Tsetlin array](README.md#reduction-for-larger-shapes). Remove all the fixed coordinates. The remaining inequalities are the box bounds and the order edges between free coordinates. A free-to-fixed comparison is absorbed in a propagated bound. Along a directed edge $u\to v$, the coordinate of $u$ is at most the coordinate of $v$.
+
+For a directed path from $u$ to $v$ of length $\ell$, including a path of length zero, a relative-interior lattice point at stretch $n$ requires
+
+$$ n(U_v-L_u)\ge \ell+2. $$
+
+The two additional units give strictness at the lower and upper bounds. Conversely, process the vertices in topological order and assign to $v$ the maximum of $nL_u+1+\ell$ over paths from $u$ to $v$. This satisfies each strict order edge and every strict lower bound. The path inequalities ensure it satisfies the strict upper bounds. All the strict inequalities used here can be satisfied over the reals at stretch one by perturbing the midpoints of the free bounds in a linear extension. Thus they describe the relative interior. The [codegree verifier](codegree.py) computes
+
+$$ c=\max\left(1,\max_{u\rightsquigarrow v}\left\lceil\frac{\ell(u,v)+2}{U_v-L_u}\right\rceil\right). $$
+
+Here $\ell(u,v)$ is the longest path. By Ehrhart reciprocity, $\deg H=d+1-c$. The graph remains the same for all positive widths. Each denominator $U_v-L_u$ is the sum of the run widths between its marks. When one run varies, the denominators spanning that run become $g+W$ for a fixed integer $g\ge0$. The other paths fix the eventual codegree $c_\infty$. The first positive width attaining it is
+
+$$ W_*=\max\left(1,\max_{\text{paths spanning the widened run}}
+\left\{\left\lceil\frac{\ell+2}{c_\infty}\right\rceil-g\right\}\right). $$
+
+To check that the limit numerator has the eventual degree, use reciprocity at each fixed positive $n$. If $n<c_\infty$, then $E_W(-n)$ is zero at every large $W$, so its leading coefficient in $W$ is zero. At $n=c_\infty$, start with an interior lattice array at one width attaining this codegree. Delete the free coordinates whose intervals span the selected gap and retain all coordinates below it. Translate the retained coordinates above it by the growth of the gap. The deleted coordinates can be put at distinct interior lattice positions in the gap, respecting a linear extension. Comparisons between different groups automatically go in the appropriate direction by monotonicity of propagated bounds. There are $r$ deleted coordinates. At a column with occupied rows $p+1,\ldots,p+h$, they are the positions $(i,j)$ with $p<j\le p+h$ and $j-p\le i<j-p+k-h$. Thus the number of interior lattice points grows at least on the order of $W^r$, and the leading coefficient at $n=c_\infty$ is nonzero. The degree of the limit numerator is therefore $d+1-c_\infty$ as well.
+
+## Certifying all widths by forward differences
+
+Suppose the limit numerator has $e$ simple real roots. Pick $e-1$ separating rational points and use the signs at positive and negative infinity, which depend only on the stable degree and positive leading coefficient. For each separating point $x$, let $\sigma$ be the sign of the limit there. The signed evaluation $\sigma H_W(x)$ is a polynomial in $W$ of degree at most $r$. At any integer $W_0\ge W_*$ all of its coefficients in the Newton basis $\binom{W-W_0}{j}$ are recovered from $r+1$ integer widths. If the constant coefficient is positive and the others are nonnegative, the sign holds for every $W\ge W_0$. Such a check eventually succeeds because this signed polynomial has positive leading coefficient, as does each of its nonzero forward differences. The alternating signs certify one real root per interval. Only widths below $W_0$ need separate Sturm counts. The [certificate program](certify_wide_run.py) performs all of these checks exactly.
+
+For example, over five letters take
+
+$$\lambda=(w+4,w+2,w+1),\qquad \mu=(w+1,1,0).$$
+
+Here $d=12$, $r=6$, and the codegree is two from $w=2$. The sign certificate starts at $w=2$ using the points
+
+$$-574,\ -35,\ -8,\ -3,\ -1,\ -\tfrac12,\ -\tfrac14,\ -\tfrac1{16},\ -\tfrac1{64},\ -\tfrac1{1024}.$$
+
+The remaining width $w=1$ passes an exact Sturm count. This proves the conjecture for every positive $w$ in this family.
+
+### A complete four-width geometry
+
+The transfer product is polynomial in the widths separately, with degree at most $h_i(k-h_i)$ in width $i$. Mixed forward differences at the starting corner of a box are the coefficients in a product of Newton bases. If the signed constant is positive and all mixed coefficients are nonnegative at each separating point, the sign holds throughout the integer box above that corner. The path formula certifies constant numerator degree there by checking that the codegree at the corner already equals the maximum from paths whose denominators depend only on fixed widths.
+
+Over five letters take
+
+$$\lambda=(a+b+c+e,a+b+c,a+b),\qquad \mu=(a+b,a,0),$$
+
+with all four parameters independent positive integers. These parameters are the widths of the four runs, of respective heights $1,2,2,1$. The dimension is twelve. Partition each width into the four choices $1,2,3,$ or at least $4$. This gives 256 disjoint regions covering all positive values of the four widths. The 81 regions consisting of one point are checked by Sturm. In each of the other 175 regions, the verifier computes the degree from the path formula and checks alternating signed mixed differences at the rational points listed for that region. Each varying height-one run requires five evaluations along its axis, and each varying height-two run requires seven. Across all regions this uses 6,400 distinct exact coefficient rows. The points were found numerically and are checked with integer arithmetic on replay. [Exact verifier](certify_width_geometry.py) · [Separating points](width_geometry_signs.json)
+
+This proves real-rootedness for the entire four-parameter geometry, including cases in which some widths are fixed at one and others grow at different rates. Setting $b=c=1$ gives the two-parameter subfamily $(a+e+2,a+2,a+1)/(a+1,a,0)$.
+
+## All runs wide at arbitrary relative rates
+
+For a fixed geometry and $n\ge1$, the expansion of each transfer gives
+
+$$E_{\mathbf W}(n)=\sum_{\mathbf j} c_{\mathbf j}\prod_i \binom{nW_i-1}{j_i},\qquad c_{\mathbf j}\ge0.$$
+
+Here $c_{\mathbf j}$ counts the compatible choices of chains of $j_i+1$ distinct column fillings in the runs, before choosing their jump locations. Every supported $\mathbf j$ is coordinatewise dominated by a supported $\mathbf t$ with $\sum_i t_i=d$. To see this, realize any supported collection by choosing sufficiently large run widths and placing the jumps at distinct interior cut positions. A jump corresponds to at least one free array coordinate at that cut. Perturb the array towards a generic relative-interior point, so distinct free coordinates become different from one another and from the marks. A sufficiently small perturbation keeps at least one coordinate for each old jump in the same run. Every free coordinate now supplies a distinct jump. The perturbation can be rational, and clearing denominators produces an integer tableau at a suitable stretch with exactly these jump counts. Consequently the coordinatewise-maximal support is entirely in total degree $d$.
+
+Let $V(\mathbf W)=\sum_{|\mathbf j|=d}c_{\mathbf j}\prod_i W_i^{j_i}/j_i!$. For fixed $n\ge1$, each lower-degree monomial is eventually negligible relative to a dominating degree-$d$ term as $\min_i W_i\to\infty$, even at unequal growth rates. Every top-degree binomial product divided by its leading monomial approaches $n^d$ uniformly in the relative widths. Therefore $E_{\mathbf W}(n)/V(\mathbf W)\to n^d$. Taking the finite differences for $H_{\mathbf W}/V$ yields convergence to $z A_d(z)$, with $A_d$ the Eulerian polynomial on $d$ letters. Its $d$ roots are simple and real when $d>0$. The eventual numerator degree is $d$ from the nonzero leading coefficient of the limit, so all sufficiently wide shapes in this geometry have real-rooted numerators. This recovers the qualitative large-width conclusion in this setting via the support of the column transfer. [Large width for lattice polytopes](https://arxiv.org/abs/2608.03635)
+
+## Replay
+
+```sh
+python3 -B wide_run.py --verify-through 8
+python3 -B codegree.py --verify-through 9
+python3 -B certify_wide_run.py 5,3,2 2,1 5 1
+python3 -B certify_width_geometry.py
+uv run --with python-flint python -B wide_run.py --verify-through 0 --search-through 12 --max-alphabet 8 --flint
+```
+
+The leading-coefficient check matched 2,205 determinant comparisons. The codegree check matched 534 numerator degrees, 1,267 width cutoffs, and 460 minimality checks. The last command checked 7,759 limit numerators for connected skew inputs through outer size 12 and alphabets up to eight, excluding saturated columns. Every tested limit had only real roots. The full conjecture remains open.

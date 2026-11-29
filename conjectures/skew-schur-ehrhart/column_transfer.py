@@ -29,17 +29,25 @@ def add_run(incoming, fillings, length):
     return contribution
 
 
-def count_by_columns(outer, inner, alphabet, stretch):
+def count_column_runs(runs, alphabet, stretch, *, before=(0, ()), after=(0, ())):
+    """Count one segment with optional fixed neighboring column fillings."""
     if stretch == 0:
         return 1
-    previous_fillings, previous_counts, previous_top = [()], [1], 0
-    for top, bottom, width in column_runs(outer, inner):
+    previous_top, first = before
+    previous_fillings, previous_counts = [first], [1]
+    for top, bottom, width in runs:
         fillings = list(combinations(range(1, alphabet + 1), bottom - top))
         incoming = [sum(count for left, count in zip(previous_fillings, previous_counts)
                         if precedes(left, right, previous_top, top)) for right in fillings]
         previous_counts = add_run(incoming, fillings, stretch * width)
         previous_fillings, previous_top = fillings, top
-    return sum(previous_counts)
+    next_top, next_filling = after
+    return sum(count for filling, count in zip(previous_fillings, previous_counts)
+               if precedes(filling, next_filling, previous_top, next_top))
+
+
+def count_by_columns(outer, inner, alphabet, stretch):
+    return count_column_runs(column_runs(outer, inner), alphabet, stretch)
 
 
 def count_height_two_strip(widths, alphabet, stretch):

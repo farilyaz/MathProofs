@@ -35,19 +35,17 @@ def tableau_count(outer, inner, alphabet, stretch):
     return determinant([[entry(i, j) for j in rows] for i in rows])
 
 
+def coordinate_bounds(outer, inner, alphabet, level, row):
+    offset = row + alphabet - level
+    lower = max(inner[row], outer[offset] if offset < len(outer) else 0)
+    upper = min(outer[row], inner[row - level]) if row >= level else outer[row]
+    return lower, upper
+
+
 def dimension(outer, inner, alphabet):
-    def lower(level, row):
-        offset = row + alphabet - level
-        return max(inner[row], outer[offset] if offset < len(outer) else 0)
-
-    def upper(level, row):
-        return min(outer[row], inner[row - level]) if row >= level else outer[row]
-
-    return sum(
-        lower(level, row) < upper(level, row)
-        for level in range(1, alphabet)
-        for row in range(len(outer))
-    )
+    bounds = (coordinate_bounds(outer, inner, alphabet, level, row)
+              for level in range(1, alphabet) for row in range(len(outer)))
+    return sum(lower < upper for lower, upper in bounds)
 
 
 def numerator(outer, inner, alphabet):
