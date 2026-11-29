@@ -2,6 +2,10 @@
 
 Mathematics research notes, partial proofs, counterexample search plans, and reproducible computations.
 
+## Skew Schur Ehrhart polynomials
+
+The conjecture is proved for every skew shape with at most three letters and for several infinite families with larger alphabets. The unrestricted conjecture remains open. [Proofs, search results, and reproduction instructions](conjectures/skew-schur-ehrhart/README.md)
+
 ## Set-partition polynomials
 
 The work proves real-rootedness through degree three, gives a further analytic range, and proves consecutive interlacing in additional parameter ranges. The full conjecture remains open.
@@ -60,3 +64,4 @@ The work proves real-rootedness through degree three, gives a further analytic r
 - [Counterexamples to Postnikov's 5-adic Morse link conjecture](conjectures/morse-link-valuations/README.md)
 - [Valuation counterexample shortlist](catalog/VALUATION_COUNTEREXAMPLE_SHORTLIST.md)
 - [36 open problems with exact search routes](catalog/EXACT_SEARCH_SHORTLIST_36.md)
+- [Priority-screened research targets](catalog/PRIORITY_SCREENED_TARGETS.md)
