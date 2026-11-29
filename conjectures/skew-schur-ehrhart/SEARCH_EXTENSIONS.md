@@ -32,11 +32,22 @@ $$ [z^j]H_k(z/k^S)\longrightarrow A_j. $$
 
 This induces necessary conditions on the entire series $G(z)=\sum_{n\ge0}A_nz^n$. For example, a negative shifted moment minor from the $A_j$ gives counterexamples at every sufficiently large finite alphabet, by continuity of Newton identities and the determinant. The ordinary moment $p_0$ depends on the degree and is omitted in this limit. Alternatively, if a sequence of arbitrarily large alphabets has real-rooted numerators, those scaled polynomials converge uniformly on compact sets. Indeed, the coefficients of each are bounded above by $b_1^j/j!$, where $b_1$ is its bounded scaled linear coefficient. Thus a verified nonreal zero of $G$ would also disprove the original conjecture for all sufficiently large alphabets.
 
-The [alphabet-limit search](alphabet_limit.py) uses exact factorial determinants and shifted moment matrices. It found no obstruction in 1,626 connected shapes through outer size 14 using the first eight coefficients. A useful independent bound for future complex-zero searches is $A_n\le\prod_i (n(\lambda_i-\mu_i))!^{-1}$, obtained by dropping column comparisons on a random ordering of the cells. It gives a geometric bound on the series tail on each fixed disk after a sufficiently large truncation.
+The [alphabet-limit search](alphabet_limit.py) uses exact factorial determinants and shifted moment matrices. It found no obstruction in 1,626 connected shapes through outer size 14 using the first eight coefficients, or in 600 seeded irregular shapes. A useful independent bound for future complex-zero searches is $A_n\le\prod_i (n(\lambda_i-\mu_i))!^{-1}$, obtained by dropping column comparisons on a random ordering of the cells. It gives a geometric bound on the series tail on each fixed disk after a sufficiently large truncation.
+
+## Shifted Jensen polynomials
+
+Write $\gamma_j=j!A_j$. A second exact obstruction is a nonreal root of any shifted Jensen polynomial
+
+$$ J_{m,s}(z)=\sum_{j=0}^m \binom{m}{j}\gamma_{s+j}z^j. $$
+
+To see the necessity, let $F$ be a finite scaled numerator with only negative real roots. Its nonzero derivative $F^{(s)}(t)$ factors as a positive constant times products of $(1+\beta t)$ with $\beta>0$. Acting on $x^m$ by $F^{(s)}(D)$ gives a real-rooted polynomial because each operator $1+\beta D$ preserves real-rootedness by interlacing with the derivative. Reversing the resulting polynomial gives $J_{m,s}$ for the coefficients of $F$. Coefficientwise convergence gives the stated limiting necessity. A nonreal root in the limit therefore rules out real-rooted numerators for all sufficiently large alphabets, just as a negative moment minor does.
+
+Exact Sturm counts verified the largest available Jensen degree for every shift with degree at least two, using coefficients $A_0$ through $A_9$ for each of the 1,626 shapes through outer size 14. Every polynomial tested had all roots real.
 
 ## Replay
 
 ```sh
 uv run --with python-flint python -B tail_search.py --trials 3000 --flint
-python3 -B alphabet_limit.py --last-size 14 --length 8
+python3 -B alphabet_limit.py --last-size 14 --length 8 --random-cases 600
+python3 -B alphabet_limit.py --last-size 14 --length 10 --jensen
 ```
