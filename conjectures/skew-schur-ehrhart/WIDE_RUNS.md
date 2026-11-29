@@ -67,6 +67,12 @@ with all four parameters independent positive integers. These parameters are the
 
 This proves real-rootedness for the entire four-parameter geometry, including cases in which some widths are fixed at one and others grow at different rates. Setting $b=c=1$ gives the two-parameter subfamily $(a+e+2,a+2,a+1)/(a+1,a,0)$.
 
+### All three-row shapes over four letters
+
+The same method gives a computer-assisted proof for **every skew shape with at most three nonempty rows over four letters**. Two-row shapes were already proved by the symbolic Bézout certificate. Disconnected components can be handled separately by the product closure. For a connected shape with three rows, translate the diagram so that its lowest row begins in column one. In its sequence of distinct column geometries $(p_i,b_i)$, the first bottom is three, the last top is zero, and both coordinates are nonincreasing. Adjacent runs share a row, so $p_i<b_{i+1}$. Conversely, any finite sequence satisfying these conditions, with $0\le p_i<b_i\le3$, produces a connected three-row skew shape for any positive run widths. Either constant boundary gives a straight shape or its rotation, covered by Brenti's criterion. Rotation reverses the run order and replaces each $(p,b)$ by $(3-b,3-p)$, preserving the tableau counts by also reversing the alphabet. [Straight-shape criterion](https://doi.org/10.1090/memo/0413) · [Product closure](https://www.sciencedirect.com/science/article/pii/0022247X9290261B)
+
+The [atlas verifier](verify_three_row_atlas.py) enumerates the 12 remaining geometries up to rotation and checks that the [certificate data](three_row_atlas_signs.json) cover each exactly once. It splits every width into $1,2,3,$ or at least $4$, computes the stable numerator degree from the path formula in every nontrivial region, and replays all root signs there using integer arithmetic. The 3,408 regions use 58,199 exact coefficient rows. Each varying width is unrestricted above its region cutoff.
+
 ## All runs wide at arbitrary relative rates
 
 For a fixed geometry and $n\ge1$, the expansion of each transfer gives
@@ -84,7 +90,8 @@ python3 -B wide_run.py --verify-through 8
 python3 -B codegree.py --verify-through 9
 python3 -B certify_wide_run.py 5,3,2 2,1 5 1
 python3 -B certify_width_geometry.py
+python3 -B verify_three_row_atlas.py
 uv run --with python-flint python -B wide_run.py --verify-through 0 --search-through 12 --max-alphabet 8 --flint
 ```
 
-The leading-coefficient check matched 2,205 determinant comparisons. The codegree check matched 534 numerator degrees, 1,267 width cutoffs, and 460 minimality checks. The last command checked 7,759 limit numerators for connected skew inputs through outer size 12 and alphabets up to eight, excluding saturated columns. Every tested limit had only real roots. The full conjecture remains open.
+The leading-coefficient check matched 2,205 determinant comparisons. The codegree check matched 534 numerator degrees, 1,267 width cutoffs, and 460 minimality checks. The last command checked 7,759 limit numerators for connected skew inputs through outer size 12 and alphabets up to eight, excluding saturated columns. Every tested limit had only real roots. A separate exact check found real-rooted first width differences at the degree cutoff in 4,271 cases through outer size 12 and alphabet size six. Adjacent width numerators at the cutoff interlaced in all 461 checked cases through outer size nine and alphabet size five. These checks leave the general adjacent-width statement open. The full conjecture remains open.

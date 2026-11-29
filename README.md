@@ -4,7 +4,7 @@ Mathematics research notes, partial proofs, counterexample search plans, and rep
 
 ## Skew Schur Ehrhart polynomials
 
-The conjecture is proved for every skew shape with at most three letters and for several infinite families with larger alphabets. The unrestricted conjecture remains open. [Proofs, search results, and reproduction instructions](conjectures/skew-schur-ehrhart/README.md)
+The conjecture is proved for every skew shape with at most three letters, every shape with at most three nonempty rows over four letters, and several other infinite families. The unrestricted conjecture remains open. [Proofs, search results, and reproduction instructions](conjectures/skew-schur-ehrhart/README.md)
 
 ## Set-partition polynomials
 
