@@ -31,7 +31,11 @@ def skew_geometries(rows):
                 yield path
 
 
-THREE_ROW_FILES = {4: 'three_row_atlas_signs.json', 5: 'three_row_atlas_k5_signs.json'}
+THREE_ROW_FILES = {
+    4: 'three_row_atlas_signs.json',
+    5: 'three_row_atlas_k5_signs.json',
+    6: 'three_row_atlas_k6_signs.json',
+}
 TWO_ROW_ALPHABETS = range(5, 11)
 
 

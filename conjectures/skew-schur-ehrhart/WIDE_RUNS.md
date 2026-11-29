@@ -79,6 +79,10 @@ The same 12 geometries give a computer-assisted proof for **every skew shape wit
 
 For each geometry the [verifier](verify_three_row_atlas.py) splits every width into $1,2,3,4,$ or at least $5$. The [five-letter certificates](three_row_atlas_k5_signs.json) cover all 9,400 regions. The replay uses 243,012 exact coefficient rows, including exact Sturm counts in the regions consisting of one point. In the other regions the codegree is constant and the mixed forward differences certify alternating numerator signs at ordered rational points for the entire region. Widths marked at least five vary independently without upper bounds.
 
+### All three-row shapes over six letters
+
+The [six-letter certificates](three_row_atlas_k6_signs.json) use the same 12 geometries. They partition each width into $1,2,3,4,5,$ or at least $6$, for a total of 21,852 regions and 733,371 exact coefficient rows. The same integer sign checks and Sturm counts prove real-rootedness with no upper bound on any width. The two-row certificates below cover shapes and components with fewer than three rows.
+
 ### All two-row shapes over six through ten letters
 
 Up to translation, a connected two-row shape with two varying boundaries has exactly three runs $((1,2),(0,2),(0,1))$. The middle run is the overlap, and the outer runs are the two overhangs. Straight shapes, their rotations, and disconnected shapes are covered by the existing closure arguments.
@@ -104,6 +108,7 @@ python3 -B certify_wide_run.py 5,3,2 2,1 5 1
 python3 -B certify_width_geometry.py
 python3 -B verify_three_row_atlas.py --alphabet 4
 python3 -B verify_three_row_atlas.py --alphabet 5
+python3 -B verify_three_row_atlas.py --alphabet 6
 for k in 5 6 7 8 9 10; do python3 -B verify_three_row_atlas.py --rows 2 --alphabet "$k" || exit; done
 uv run --with python-flint python -B wide_run.py --verify-through 0 --search-through 12 --max-alphabet 8 --flint
 ```
