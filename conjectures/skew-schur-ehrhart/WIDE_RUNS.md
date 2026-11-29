@@ -73,6 +73,12 @@ The same method gives a computer-assisted proof for **every skew shape with at m
 
 The [atlas verifier](verify_three_row_atlas.py) enumerates the 12 remaining geometries up to rotation and checks that the [certificate data](three_row_atlas_signs.json) cover each exactly once. It splits every width into $1,2,3,$ or at least $4$, computes the stable numerator degree from the path formula in every nontrivial region, and replays all root signs there using integer arithmetic. The 3,408 regions use 58,199 exact coefficient rows. Each varying width is unrestricted above its region cutoff.
 
+### All three-row shapes over five letters
+
+The same 12 geometries give a computer-assisted proof for **every skew shape with at most three nonempty rows over five letters**. The [two-row symbolic proof](README.md#symbolic-proofs-for-two-rows-and-four-or-five-letters) handles the smaller connected components. The geometric classification, rotation, straight-shape criterion, and product closure are as above.
+
+For each geometry the [verifier](verify_three_row_atlas.py) splits every width into $1,2,3,4,$ or at least $5$. The [five-letter certificates](three_row_atlas_k5_signs.json) cover all 9,400 regions. The replay uses 243,012 exact coefficient rows, including exact Sturm counts in the regions consisting of one point. In the other regions the codegree is constant and the mixed forward differences certify alternating numerator signs at ordered rational points for the entire region. Widths marked at least five vary independently without upper bounds.
+
 ## All runs wide at arbitrary relative rates
 
 For a fixed geometry and $n\ge1$, the expansion of each transfer gives
@@ -90,7 +96,8 @@ python3 -B wide_run.py --verify-through 8
 python3 -B codegree.py --verify-through 9
 python3 -B certify_wide_run.py 5,3,2 2,1 5 1
 python3 -B certify_width_geometry.py
-python3 -B verify_three_row_atlas.py
+python3 -B verify_three_row_atlas.py --alphabet 4
+python3 -B verify_three_row_atlas.py --alphabet 5
 uv run --with python-flint python -B wide_run.py --verify-through 0 --search-through 12 --max-alphabet 8 --flint
 ```
 

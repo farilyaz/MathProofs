@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Verify all nonstraight three-row skew geometries over four letters."""
+"""Verify all nonstraight three-row skew geometries over four or five letters."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -30,15 +31,16 @@ def skew_geometries(rows):
                 yield path
 
 
-def verify():
-    path = Path(__file__).with_name('three_row_atlas_signs.json')
+def verify(alphabet=4):
+    filename = 'three_row_atlas_signs.json' if alphabet == 4 else 'three_row_atlas_k5_signs.json'
+    path = Path(__file__).with_name(filename)
     records = json.loads(path.read_text())
     geometries = [tuple(map(tuple, geometry)) for geometry, _ in records]
     expected = set(skew_geometries(3))
     assert len(geometries) == len(expected) and set(geometries) == expected
     count = evaluations = 0
     for geometry, (_, regions) in zip(geometries, records):
-        verify_regions(geometry, 4, 4, regions)
+        verify_regions(geometry, alphabet, alphabet, regions)
         count += len(regions)
         evaluations += coefficients.cache_info().currsize
         coefficients.cache_clear()
@@ -47,4 +49,6 @@ def verify():
 
 
 if __name__ == '__main__':
-    verify()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--alphabet', type=int, choices=(4, 5), default=4)
+    verify(parser.parse_args().alphabet)
