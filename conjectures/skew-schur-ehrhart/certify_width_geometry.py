@@ -6,7 +6,7 @@ from functools import cache
 from itertools import product
 from pathlib import Path
 
-from certify_wide_run import forward_differences, scaled_value
+from certify_wide_run import scaled_value
 from codegree import free_bounds, path_constraints
 from search import numerator, real_root_count
 from wide_run import shape_from_runs
@@ -40,9 +40,11 @@ def mixed_differences(samples, lengths):
         for line in product(*remaining):
             keys = [line[:axis] + (j,) + line[axis + 1:] for j in range(length)]
             values = [samples[key] for key in keys]
-            for key, value in zip(keys, forward_differences(values)):
-                samples[key] = value
-    return samples.values()
+            for key in keys:
+                samples[key] = values[0]
+                values = [tuple(b - a for a, b in zip(left, right))
+                          for left, right in zip(values, values[1:])]
+    return [row for row in samples.values() if any(row)]
 
 
 def verify_region(geometry, alphabet, cutoff, base, points, dimension, constraints):
@@ -75,20 +77,38 @@ def verify_region(geometry, alphabet, cutoff, base, points, dimension, constrain
         row = coefficients(geometry, alphabet, tuple(widths))
         assert len(row) == degree + 1
         rows[index] = row
-    corner = (0,) * len(varying)
+    constant = rows[(0,) * len(varying)]
+    # Form the exact coefficient differences once, before evaluating at each rational point.
+    differences = mixed_differences(rows, lengths)
     for i, (p, q) in enumerate(points, 1):
         sign = (-1) ** (degree - i)
-        samples = {index: sign * scaled_value(row, p, q) for index, row in rows.items()}
-        assert samples[corner] > 0, (base, p, q)
-        assert all(value >= 0 for value in mixed_differences(samples, lengths)), (base, p, q)
+        assert sign * scaled_value(constant, p, q) > 0, (base, p, q)
+        assert all(sign * scaled_value(row, p, q) >= 0 for row in differences), (base, p, q)
+
+
+def verify_partition(geometry, alphabet, levels):
+    """Verify disjoint grids, allowing finer cutoffs to fill holes in coarser grids."""
+    covered = []
+    dimension, constraints = template_paths(geometry, alphabet)
+    for cutoff, regions in sorted(levels.items()):
+        assert cutoff >= 1
+        expected = {
+            base for base in product(range(1, cutoff + 1), repeat=len(geometry))
+            if all(tuple(min(width, old_cutoff) for width in base) not in old_bases
+                   for old_cutoff, old_bases in covered)
+        }
+        bases = {tuple(base) for base, _ in regions}
+        assert len(regions) == len(bases) and bases <= expected
+        if cutoff == max(levels):
+            assert bases == expected
+        for base, points in regions:
+            verify_region(geometry, alphabet, cutoff, tuple(base), points, dimension, constraints)
+        covered.append((cutoff, bases))
+    assert covered
 
 
 def verify_regions(geometry, alphabet, cutoff, regions):
-    expected = set(product(range(1, cutoff + 1), repeat=len(geometry)))
-    assert len(regions) == len(expected) and {tuple(base) for base, _ in regions} == expected
-    dimension, constraints = template_paths(geometry, alphabet)
-    for base, points in regions:
-        verify_region(geometry, alphabet, cutoff, tuple(base), points, dimension, constraints)
+    verify_partition(geometry, alphabet, {cutoff: regions})
 
 
 def verify():

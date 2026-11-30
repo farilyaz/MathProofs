@@ -329,7 +329,7 @@ Hence $N(N+1)f/f\le\alpha(\alpha-1)-w\alpha(1-\alpha/p)\le0$, since $w\ge2(\alph
 
 ## Varying the widths of column runs
 
-The [wide-run notes](WIDE_RUNS.md) derive the leading polynomial in a single width and an exact codegree cutoff for any skew shape. They give verified five-letter examples with unbounded widths, a proof for all shapes with at most three nonempty rows over four, five, or six letters, a proof for all two-row shapes over six through ten letters, and a column-transfer proof of eventual real-rootedness when all runs in a fixed geometry become wide.
+The [wide-run notes](WIDE_RUNS.md) derive the leading polynomial in a single width and an exact codegree cutoff for any skew shape. They give verified five-letter examples with unbounded widths, a proof for all shapes with at most three nonempty rows over four through seven letters, a proof for all two-row shapes over six through ten letters, and a column-transfer proof of eventual real-rootedness when all runs in a fixed geometry become wide.
 
 ## High-dimensional counterexample searches
 

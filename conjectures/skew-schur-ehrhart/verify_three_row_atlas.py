@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Verify exact atlases for connected skew shapes with two or three rows."""
+"""Verify exact atlases for connected skew shapes with two to four rows."""
 
 import argparse
 import json
 from pathlib import Path
 
-from certify_width_geometry import coefficients, verify_regions
+from certify_width_geometry import coefficients, verify_partition
+from search import product_cut
 
 
 def skew_geometries(rows):
@@ -31,10 +32,19 @@ def skew_geometries(rows):
                 yield path
 
 
-THREE_ROW_FILES = {
-    4: 'three_row_atlas_signs.json',
-    5: 'three_row_atlas_k5_signs.json',
-    6: 'three_row_atlas_k6_signs.json',
+def atlas_geometries(rows, alphabet):
+    """Keep the geometries that cannot be split into product factors."""
+    for geometry in skew_geometries(rows):
+        runs = [(top, bottom, 1) for top, bottom in geometry]
+        if not any(product_cut(left, right, alphabet) for left, right in zip(runs, runs[1:])):
+            yield geometry
+
+
+ATLAS_FILES = {
+    (3, 4): 'three_row_atlas_signs.json',
+    (3, 5): 'three_row_atlas_k5_signs.json',
+    (3, 6): 'three_row_atlas_k6_signs.json',
+    (3, 7): 'three_row_atlas_k7_signs.json',
 }
 TWO_ROW_ALPHABETS = range(5, 11)
 
@@ -44,27 +54,32 @@ def verify(alphabet=4, rows=3):
         path = Path(__file__).with_name('two_row_atlas_signs.json')
         records = json.loads(path.read_text())[str(alphabet)]
     else:
-        path = Path(__file__).with_name(THREE_ROW_FILES[alphabet])
+        path = Path(__file__).with_name(ATLAS_FILES[rows, alphabet])
         records = json.loads(path.read_text())
-    geometries = [tuple(map(tuple, geometry)) for geometry, _ in records]
-    expected = set(skew_geometries(rows))
+    geometries = [tuple(map(tuple, record[0])) for record in records]
+    expected = set(atlas_geometries(rows, alphabet))
     assert len(geometries) == len(expected) and set(geometries) == expected
     count = evaluations = 0
     for geometry, (_, regions) in zip(geometries, records):
-        verify_regions(geometry, alphabet, alphabet, regions)
-        count += len(regions)
+        levels = ({int(cutoff): boxes for cutoff, boxes in regions.items()}
+                  if isinstance(regions, dict) else {alphabet: regions})
+        verify_partition(geometry, alphabet, levels)
+        verified = sum(map(len, levels.values()))
+        count += verified
         evaluations += coefficients.cache_info().currsize
         coefficients.cache_clear()
-        print(f'{geometry}: {len(regions)} regions verified', flush=True)
+        print(f'{geometry}: {verified} regions verified', flush=True)
     print(f'{len(geometries)} geometries, {count} regions, {evaluations} exact coefficient rows')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--alphabet', type=int, default=4)
-    parser.add_argument('--rows', type=int, choices=(2, 3), default=3)
+    parser.add_argument('--rows', type=int, choices=(2, 3, 4), default=3)
     args = parser.parse_args()
-    supported = TWO_ROW_ALPHABETS if args.rows == 2 else THREE_ROW_FILES
+    supported = TWO_ROW_ALPHABETS if args.rows == 2 else [
+        alphabet for rows, alphabet in ATLAS_FILES if rows == args.rows
+    ]
     if args.alphabet not in supported:
         parser.error(f'available alphabets for {args.rows} rows: {", ".join(map(str, supported))}')
     verify(args.alphabet, args.rows)

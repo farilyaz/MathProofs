@@ -83,6 +83,10 @@ For each geometry the [verifier](verify_three_row_atlas.py) splits every width i
 
 The [six-letter certificates](three_row_atlas_k6_signs.json) use the same 12 geometries. They partition each width into $1,2,3,4,5,$ or at least $6$, for a total of 21,852 regions and 733,371 exact coefficient rows. The same integer sign checks and Sturm counts prove real-rootedness with no upper bound on any width. The two-row certificates below cover shapes and components with fewer than three rows.
 
+### All three-row shapes over seven letters
+
+The [seven-letter certificates](three_row_atlas_k7_signs.json) cover all 12 three-row geometries. For each geometry, they start with width choices $1,2,3,$ or at least $4$. A certified region at that cutoff covers the entire corresponding range. The remaining regions are partitioned using the finer choices $1,2,\ldots,6,$ or at least $7$. The verifier projects each finer region to its coarser region and checks disjointness and coverage before certifying the signs. This uses 10,155 regions instead of the 44,982 required by using the finer cutoff everywhere, with 753,899 exact coefficient rows. The two-row result below supplies the smaller components.
+
 ### All two-row shapes over six through ten letters
 
 Up to translation, a connected two-row shape with two varying boundaries has exactly three runs $((1,2),(0,2),(0,1))$. The middle run is the overlap, and the outer runs are the two overhangs. Straight shapes, their rotations, and disconnected shapes are covered by the existing closure arguments.
@@ -121,6 +125,7 @@ python3 -B verify_width_interlacing_obstruction.py
 python3 -B verify_three_row_atlas.py --alphabet 4
 python3 -B verify_three_row_atlas.py --alphabet 5
 python3 -B verify_three_row_atlas.py --alphabet 6
+python3 -B verify_three_row_atlas.py --alphabet 7
 for k in 5 6 7 8 9 10; do python3 -B verify_three_row_atlas.py --rows 2 --alphabet "$k" || exit; done
 uv run --with python-flint python -B wide_run.py --verify-through 0 --search-through 12 --max-alphabet 8 --flint
 ```
