@@ -56,10 +56,13 @@ For each of those 169 geometries, the [single-run replay](five_row_rays.py) also
 
 The [two-width replay](five_row_pairs.py) extends this result to every pair of runs. It certified all 3,052 choices of geometry and run pair with both selected widths independently ranging from two to infinity and every other width equal to one. Each pair is partitioned by a finite cutoff. A width below that cutoff is fixed, and a width at its cutoff ranges independently to infinity. Numerical roots supply candidate separating points, which the verifier checks using exact rational signs and mixed forward differences. Fixed corners use Sturm counts. Together with the single-run result, this requires a five-row four-letter counterexample to have at least three runs wider than one.
 
+Allowing three independently chosen runs to widen, the same verifier certified every one of the 4,951 choices of geometry and triple. All selected widths range from two to infinity, with all other widths fixed at one. Combining the zero-, one-, two-, and three-run cases shows that a five-row four-letter counterexample requires at least four runs wider than one.
+
 ## Replay
 
 ```sh
 uv run --with numpy python -B five_row_pairs.py
+uv run --with numpy python -B five_row_pairs.py --count 3
 uv run --with sympy python -B five_row_rays.py
 uv run --with python-flint python -B five_row_search.py
 uv run --with python-flint python -B nine_letter_neighborhood.py

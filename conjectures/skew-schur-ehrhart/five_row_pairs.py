@@ -1,5 +1,6 @@
-"""Certify pairs of varying widths over four letters while all other widths are one."""
+"""Certify selected sets of varying widths over four letters while all other widths are one."""
 
+import argparse
 from fractions import Fraction
 from itertools import combinations, product
 from math import sqrt
@@ -22,14 +23,14 @@ def points(row):
     return [(x.numerator, x.denominator) for x in gaps]
 
 
-def certify_pair(geometry, pair, dimension, constraints):
-    for cutoff in (4, 6, 10):
-        for widths in product(range(2, cutoff + 1), repeat=2):
+def certify_widths(geometry, axes, dimension, constraints):
+    for cutoff in (2, 3, 4, 6, 10):
+        for widths in product(range(2, cutoff + 1), repeat=len(axes)):
             base = [1] * len(geometry)
-            for axis, width in zip(pair, widths):
+            for axis, width in zip(axes, widths):
                 base[axis] = width
             row = coefficients(geometry, 4, tuple(base))
-            varying = [axis for axis in pair if base[axis] == cutoff]
+            varying = [axis for axis in axes if base[axis] == cutoff]
             for offset in (0, 4, 128):
                 sample = list(base)
                 for axis in varying:
@@ -52,16 +53,18 @@ def certify_pair(geometry, pair, dimension, constraints):
     return False
 
 
-def search():
+def search(count):
     passed = attempted = 0
     for geometry in atlas_geometries(5, 4):
         dimension, constraints = template_paths(geometry, 4)
-        for pair in combinations(range(len(geometry)), 2):
-            passed += certify_pair(geometry, pair, dimension, constraints)
+        for axes in combinations(range(len(geometry)), count):
+            passed += certify_widths(geometry, axes, dimension, constraints)
             attempted += 1
         coefficients.cache_clear()
-    print(f'{passed} of {attempted} two-width families certified')
+    print(f'{passed} of {attempted} families with {count} varying widths certified')
 
 
 if __name__ == '__main__':
-    search()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--count', type=int, choices=range(2, 10), default=2)
+    search(parser.parse_args().count)
