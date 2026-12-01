@@ -58,11 +58,14 @@ The [two-width replay](five_row_pairs.py) extends this result to every pair of r
 
 Allowing three independently chosen runs to widen, the same verifier certified every one of the 4,951 choices of geometry and triple. All selected widths range from two to infinity, with all other widths fixed at one. Combining the zero-, one-, two-, and three-run cases shows that a five-row four-letter counterexample requires at least four runs wider than one.
 
+The four-width replay certified all 5,103 choices of geometry and four selected runs, with each selected width independently ranging over all integers at least two. All other runs have width one. Combined with the smaller cases, any five-row counterexample over four letters must have at least five runs of width greater than one.
+
 ## Replay
 
 ```sh
 uv run --with numpy python -B five_row_pairs.py
 uv run --with numpy python -B five_row_pairs.py --count 3
+uv run --with numpy python -B five_row_pairs.py --count 4
 uv run --with sympy python -B five_row_rays.py
 uv run --with python-flint python -B five_row_search.py
 uv run --with python-flint python -B nine_letter_neighborhood.py
