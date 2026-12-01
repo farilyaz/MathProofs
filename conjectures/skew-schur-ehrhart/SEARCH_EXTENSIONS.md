@@ -52,9 +52,12 @@ For two successive height-two runs sharing one row, the [focused search](nine_le
 
 After the four-row proof, the [five-row search](five_row_search.py) enumerated all 169 connected, nonstraight five-row geometries up to rotation that have no forced product cut. In each geometry it tested every assignment of widths from $\{1,2\}$ and, separately, every assignment from $\{1,17\}$. Omitting the duplicated all-one assignment gave 39,687 certified full root counts. Every tested numerator had only real roots. Mixed assignments using both 2 and 17 and general unrestricted widths remain outside this scan.
 
+For each of those 169 geometries, the [single-run replay](five_row_rays.py) also fixes every width at one except for one selected run. All 1,084 choices of geometry and selected run passed the exact certificate for **every positive integer width** of that run. The verifier isolates the roots of the limiting numerator, certifies alternating signs for all widths above a computed threshold using forward differences, and checks each smaller width by Sturm. Thus a four-letter counterexample in one of these five-row geometries requires at least two runs of width greater than one. [Certificate argument](WIDE_RUNS.md#certifying-all-widths-by-forward-differences)
+
 ## Replay
 
 ```sh
+uv run --with sympy python -B five_row_rays.py
 uv run --with python-flint python -B five_row_search.py
 uv run --with python-flint python -B nine_letter_neighborhood.py
 uv run --with python-flint python -B tail_search.py --trials 3000 --flint
