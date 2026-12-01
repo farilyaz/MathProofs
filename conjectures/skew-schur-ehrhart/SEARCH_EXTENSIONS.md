@@ -62,9 +62,14 @@ The four-width replay certified all 5,103 choices of geometry and four selected 
 
 The mixed-width search then checked every remaining assignment from $\{1,2,17\}$ that uses both 2 and 17 and has at least five nonunit widths. Across 161 eligible geometries this gave 280,606 additional full numerators, all certified real-rooted. For a geometry with $m$ runs, the expected count is $\sum_{j=5}^m \binom{m}{j}(2^j-2)$, which independently reproduces the total. Together the scans and certificates cover every five-row four-letter shape whose run widths belong to this three-element set.
 
+## Staggered runs with periodic widths
+
+The [staggered search](staggered_search.py) tests runs of equal height 2, 3, or 4 whose top and bottom rows move by the same step at each transition. It uses 5, 7, or 9 runs and alphabets of 5, 7, or 9 letters. Steps are positive, smaller than the height, and have step plus height smaller than the alphabet size, ensuring overlap without a forced product cut. The widths repeat a three-entry pattern from $\{1,2,7,31\}$ containing both a 1 and an entry of at least 7. Identifying reversed width lists leaves 663 cases. All complete numerators were certified real-rooted, through degree 158.
+
 ## Replay
 
 ```sh
+uv run --with python-flint python -B staggered_search.py
 uv run --with numpy python -B five_row_pairs.py
 uv run --with numpy python -B five_row_pairs.py --count 3
 uv run --with numpy python -B five_row_pairs.py --count 4
