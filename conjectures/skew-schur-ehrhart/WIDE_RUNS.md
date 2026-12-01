@@ -73,6 +73,12 @@ The same method gives a computer-assisted proof for **every skew shape with at m
 
 The [atlas verifier](verify_three_row_atlas.py) enumerates the 12 remaining geometries up to rotation and checks that the [certificate data](three_row_atlas_signs.json) cover each exactly once. It splits every width into $1,2,3,$ or at least $4$, computes the stable numerator degree from the path formula in every nontrivial region, and replays all root signs there using integer arithmetic. The 3,408 regions use 58,199 exact coefficient rows. Each varying width is unrestricted above its region cutoff.
 
+### All four-row shapes over four letters
+
+For four letters, every skew shape with at most four nonempty rows has a real-rooted Ehrhart numerator. For a connected four-row shape, enumerate column geometries by the same monotone boundary conditions as in the three-row proof. Remove straight shapes and their rotations. If a boundary forces all row comparisons, cutting there factors the tableau count at every stretch. Product closure then applies by induction on the number of runs. Components with fewer rows are covered above.
+
+The [verifier](verify_three_row_atlas.py) enumerates the 44 remaining geometries up to rotation and checks the [certificates](four_row_atlas_k4_signs.json) for every combination of positive widths. The replay covered 106,496 regions and 5,631,816 exact coefficient rows.
+
 ### All three-row shapes over five letters
 
 The same 12 geometries give a computer-assisted proof for **every skew shape with at most three nonempty rows over five letters**. The [two-row symbolic proof](README.md#symbolic-proofs-for-two-rows-and-four-or-five-letters) handles the smaller connected components. The geometric classification, rotation, straight-shape criterion, and product closure are as above.
@@ -123,6 +129,7 @@ python3 -B certify_wide_run.py 5,3,2 2,1 5 1
 python3 -B certify_width_geometry.py
 python3 -B verify_width_interlacing_obstruction.py
 python3 -B verify_three_row_atlas.py --alphabet 4
+python3 -B verify_three_row_atlas.py --rows 4 --alphabet 4
 python3 -B verify_three_row_atlas.py --alphabet 5
 python3 -B verify_three_row_atlas.py --alphabet 6
 python3 -B verify_three_row_atlas.py --alphabet 7

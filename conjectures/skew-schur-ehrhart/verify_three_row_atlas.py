@@ -45,6 +45,7 @@ ATLAS_FILES = {
     (3, 5): 'three_row_atlas_k5_signs.json',
     (3, 6): 'three_row_atlas_k6_signs.json',
     (3, 7): 'three_row_atlas_k7_signs.json',
+    (4, 4): 'four_row_atlas_k4_signs.json',
 }
 TWO_ROW_ALPHABETS = range(5, 11)
 
