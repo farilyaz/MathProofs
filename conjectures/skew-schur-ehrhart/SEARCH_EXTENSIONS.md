@@ -48,9 +48,14 @@ Exact Sturm counts verified the largest available Jensen degree for every shift 
 
 For two successive height-two runs sharing one row, the [focused search](nine_letter_neighborhood.py) certified all 273 complete numerators with alphabet sizes 8 through 20 and unordered width pairs from 1 through 6. Rotation exchanges the widths. This includes the nine-letter interlacing failure. Each individual numerator in this range has only real roots.
 
+## Five rows over four letters
+
+After the four-row proof, the [five-row search](five_row_search.py) enumerated all 169 connected, nonstraight five-row geometries up to rotation that have no forced product cut. In each geometry it tested every assignment of widths from $\{1,2\}$ and, separately, every assignment from $\{1,17\}$. Omitting the duplicated all-one assignment gave 39,687 certified full root counts. Every tested numerator had only real roots. Mixed assignments using both 2 and 17 and general unrestricted widths remain outside this scan.
+
 ## Replay
 
 ```sh
+uv run --with python-flint python -B five_row_search.py
 uv run --with python-flint python -B nine_letter_neighborhood.py
 uv run --with python-flint python -B tail_search.py --trials 3000 --flint
 python3 -B alphabet_limit.py --last-size 14 --length 8 --random-cases 600
