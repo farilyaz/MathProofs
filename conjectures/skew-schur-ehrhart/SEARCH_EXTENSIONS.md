@@ -50,7 +50,7 @@ For two successive height-two runs sharing one row, the [focused search](nine_le
 
 ## Five rows over four letters
 
-After the four-row proof, the [five-row search](five_row_search.py) enumerated all 169 connected, nonstraight five-row geometries up to rotation that have no forced product cut. In each geometry it tested every assignment of widths from $\{1,2\}$ and, separately, every assignment from $\{1,17\}$. Omitting the duplicated all-one assignment gave 39,687 certified full root counts. Every tested numerator had only real roots. Mixed assignments using both 2 and 17 and general unrestricted widths remain outside this scan.
+After the four-row proof, the [five-row search](five_row_search.py) enumerated all 169 connected, nonstraight five-row geometries up to rotation that have no forced product cut. In each geometry it tested every assignment of widths from $\{1,2\}$ and, separately, every assignment from $\{1,17\}$. Omitting the duplicated all-one assignment gave 39,687 certified full root counts. Every tested numerator had only real roots. The follow-up search below handles mixed assignments.
 
 For each of those 169 geometries, the [single-run replay](five_row_rays.py) also fixes every width at one except for one selected run. All 1,084 choices of geometry and selected run passed the exact certificate for **every positive integer width** of that run. The verifier isolates the roots of the limiting numerator, certifies alternating signs for all widths above a computed threshold using forward differences, and checks each smaller width by Sturm. Thus a four-letter counterexample in one of these five-row geometries requires at least two runs of width greater than one. [Certificate argument](WIDE_RUNS.md#certifying-all-widths-by-forward-differences)
 
@@ -60,6 +60,8 @@ Allowing three independently chosen runs to widen, the same verifier certified e
 
 The four-width replay certified all 5,103 choices of geometry and four selected runs, with each selected width independently ranging over all integers at least two. All other runs have width one. Combined with the smaller cases, any five-row counterexample over four letters must have at least five runs of width greater than one.
 
+The mixed-width search then checked every remaining assignment from $\{1,2,17\}$ that uses both 2 and 17 and has at least five nonunit widths. Across 161 eligible geometries this gave 280,606 additional full numerators, all certified real-rooted. For a geometry with $m$ runs, the expected count is $\sum_{j=5}^m \binom{m}{j}(2^j-2)$, which independently reproduces the total. Together the scans and certificates cover every five-row four-letter shape whose run widths belong to this three-element set.
+
 ## Replay
 
 ```sh
@@ -68,6 +70,7 @@ uv run --with numpy python -B five_row_pairs.py --count 3
 uv run --with numpy python -B five_row_pairs.py --count 4
 uv run --with sympy python -B five_row_rays.py
 uv run --with python-flint python -B five_row_search.py
+uv run --with python-flint python -B five_row_search.py --mixed
 uv run --with python-flint python -B nine_letter_neighborhood.py
 uv run --with python-flint python -B tail_search.py --trials 3000 --flint
 python3 -B alphabet_limit.py --last-size 14 --length 8 --random-cases 600
