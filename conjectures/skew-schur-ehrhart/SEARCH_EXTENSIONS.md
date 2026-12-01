@@ -62,6 +62,10 @@ The four-width replay certified all 5,103 choices of geometry and four selected 
 
 The mixed-width search then checked every remaining assignment from $\{1,2,17\}$ that uses both 2 and 17 and has at least five nonunit widths. Across 161 eligible geometries this gave 280,606 additional full numerators, all certified real-rooted. For a geometry with $m$ runs, the expected count is $\sum_{j=5}^m \binom{m}{j}(2^j-2)$, which independently reproduces the total. Together the scans and certificates cover every five-row four-letter shape whose run widths belong to this three-element set.
 
+The [diagonal-width verifier](diagonal_widths.py) allows any subset of runs to have the same arbitrary positive width $W$, with all remaining widths one. For subsets of size at least five, all 5,569 families passed. Subsets of smaller size are covered above. Thus a five-row four-letter counterexample needs at least five nonunit runs, and at least two of their widths must differ.
+
+For the diagonal certificate, each numerator coefficient is polynomial in $W$ of degree at most the polytope dimension $d$, by the total-degree bound in the [column-transfer expansion](WIDE_RUNS.md#all-runs-wide-at-arbitrary-relative-rates). Paths whose gaps are independent of $W$ give the eventual codegree. Once the numerator reaches the corresponding degree, it keeps that degree because all path gaps are nondecreasing. At each candidate rational separator the verifier uses $d+1$ consecutive widths to compute all forward differences of the signed evaluation. A positive starting value and nonnegative differences certify the sign at every later integer width. Sturm counts handle the finite prefix.
+
 ## Staggered runs with periodic widths
 
 The [staggered search](staggered_search.py) tests runs of equal height 2, 3, or 4 whose top and bottom rows move by the same step at each transition. It uses 5, 7, or 9 runs and alphabets of 5, 7, or 9 letters. Steps are positive, smaller than the height, and have step plus height smaller than the alphabet size, ensuring overlap without a forced product cut. The widths repeat a three-entry pattern from $\{1,2,7,31\}$ containing both a 1 and an entry of at least 7. Identifying reversed width lists leaves 663 cases. All complete numerators were certified real-rooted, through degree 158.
@@ -70,6 +74,7 @@ The [staggered search](staggered_search.py) tests runs of equal height 2, 3, or 
 
 ```sh
 uv run --with python-flint python -B staggered_search.py
+uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B five_row_pairs.py
 uv run --with numpy python -B five_row_pairs.py --count 3
 uv run --with numpy python -B five_row_pairs.py --count 4
