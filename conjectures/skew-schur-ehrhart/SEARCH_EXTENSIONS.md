@@ -70,9 +70,14 @@ For the diagonal certificate, each numerator coefficient is polynomial in $W$ of
 
 The [staggered search](staggered_search.py) tests runs of equal height 2, 3, or 4 whose top and bottom rows move by the same step at each transition. It uses 5, 7, or 9 runs and alphabets of 5, 7, or 9 letters. Steps are positive, smaller than the height, and have step plus height smaller than the alphabet size, ensuring overlap without a forced product cut. The widths repeat a three-entry pattern from $\{1,2,7,31\}$ containing both a 1 and an entry of at least 7. Identifying reversed width lists leaves 663 cases. All complete numerators were certified real-rooted, through degree 158.
 
+## Long strips of complementary heights
+
+The [long-strip search](long_strip_search.py) evaluated the polynomial two-state recurrence at positive and negative stretches, locating the codegree by reciprocity. It applied exact moment tests to the first and last five numerator coefficients in 90 strips with 16, 47, or 128 runs. The strips alternate complementary column heights over alphabets of six through ten letters, with five periodic width patterns. Both tails passed in every case, including a numerator of degree 3,065. Six shorter cases agreed at both ends and in degree with complete Jacobi–Trudi numerators. The tail tests leave the middle coefficients and the full real-root counts undetermined. [Transfer and degree formula](README.md#thin-strips-of-complementary-heights)
+
 ## Replay
 
 ```sh
+python3 -B long_strip_search.py
 uv run --with python-flint python -B staggered_search.py
 uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B five_row_pairs.py
