@@ -54,9 +54,12 @@ After the four-row proof, the [five-row search](five_row_search.py) enumerated a
 
 For each of those 169 geometries, the [single-run replay](five_row_rays.py) also fixes every width at one except for one selected run. All 1,084 choices of geometry and selected run passed the exact certificate for **every positive integer width** of that run. The verifier isolates the roots of the limiting numerator, certifies alternating signs for all widths above a computed threshold using forward differences, and checks each smaller width by Sturm. Thus a four-letter counterexample in one of these five-row geometries requires at least two runs of width greater than one. [Certificate argument](WIDE_RUNS.md#certifying-all-widths-by-forward-differences)
 
+The [two-width replay](five_row_pairs.py) extends this result to every pair of runs. It certified all 3,052 choices of geometry and run pair with both selected widths independently ranging from two to infinity and every other width equal to one. Each pair is partitioned by a finite cutoff. A width below that cutoff is fixed, and a width at its cutoff ranges independently to infinity. Numerical roots supply candidate separating points, which the verifier checks using exact rational signs and mixed forward differences. Fixed corners use Sturm counts. Together with the single-run result, this requires a five-row four-letter counterexample to have at least three runs wider than one.
+
 ## Replay
 
 ```sh
+uv run --with numpy python -B five_row_pairs.py
 uv run --with sympy python -B five_row_rays.py
 uv run --with python-flint python -B five_row_search.py
 uv run --with python-flint python -B nine_letter_neighborhood.py
