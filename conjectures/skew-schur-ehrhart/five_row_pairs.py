@@ -1,13 +1,15 @@
 """Certify selected sets of varying widths while all other widths are one."""
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction
+from functools import partial
 from itertools import combinations, product
 from math import sqrt
 
 import numpy as np
 
-from certify_width_geometry import coefficients, template_paths, verify_region
+from certify_width_geometry import coefficients, template_paths, varying_degree_bound, verify_region
 from column_transfer import count_by_columns
 from search import real_root_count, tableau_count
 from verify_three_row_atlas import atlas_geometries
@@ -59,17 +61,31 @@ def certify_widths(geometry, axes, dimension, constraints, alphabet=4):
     return False
 
 
-def search(count, rows=5, alphabet=4):
+def certify_geometry(geometry, *, count, alphabet):
+    dimension, constraints = template_paths(geometry, alphabet)
     passed = attempted = 0
-    for geometry in atlas_geometries(rows, alphabet):
-        dimension, constraints = template_paths(geometry, alphabet)
-        for axes in combinations(range(len(geometry)), count):
-            if certify_widths(geometry, axes, dimension, constraints, alphabet):
-                passed += 1
-            else:
-                print(f'Uncertified family: {alphabet=}, {geometry=}, {axes=}', flush=True)
-            attempted += 1
-        coefficients.cache_clear()
+    for axes in combinations(range(len(geometry)), count):
+        if certify_widths(geometry, axes, dimension, constraints, alphabet):
+            passed += 1
+        else:
+            print(f'Uncertified family: {alphabet=}, {geometry=}, {axes=}', flush=True)
+        attempted += 1
+    coefficients.cache_clear()
+    varying_degree_bound.cache_clear()
+    return passed, attempted
+
+
+def search(count, rows=5, alphabet=4, jobs=1):
+    geometries = list(atlas_geometries(rows, alphabet))
+    verify = partial(certify_geometry, count=count, alphabet=alphabet)
+    if jobs == 1:
+        results = list(map(verify, geometries))
+    else:
+        # Larger geometries have more selected subsets and take longer.
+        with ProcessPoolExecutor(max_workers=jobs) as pool:
+            results = list(pool.map(verify, sorted(geometries, key=len, reverse=True)))
+    passed = sum(result[0] for result in results)
+    attempted = sum(result[1] for result in results)
     print(f'{rows} rows, alphabet {alphabet}: {passed} of {attempted} families with {count} varying widths certified', flush=True)
 
 
@@ -77,7 +93,14 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--count', type=int, choices=range(2, 10), default=2)
     parser.add_argument('--four-rows', action='store_true', help='check four rows over five and six letters')
+    parser.add_argument('--alphabet', type=int, choices=(5, 6), help='select one alphabet in four-row mode')
+    parser.add_argument('--jobs', type=int, default=1, help='number of local worker processes')
     args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error('--jobs must be positive')
+    if args.alphabet and not args.four_rows:
+        parser.error('--alphabet requires --four-rows')
     cases = ((4, 5), (4, 6)) if args.four_rows else ((5, 4),)
     for rows, alphabet in cases:
-        search(args.count, rows, alphabet)
+        if args.alphabet is None or alphabet == args.alphabet:
+            search(args.count, rows, alphabet, args.jobs)
