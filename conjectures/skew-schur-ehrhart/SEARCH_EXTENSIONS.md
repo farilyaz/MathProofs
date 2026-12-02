@@ -74,10 +74,13 @@ The [staggered search](staggered_search.py) tests runs of equal height 2, 3, or 
 
 The [long-strip search](long_strip_search.py) evaluated the polynomial two-state recurrence at positive and negative stretches, locating the codegree by reciprocity. It applied exact moment tests to the first and last five numerator coefficients in 90 strips with 16, 47, or 128 runs. The strips alternate complementary column heights over alphabets of six through ten letters, with five periodic width patterns. Both tails passed in every case, including a numerator of degree 3,065. Six shorter cases agreed at both ends and in degree with complete Jacobi–Trudi numerators. The tail tests leave the middle coefficients and the full real-root counts undetermined. [Transfer and degree formula](README.md#thin-strips-of-complementary-heights)
 
+A follow-up computed the complete numerators for all 30 strips with 16 runs in this experiment. Exact polynomial multiplication recovers the numerator from the transfer counts, and certified root isolation found only real roots in every case, through degree 378. The complete numerators for six shorter strips agreed with the independent Jacobi–Trudi calculation. Each 16-run numerator also agreed with the separate coefficient-tail calculation at both ends.
+
 ## Replay
 
 ```sh
 python3 -B long_strip_search.py
+uv run --with python-flint python -B long_strip_search.py --full
 uv run --with python-flint python -B staggered_search.py
 uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B five_row_pairs.py
