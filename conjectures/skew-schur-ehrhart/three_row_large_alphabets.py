@@ -9,14 +9,19 @@ from search import certified_root_count, dimension, numerator, real_root_count, 
 from verify_three_row_atlas import atlas_geometries
 
 
-def search(rows):
+def search(rows, uncovered=False):
     alphabets, allowed_widths = {3: ((8, 11, 16, 24), (1, 2, 13)), 4: ((5, 6), (1, 2, 13))}[rows]
+    if uncovered:
+        allowed_widths = (1, 3, 8)
     checked = largest = 0
     for alphabet in alphabets:
+        minimum_nonunit = {5: 5, 6: 4}[alphabet] if uncovered else 0
         alphabet_count = 0
         for geometry in atlas_geometries(rows, alphabet):
             rotation = tuple((rows - bottom, rows - top) for top, bottom in reversed(geometry))
             for widths in product(allowed_widths, repeat=len(geometry)):
+                if len(widths) - widths.count(1) < minimum_nonunit:
+                    continue
                 if geometry == rotation and widths > widths[::-1]:
                     continue
                 diagram = shape(geometry, widths)
@@ -37,4 +42,8 @@ def search(rows):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--rows', type=int, choices=(3, 4), default=3)
-    search(parser.parse_args().rows)
+    parser.add_argument('--uncovered', action='store_true', help='use widths 1, 3, 8 outside the four-row certificates')
+    args = parser.parse_args()
+    if args.uncovered and args.rows != 4:
+        parser.error('--uncovered requires --rows 4')
+    search(args.rows, args.uncovered)

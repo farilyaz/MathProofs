@@ -88,11 +88,14 @@ The [three-row search](three_row_large_alphabets.py) checks the twelve connected
 
 The same [search](three_row_large_alphabets.py) checked all 90 connected nonstraight four-row geometries up to rotation over five letters and again over six letters. Each run width ranged over $\{1,2,13\}$. All 46,992 complete numerators were certified real-rooted, through degree 20. An independent orbit count gave 23,496 assignments per alphabet after identifying reversed width lists for rotation-symmetric geometries. The [single-run verifier](five_row_rays.py) also certified all 408 choices of geometry and widened run per alphabet. It keeps every other width equal to one and allows the selected width to be any positive integer. The verifier uses alternating exact signs and forward differences for the infinite range and Sturm counts below its cutoff. The [two-run verifier](five_row_pairs.py) then certified all 778 choices of geometry and run pair per alphabet, with both chosen widths independently ranging over every integer at least two and the other widths fixed at one. Candidate separators come from numerical roots. When rounding would move a separator out of its root gap, the program keeps the exact rational representation of the floating-point midpoint and verifies its signs with integer arithmetic. The previous five-row two-run replay still certified all 3,052 families. The three-run replay certified all 813 choices of geometry and three selected runs per alphabet. Each selected width ranges independently over all integers at least two, with the remaining widths equal to one. The four-run replay over five letters certified all 507 choices of geometry and four runs with independently varying widths. Each selected width ranges over all integers at least two, with all other widths equal to one. Thus a four-row counterexample needs at least five runs wider than one over five letters, or at least four over six letters.
 
+The follow-up finite search used widths $\{1,3,8\}$ and required at least five nonunit runs over five letters or at least four over six letters. These thresholds skip the previously certified families. The search certified all 7,240 remaining five-letter numerators and all 14,138 remaining six-letter numerators in this width set, through degree 20. Combined with the unbounded-width certificates, this covers every four-row shape over five or six letters whose widths belong to $\{1,3,8\}$.
+
 ## Replay
 
 ```sh
 uv run --with python-flint python -B three_row_large_alphabets.py
 uv run --with python-flint python -B three_row_large_alphabets.py --rows 4
+uv run --with python-flint python -B three_row_large_alphabets.py --rows 4 --uncovered
 python3 -B long_strip_search.py
 uv run --with python-flint python -B long_strip_search.py --full
 uv run --with python-flint python -B long_strip_search.py --middle
