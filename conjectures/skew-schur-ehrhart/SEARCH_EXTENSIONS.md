@@ -102,7 +102,7 @@ $$
 $$
 Differentiation and reversal preserve real-rootedness. Thus a certified nonreal root of this degree-$m$ window certifies a nonreal root of $H$. The two derivatives give the binomial weights above after dividing by $s!(d-s-m)!$.
 
-The [window search](coefficient_window_search.py) checked every degree-six window of 24 complementary strips with 24 or 32 runs and two periodic width patterns. It certified all 9,952 windows, with underlying numerator degrees up to 761. The complete polynomials matched the independently calculated coefficient tails. The window conditions leave their full root counts undetermined.
+The [window search](coefficient_window_search.py) checked every degree-six window of 24 complementary strips with 24 or 32 runs and two periodic width patterns. It certified all 9,952 windows, with underlying numerator degrees up to 761. The complete polynomials matched the independently calculated coefficient tails. The window conditions alone leave their full root counts undetermined.
 
 The finite-alphabet follow-up took every thirteenth shape from the seeded 300-shape Jensen search, starting with the first. It used exact Jacobi–Trudi determinants and polynomial multiplication to compute all 24 numerators, then checked both ends against the separate reciprocity calculation. Certified root isolation passed all 13,845 degree-six windows, through underlying numerator degree 1,226.
 
@@ -112,7 +112,11 @@ Both batches were replayed at window degree twelve. All 9,808 strip windows and 
 
 If a real polynomial $H$ has only real roots $r_i$ and leading coefficient $a$, then $|H(x+iy)|^2=a^2\prod_i((x-r_i)^2+y^2)$ has nonnegative coefficients in $y^2$ for every real $x$. Writing $b_j=H^{(j)}(x)/j!$, the coefficients of $y^2$ and $y^4$ are $b_1^2-2b_0b_2$ and $b_2^2-2b_1b_3+2b_0b_4$. The [search](laguerre_search.py) checks both signs exactly at $x=-m10^k$, where $m$ is 1, 2, or 5 and $-10\le k\le10$. At a rational point with positive denominator $q$, the scaled derivative evaluations give a common positive power of $q$ in each expression.
 
-All 6,048 inequalities passed across the 24 complementary strips and 24 irregular shapes also used for the window tests, through numerator degree 1,226. The finite rational grid gives necessary conditions, and the full root counts remain open.
+All 6,048 inequalities passed across the 24 complementary strips and 24 irregular shapes also used for the window tests, through numerator degree 1,226. The finite rational grid gives necessary conditions.
+
+## Complete root counts for the lower-degree cases
+
+A follow-up isolated every root of the numerators of degree at most 350 from the two window and Laguerre batches. All ten eligible complementary strips (degrees through 348) and all five eligible irregular shapes (degrees through 315) had only real roots. The other 33 numerators in these batches remain unchecked by complete root isolation.
 
 ## Replay
 
@@ -128,6 +132,8 @@ uv run --with python-flint python -B coefficient_window_search.py --irregular
 uv run --with python-flint python -B coefficient_window_search.py --width 12
 uv run --with python-flint python -B coefficient_window_search.py --width 12 --irregular
 uv run --with python-flint python -B laguerre_search.py
+uv run --with python-flint python -B coefficient_window_search.py --full-through 350
+uv run --with python-flint python -B coefficient_window_search.py --full-through 350 --irregular
 uv run --with python-flint python -B staggered_search.py
 uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B diagonal_widths.py --unequal

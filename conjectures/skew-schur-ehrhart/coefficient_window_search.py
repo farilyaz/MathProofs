@@ -69,11 +69,35 @@ def search(width=6, irregular=False):
     print(f'{windows} degree-{width} windows passed across {checked} numerators, maximum degree {largest}')
 
 
+def search_full(max_degree, irregular=False):
+    cases = irregular_numerators() if irregular else strip_numerators()
+    checked = largest = 0
+    for diagram, alphabet, row in cases:
+        degree = len(row) - 1
+        if degree > max_degree:
+            continue
+        if certified_root_count(row) < degree:
+            assert real_root_count(row) < degree
+            assert numerator(*diagram, alphabet) == row
+            raise RuntimeError(f'Verified counterexample: {diagram=}, {alphabet=}, {row=}')
+        checked += 1
+        largest = max(largest, degree)
+        print(f'Checked numerator {checked}, alphabet {alphabet}, degree {degree}', flush=True)
+    print(f'{checked} complete numerators certified real-rooted, maximum degree {largest}')
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--irregular', action='store_true', help='test a sample of the finite-alphabet Jensen shapes')
-    parser.add_argument('--width', type=int, default=6, help='degree of each coefficient window')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--full-through', type=int, help='count every root of numerators up to this degree')
+    mode.add_argument('--width', type=int, default=6, help='degree of each coefficient window')
     args = parser.parse_args()
     if args.width < 2:
         parser.error('--width must be at least 2')
-    search(args.width, args.irregular)
+    if args.full_through is None:
+        search(args.width, args.irregular)
+    elif args.full_through < 1:
+        parser.error('--full-through must be positive')
+    else:
+        search_full(args.full_through, args.irregular)
