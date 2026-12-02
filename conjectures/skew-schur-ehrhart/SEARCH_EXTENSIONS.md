@@ -90,6 +90,8 @@ The same [search](three_row_large_alphabets.py) checked all 90 connected nonstra
 
 The follow-up finite search used widths $\{1,3,8\}$ and required at least five nonunit runs over five letters or at least four over six letters. These thresholds skip the previously certified families. The search certified all 7,240 remaining five-letter numerators and all 14,138 remaining six-letter numerators in this width set, through degree 20. Combined with the unbounded-width certificates, this covers every four-row shape over five or six letters whose widths belong to $\{1,3,8\}$.
 
+The [linear-width replay](diagonal_widths.py) also tested families whose wide runs alternate between $W$ and $2W$, in both phases, with the other runs fixed at one. It checked every choice of at least five selected runs over five letters and at least four over six letters. The exact signs and Sturm counts certified all positive integer $W$ in 472 five-letter families and 1,486 six-letter families.
+
 ## Replay
 
 ```sh
@@ -101,6 +103,7 @@ uv run --with python-flint python -B long_strip_search.py --full
 uv run --with python-flint python -B long_strip_search.py --middle
 uv run --with python-flint python -B staggered_search.py
 uv run --with numpy python -B diagonal_widths.py
+uv run --with numpy python -B diagonal_widths.py --unequal
 uv run --with numpy python -B five_row_pairs.py
 uv run --with numpy python -B five_row_pairs.py --count 3
 uv run --with numpy python -B five_row_pairs.py --count 4
