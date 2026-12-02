@@ -2,7 +2,7 @@
 
 import argparse
 from itertools import islice, product
-from math import comb
+from math import comb, exp2, floor, log2
 
 from codegree import free_bounds
 from long_strip_search import full_numerator, strip_shape, tails
@@ -69,6 +69,34 @@ def search(width=6, irregular=False):
     print(f'{windows} degree-{width} windows passed across {checked} numerators, maximum degree {largest}')
 
 
+def sign_change_bound(row, subdivisions, precision):
+    """Count disjoint negative-root intervals using certified signs at dyadic points."""
+    from flint import arb, arb_poly, ctx
+
+    if len(row) <= 1 or any(coefficient <= 0 for coefficient in row):
+        return 0
+    # Adjacent coefficient ratios suggest where to sample. The proof uses only signs.
+    estimates = [log2(left) - log2(right) for left, right in zip(row, row[1:])]
+    bounds = [estimates[0] - 2, *estimates, estimates[-1] + 2]
+    logs = {left + (right - left) * j / subdivisions
+            for left, right in zip(bounds, bounds[1:]) for j in range(subdivisions)}
+    logs.add(bounds[-1])
+    previous_sign = 1  # The constant coefficient gives the sign at zero.
+    changes = 0
+    with ctx.workprec(precision):
+        polynomial = arb_poly(row)
+        for logarithm in sorted(logs):
+            exponent = floor(logarithm)
+            point = -arb(exp2(logarithm - exponent)) * arb(2)**exponent
+            value = polynomial(point)
+            sign = 1 if value > 0 else -1 if value < 0 else 0
+            if sign:
+                changes += sign != previous_sign
+                previous_sign = sign
+    # For positive leading coefficient, the sign at negative infinity is (-1)^degree.
+    return changes + (previous_sign != (-1)**(len(row) - 1))
+
+
 def search_full(max_degree, irregular=False, min_degree=0):
     cases = irregular_numerators() if irregular else strip_numerators()
     checked = largest = 0
@@ -76,13 +104,17 @@ def search_full(max_degree, irregular=False, min_degree=0):
         degree = len(row) - 1
         if not min_degree <= degree <= max_degree:
             continue
-        if certified_root_count(row) < degree:
+        bound = sign_change_bound(row, 4, 4096)
+        if bound < degree:
+            bound = sign_change_bound(row, 12, 8192)
+        method = 'alternating signs' if bound == degree else 'root isolation'
+        if bound < degree and certified_root_count(row) < degree:
             assert real_root_count(row) < degree
             assert numerator(*diagram, alphabet) == row
             raise RuntimeError(f'Verified counterexample: {diagram=}, {alphabet=}, {row=}')
         checked += 1
         largest = max(largest, degree)
-        print(f'Checked numerator {checked}, alphabet {alphabet}, degree {degree}', flush=True)
+        print(f'Checked numerator {checked}, alphabet {alphabet}, degree {degree}, {method}', flush=True)
     print(f'{checked} complete numerators certified real-rooted, maximum degree {largest}')
 
 

@@ -114,9 +114,11 @@ If a real polynomial $H$ has only real roots $r_i$ and leading coefficient $a$, 
 
 All 6,048 inequalities passed across the 24 complementary strips and 24 irregular shapes also used for the window tests, through numerator degree 1,226. The finite rational grid gives necessary conditions.
 
-## Complete root counts through degree 800
+## Complete root counts for all 48 screening cases
 
-A follow-up isolated every root of the numerators of degree at most 350 from the two window and Laguerre batches. All ten eligible complementary strips (degrees through 348) and all five eligible irregular shapes (degrees through 315) had only real roots. A disjoint follow-up covered degrees 351 through 500. All eight eligible complementary strips (degrees through 475) and all seven eligible irregular shapes (degrees through 497) again had only real roots. Together the two replays certified complete counts for 30 numerators in the screening batches. A third replay covered degrees 501 through 650. All four eligible complementary strips (degrees 569 and 602) and all three eligible irregular shapes (degrees 521, 568, and 588) had only real roots. These replays certify 37 of the 48 numerators in the two screening batches. A fourth replay covered degrees 651 through 800. Both eligible strips had degree 761, and the four eligible irregular shapes had degrees 711, 734, 787, and 799. All six numerators had only real roots. Complete root isolation now covers 43 of the 48 screening cases. The remaining five irregular numerators have degrees 910, 920, 952, 1,164, and 1,226.
+A follow-up isolated every root of the numerators of degree at most 350 from the two window and Laguerre batches. All ten eligible complementary strips (degrees through 348) and all five eligible irregular shapes (degrees through 315) had only real roots. A disjoint follow-up covered degrees 351 through 500. All eight eligible complementary strips (degrees through 475) and all seven eligible irregular shapes (degrees through 497) again had only real roots. Together the two replays certified complete counts for 30 numerators in the screening batches. A third replay covered degrees 501 through 650. All four eligible complementary strips (degrees 569 and 602) and all three eligible irregular shapes (degrees 521, 568, and 588) had only real roots. These replays certify 37 of the 48 numerators in the two screening batches. A fourth replay covered degrees 651 through 800. Both eligible strips had degree 761, and the four eligible irregular shapes had degrees 711, 734, 787, and 799. All six numerators had only real roots. Through degree 800, complete root isolation covered 43 of the 48 screening cases. The final replay certified the five remaining irregular numerators, of degrees 910, 920, 952, 1,164, and 1,226. This completes the root counts for all 48 screening cases.
+
+For the final replay, adjacent coefficient ratios guide the choice of dyadic points on the negative axis. Arb evaluates the polynomial at each point with rigorous interval arithmetic. An interval strictly above or below zero certifies its sign, and ambiguous intervals are skipped. A sign change between consecutive retained points gives a root in that open interval. The signs at zero and towards negative infinity can supply the two outer intervals. Each of the five numerators had as many sign changes as its degree, certifying that every root is real and simple. The verifier falls back to certified root isolation when the signs alone give a smaller count.
 
 ## Replay
 
@@ -140,6 +142,7 @@ uv run --with python-flint python -B coefficient_window_search.py --full-from 50
 uv run --with python-flint python -B coefficient_window_search.py --full-from 501 --full-through 650 --irregular
 uv run --with python-flint python -B coefficient_window_search.py --full-from 651 --full-through 800
 uv run --with python-flint python -B coefficient_window_search.py --full-from 651 --full-through 800 --irregular
+uv run --with python-flint python -B coefficient_window_search.py --full-from 801 --full-through 1226 --irregular
 uv run --with python-flint python -B staggered_search.py
 uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B diagonal_widths.py --unequal
