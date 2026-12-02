@@ -59,7 +59,7 @@ def numerator_ends(outer, inner, alphabet, degree, c, length, det=determinant):
                  for values in (forward, backward))
 
 
-def moment_obstruction(coefficients, degree):
+def moment_obstruction(coefficients, degree, det=determinant):
     """Report a negative principal minor of a moment matrix, if present."""
     a0 = coefficients[0]
     assert a0 > 0
@@ -71,9 +71,23 @@ def moment_obstruction(coefficients, degree):
     shifts = (0, 1) if degree is not None else (1, 2)
     for shifted in shifts:
         width = (len(moments) + 1 - shifted) // 2
+        def minor(indices):
+            return det([[moments[i + j + shifted] for j in indices] for i in indices])
+
+        # Positive leading principal minors certify positive definiteness.
+        for size in range(1, width + 1):
+            indices = tuple(range(size))
+            value = minor(indices)
+            if value < 0:
+                return shifted, indices, value
+            if value == 0:
+                break
+        else:
+            continue
+
         for size in range(1, width + 1):
             for indices in combinations(range(width), size):
-                value = determinant([[moments[i + j + shifted] for j in indices] for i in indices])
+                value = minor(indices)
                 if value < 0:
                     return shifted, indices, value
     return None
