@@ -1,4 +1,4 @@
-"""Certify selected sets of varying widths over four letters while all other widths are one."""
+"""Certify selected sets of varying widths while all other widths are one."""
 
 import argparse
 from fractions import Fraction
@@ -19,25 +19,31 @@ def points(row):
     if any(z.imag or z.real >= 0 for z in roots):
         return []
     ordered = sorted(z.real for z in roots)
-    gaps = [Fraction(-sqrt(a*b)).limit_denominator(10**8) for a, b in zip(ordered, ordered[1:])]
-    return [(x.numerator, x.denominator) for x in gaps]
+    separators = []
+    for left, right in zip(ordered, ordered[1:]):
+        midpoint = Fraction(-sqrt(left * right))
+        point = midpoint.limit_denominator(10**8)
+        if not left < point < right:
+            point = midpoint
+        separators.append((point.numerator, point.denominator))
+    return separators
 
 
-def certify_widths(geometry, axes, dimension, constraints):
+def certify_widths(geometry, axes, dimension, constraints, alphabet=4):
     for cutoff in (2, 3, 4, 6, 10):
         for widths in product(range(2, cutoff + 1), repeat=len(axes)):
             base = [1] * len(geometry)
             for axis, width in zip(axes, widths):
                 base[axis] = width
-            row = coefficients(geometry, 4, tuple(base))
+            row = coefficients(geometry, alphabet, tuple(base))
             varying = [axis for axis in axes if base[axis] == cutoff]
             for offset in (0, 4, 128):
                 sample = list(base)
                 for axis in varying:
                     sample[axis] += offset
-                separators = points(coefficients(geometry, 4, tuple(sample))) if varying else []
+                separators = points(coefficients(geometry, alphabet, tuple(sample))) if varying else []
                 try:
-                    verify_region(geometry, 4, cutoff, tuple(base), separators, dimension, constraints)
+                    verify_region(geometry, alphabet, cutoff, tuple(base), separators, dimension, constraints)
                 except AssertionError:
                     continue
                 break
@@ -45,26 +51,33 @@ def certify_widths(geometry, axes, dimension, constraints):
                 if real_root_count(row) < len(row) - 1:
                     shape = shape_from_runs([(t,b,w) for (t,b),w in zip(geometry, base)])
                     for n in range(dimension + 2):
-                        assert count_by_columns(*shape, 4, n) == tableau_count(*shape, 4, n)
-                    raise RuntimeError(f'Counterexample: {shape}, alphabet 4, numerator {row}')
+                        assert count_by_columns(*shape, alphabet, n) == tableau_count(*shape, alphabet, n)
+                    raise RuntimeError(f'Counterexample: {shape}, alphabet {alphabet}, numerator {row}')
                 break
         else:
             return True
     return False
 
 
-def search(count):
+def search(count, rows=5, alphabet=4):
     passed = attempted = 0
-    for geometry in atlas_geometries(5, 4):
-        dimension, constraints = template_paths(geometry, 4)
+    for geometry in atlas_geometries(rows, alphabet):
+        dimension, constraints = template_paths(geometry, alphabet)
         for axes in combinations(range(len(geometry)), count):
-            passed += certify_widths(geometry, axes, dimension, constraints)
+            if certify_widths(geometry, axes, dimension, constraints, alphabet):
+                passed += 1
+            else:
+                print(f'Uncertified family: {alphabet=}, {geometry=}, {axes=}', flush=True)
             attempted += 1
         coefficients.cache_clear()
-    print(f'{passed} of {attempted} families with {count} varying widths certified')
+    print(f'{rows} rows, alphabet {alphabet}: {passed} of {attempted} families with {count} varying widths certified', flush=True)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--count', type=int, choices=range(2, 10), default=2)
-    search(parser.parse_args().count)
+    parser.add_argument('--four-rows', action='store_true', help='check four rows over five and six letters')
+    args = parser.parse_args()
+    cases = ((4, 5), (4, 6)) if args.four_rows else ((5, 4),)
+    for rows, alphabet in cases:
+        search(args.count, rows, alphabet)
