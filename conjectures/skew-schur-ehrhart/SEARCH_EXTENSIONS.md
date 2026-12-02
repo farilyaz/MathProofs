@@ -94,6 +94,16 @@ The follow-up finite search used widths $\{1,3,8\}$ and required at least five n
 
 The [linear-width replay](diagonal_widths.py) also tested families whose wide runs alternate between $W$ and $2W$, in both phases, with the other runs fixed at one. It checked every choice of at least five selected runs over five letters and at least four over six letters. The exact signs and Sturm counts certified all positive integer $W$ in 472 five-letter families and 1,486 six-letter families.
 
+## Interior coefficient windows
+
+For $H(z)=\sum_{j=0}^d a_jz^j$, take $s$ derivatives, reverse the resulting polynomial, take $d-s-m$ derivatives, then reverse again. Up to a positive scalar the result is
+$$
+\sum_{j=0}^{m} \binom{s+j}{s}\binom{d-s-j}{d-s-m}a_{s+j}z^j.
+$$
+Differentiation and reversal preserve real-rootedness. Thus a certified nonreal root of this degree-$m$ window certifies a nonreal root of $H$. The two derivatives give the binomial weights above after dividing by $s!(d-s-m)!$.
+
+The [window search](coefficient_window_search.py) checked every degree-six window of 24 complementary strips with 24 or 32 runs and two periodic width patterns. It certified all 9,952 windows, with underlying numerator degrees up to 761. The complete polynomials matched the independently calculated coefficient tails. The window conditions leave their full root counts undetermined.
+
 ## Replay
 
 ```sh
@@ -103,6 +113,7 @@ uv run --with python-flint python -B three_row_large_alphabets.py --rows 4 --unc
 python3 -B long_strip_search.py
 uv run --with python-flint python -B long_strip_search.py --full
 uv run --with python-flint python -B long_strip_search.py --middle
+uv run --with python-flint python -B coefficient_window_search.py
 uv run --with python-flint python -B staggered_search.py
 uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B diagonal_widths.py --unequal
