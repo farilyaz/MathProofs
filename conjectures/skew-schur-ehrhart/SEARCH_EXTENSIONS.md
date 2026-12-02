@@ -114,9 +114,9 @@ If a real polynomial $H$ has only real roots $r_i$ and leading coefficient $a$, 
 
 All 6,048 inequalities passed across the 24 complementary strips and 24 irregular shapes also used for the window tests, through numerator degree 1,226. The finite rational grid gives necessary conditions.
 
-## Complete root counts for the lower-degree cases
+## Complete root counts through degree 500
 
-A follow-up isolated every root of the numerators of degree at most 350 from the two window and Laguerre batches. All ten eligible complementary strips (degrees through 348) and all five eligible irregular shapes (degrees through 315) had only real roots. The other 33 numerators in these batches remain unchecked by complete root isolation.
+A follow-up isolated every root of the numerators of degree at most 350 from the two window and Laguerre batches. All ten eligible complementary strips (degrees through 348) and all five eligible irregular shapes (degrees through 315) had only real roots. A disjoint follow-up covered degrees 351 through 500. All eight eligible complementary strips (degrees through 475) and all seven eligible irregular shapes (degrees through 497) again had only real roots. Together the two replays certified complete counts for 30 numerators in the screening batches. The other 18 have degrees above 500.
 
 ## Replay
 
@@ -134,6 +134,8 @@ uv run --with python-flint python -B coefficient_window_search.py --width 12 --i
 uv run --with python-flint python -B laguerre_search.py
 uv run --with python-flint python -B coefficient_window_search.py --full-through 350
 uv run --with python-flint python -B coefficient_window_search.py --full-through 350 --irregular
+uv run --with python-flint python -B coefficient_window_search.py --full-from 351 --full-through 500
+uv run --with python-flint python -B coefficient_window_search.py --full-from 351 --full-through 500 --irregular
 uv run --with python-flint python -B staggered_search.py
 uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B diagonal_widths.py --unequal
