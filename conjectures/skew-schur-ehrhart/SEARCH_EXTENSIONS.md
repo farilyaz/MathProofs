@@ -46,6 +46,8 @@ Exact Sturm counts verified the largest available Jensen degree for every shift 
 
 A deeper replay computed $A_0$ through $A_{16}$ for the same 1,626 shapes. It found no obstruction in the moment matrices or in the 24,390 shifted Jensen polynomials, including degree 16. The replay uses exact FLINT determinants and certified root isolation. For symmetric moment matrices with positive leading principal minors, Sylvester's criterion lets the scanner skip the remaining minors. If a leading minor is zero, it still checks all principal minors. The original and accelerated tests agreed on whether an obstruction existed in 2,010 comparisons with generated coefficient sequences, including powers of $1+z$.
 
+The [finite-alphabet replay](tail_jensen_search.py) applies the same necessary condition to both ends of $H$ and to its reversal. It uses 11 coefficients at each end and tests degree $10-s$ for shifts $s=0,\ldots,8$. Across 300 seeded shapes with 6 to 16 rows and alphabets of 24 to 90 letters, all 5,400 Jensen polynomials had certified real roots. The largest underlying numerator degree was 1,293. No complete root counts were required.
+
 ## Neighborhood of the interlacing counterexample
 
 For two successive height-two runs sharing one row, the [focused search](nine_letter_neighborhood.py) certified all 273 complete numerators with alphabet sizes 8 through 20 and unordered width pairs from 1 through 6. Rotation exchanges the widths. This includes the nine-letter interlacing failure. Each individual numerator in this range has only real roots.
@@ -117,6 +119,7 @@ uv run --with python-flint python -B five_row_search.py
 uv run --with python-flint python -B five_row_search.py --mixed
 uv run --with python-flint python -B nine_letter_neighborhood.py
 uv run --with python-flint python -B tail_search.py --trials 3000 --flint
+uv run --with python-flint python -B tail_jensen_search.py
 python3 -B alphabet_limit.py --last-size 14 --length 8 --random-cases 600
 python3 -B alphabet_limit.py --last-size 14 --length 10 --jensen
 uv run --with python-flint python -B alphabet_limit.py --last-size 14 --length 17 --jensen --flint
