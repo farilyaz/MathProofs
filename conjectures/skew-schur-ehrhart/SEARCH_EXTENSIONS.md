@@ -120,9 +120,9 @@ A follow-up isolated every root of the numerators of degree at most 350 from the
 
 For the final replay, adjacent coefficient ratios guide the choice of dyadic points on the negative axis. Arb evaluates the polynomial at each point with rigorous interval arithmetic. An interval strictly above or below zero certifies its sign, and ambiguous intervals are skipped. A sign change between consecutive retained points gives a root in that open interval. The signs at zero and towards negative infinity can supply the two outer intervals. Each of the five numerators had as many sign changes as its degree, certifying that every root is real and simple. The verifier falls back to certified root isolation when the signs alone give a smaller count.
 
-## Complete root counts in three further irregular batches
+## Complete root counts for all 300 seeded irregular shapes
 
-The verifier applied the alternating-sign test to three fresh samples from the 300 seeded finite-alphabet shapes. Using zero-based indices, the samples start at 1, 2, and 3 and each advances by 13. All 69 numerators had as many certified sign changes as their degree, with degrees up to 1,164. These samples and the original offset-zero sample contain 93 distinct shapes, all with certified complete real-root counts. The other 207 shapes in the seeded search still have the coefficient-tail results.
+The verifier applied the alternating-sign test to three fresh samples from the 300 seeded finite-alphabet shapes. Using zero-based indices, the samples start at 1, 2, and 3 and each advances by 13. All 69 numerators had as many certified sign changes as their degree, with degrees up to 1,164. These samples and the original offset-zero sample contain 93 distinct shapes, all with certified complete real-root counts. Offsets 4 through 12 supplied the remaining 207 shapes, in nine batches of 23. Every numerator had as many certified sign changes as its degree. An independent enumeration confirmed 300 distinct shapes and maximum numerator degree 1,293. The complete counts therefore cover the entire seeded sample.
 
 ## Replay
 
@@ -147,7 +147,7 @@ uv run --with python-flint python -B coefficient_window_search.py --full-from 50
 uv run --with python-flint python -B coefficient_window_search.py --full-from 651 --full-through 800
 uv run --with python-flint python -B coefficient_window_search.py --full-from 651 --full-through 800 --irregular
 uv run --with python-flint python -B coefficient_window_search.py --full-from 801 --full-through 1226 --irregular
-for offset in 1 2 3; do
+for offset in 1 2 3 4 5 6 7 8 9 10 11 12; do
   uv run --with python-flint python -B coefficient_window_search.py --irregular --irregular-offset "$offset" --full-through 1500
 done
 uv run --with python-flint python -B staggered_search.py
