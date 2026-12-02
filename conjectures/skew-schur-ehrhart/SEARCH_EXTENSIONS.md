@@ -84,10 +84,15 @@ The middle-coefficient scan computes complete numerators for the 47- and 128-run
 
 The [three-row search](three_row_large_alphabets.py) checks the twelve connected, nonstraight geometries up to rotation over alphabets of 8, 11, 16, and 24 letters. Every run width takes values in $\{1,2,13\}$. A geometry fixed by rotation needs only one of each pair of reversed width lists. The 672 shapes per alphabet gave 2,688 complete root counts, all real-rooted through degree 69. The computation leaves unrestricted widths outside the four-through-seven-letter proof undecided.
 
+## Four rows over five and six letters
+
+The same [search](three_row_large_alphabets.py) checked all 90 connected nonstraight four-row geometries up to rotation over five letters and again over six letters. Each run width ranged over $\{1,2,13\}$. All 46,992 complete numerators were certified real-rooted, through degree 20. An independent orbit count gave 23,496 assignments per alphabet after identifying reversed width lists for rotation-symmetric geometries. Arbitrary widths in these two alphabet sizes remain open.
+
 ## Replay
 
 ```sh
 uv run --with python-flint python -B three_row_large_alphabets.py
+uv run --with python-flint python -B three_row_large_alphabets.py --rows 4
 python3 -B long_strip_search.py
 uv run --with python-flint python -B long_strip_search.py --full
 uv run --with python-flint python -B long_strip_search.py --middle

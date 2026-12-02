@@ -1,5 +1,6 @@
-"""Check all three-row geometries over selected alphabets beyond the proved range."""
+"""Check all three- or four-row geometries over selected alphabets beyond the proved range."""
 
+import argparse
 from itertools import product
 
 from certify_width_geometry import shape
@@ -8,13 +9,14 @@ from search import certified_root_count, dimension, numerator, real_root_count, 
 from verify_three_row_atlas import atlas_geometries
 
 
-def search():
+def search(rows):
+    alphabets, allowed_widths = {3: ((8, 11, 16, 24), (1, 2, 13)), 4: ((5, 6), (1, 2, 13))}[rows]
     checked = largest = 0
-    for alphabet in (8, 11, 16, 24):
+    for alphabet in alphabets:
         alphabet_count = 0
-        for geometry in atlas_geometries(3, alphabet):
-            rotation = tuple((3 - bottom, 3 - top) for top, bottom in reversed(geometry))
-            for widths in product((1, 2, 13), repeat=len(geometry)):
+        for geometry in atlas_geometries(rows, alphabet):
+            rotation = tuple((rows - bottom, rows - top) for top, bottom in reversed(geometry))
+            for widths in product(allowed_widths, repeat=len(geometry)):
                 if geometry == rotation and widths > widths[::-1]:
                     continue
                 diagram = shape(geometry, widths)
@@ -33,4 +35,6 @@ def search():
 
 
 if __name__ == '__main__':
-    search()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--rows', type=int, choices=(3, 4), default=3)
+    search(parser.parse_args().rows)
