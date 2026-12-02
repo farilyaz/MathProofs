@@ -80,9 +80,14 @@ A follow-up computed the complete numerators for all 30 strips with 16 runs in t
 
 The middle-coefficient scan computes complete numerators for the 47- and 128-run strips and tests every interior Newton inequality and consecutive $3\times3$ Toeplitz minor. If all roots are real, the nonnegative coefficients and positive constant term force every root to be negative. The coefficient sequence is then a convolution of positive two-term sequences. Its Toeplitz matrix is a product of nonnegative bidiagonal Toeplitz matrices, and Cauchy–Binet gives nonnegative minors. A violation of either test would certify a nonreal root after independently replaying the numerator. All 60 numerators passed both tests, through degree 3,065. The full root counts for these longer strips remain undetermined.
 
+## Three rows beyond the proved alphabet range
+
+The [three-row search](three_row_large_alphabets.py) checks the twelve connected, nonstraight geometries up to rotation over alphabets of 8, 11, 16, and 24 letters. Every run width takes values in $\{1,2,13\}$. A geometry fixed by rotation needs only one of each pair of reversed width lists. The 672 shapes per alphabet gave 2,688 complete root counts, all real-rooted through degree 69. The computation leaves unrestricted widths outside the four-through-seven-letter proof undecided.
+
 ## Replay
 
 ```sh
+uv run --with python-flint python -B three_row_large_alphabets.py
 python3 -B long_strip_search.py
 uv run --with python-flint python -B long_strip_search.py --full
 uv run --with python-flint python -B long_strip_search.py --middle
