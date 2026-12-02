@@ -76,11 +76,14 @@ The [long-strip search](long_strip_search.py) evaluated the polynomial two-state
 
 A follow-up computed the complete numerators for all 30 strips with 16 runs in this experiment. Exact polynomial multiplication recovers the numerator from the transfer counts, and certified root isolation found only real roots in every case, through degree 378. The complete numerators for six shorter strips agreed with the independent Jacobi–Trudi calculation. Each 16-run numerator also agreed with the separate coefficient-tail calculation at both ends.
 
+The middle-coefficient scan computes complete numerators for the 47- and 128-run strips and tests every interior Newton inequality and consecutive $3\times3$ Toeplitz minor. If all roots are real, the nonnegative coefficients and positive constant term force every root to be negative. The coefficient sequence is then a convolution of positive two-term sequences. Its Toeplitz matrix is a product of nonnegative bidiagonal Toeplitz matrices, and Cauchy–Binet gives nonnegative minors. A violation of either test would certify a nonreal root after independently replaying the numerator. All 60 numerators passed both tests, through degree 3,065. The full root counts for these longer strips remain undetermined.
+
 ## Replay
 
 ```sh
 python3 -B long_strip_search.py
 uv run --with python-flint python -B long_strip_search.py --full
+uv run --with python-flint python -B long_strip_search.py --middle
 uv run --with python-flint python -B staggered_search.py
 uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B five_row_pairs.py
