@@ -34,11 +34,12 @@ def coefficients(geometry, alphabet, widths):
     return numerator(*shape(geometry, widths), alphabet)
 
 
-def mixed_differences(samples, lengths):
+def mixed_differences(samples, lengths, degree):
     for axis, length in enumerate(lengths):
         remaining = [range(n) if i != axis else (0,) for i, n in enumerate(lengths)]
         for line in product(*remaining):
-            keys = [line[:axis] + (j,) + line[axis + 1:] for j in range(length)]
+            line_length = min(length, degree - sum(line) + 1)
+            keys = [line[:axis] + (j,) + line[axis + 1:] for j in range(line_length)]
             values = [samples[key] for key in keys]
             for key in keys:
                 samples[key] = values[0]
@@ -70,7 +71,11 @@ def verify_region(geometry, alphabet, cutoff, base, points, dimension, constrain
         h = bottom - top
         lengths.append(h * (alphabet - h) + 1)
     rows = {}
+    # The numerator has total width degree at most the polytope dimension.
+    # Higher-order mixed differences vanish, so only sample the lower set.
     for index in product(*(range(n) for n in lengths)):
+        if sum(index) > dimension:
+            continue
         widths = list(base)
         for axis, offset in zip(varying, index):
             widths[axis] += offset
@@ -79,7 +84,7 @@ def verify_region(geometry, alphabet, cutoff, base, points, dimension, constrain
         rows[index] = row
     constant = rows[(0,) * len(varying)]
     # Form the exact coefficient differences once, before evaluating at each rational point.
-    differences = mixed_differences(rows, lengths)
+    differences = mixed_differences(rows, lengths, dimension)
     for i, (p, q) in enumerate(points, 1):
         sign = (-1) ** (degree - i)
         assert sign * scaled_value(constant, p, q) > 0, (base, p, q)
