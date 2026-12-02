@@ -34,6 +34,14 @@ def coefficients(geometry, alphabet, widths):
     return numerator(*shape(geometry, widths), alphabet)
 
 
+@cache
+def varying_degree_bound(geometry, alphabet, varying):
+    """Count free coordinates whose interval spans a varying run."""
+    bounds = free_bounds(*shape(geometry, (1,) * len(geometry)), alphabet)
+    return sum(any(lower <= axis < upper for axis in varying)
+               for lower, upper in bounds.values())
+
+
 def mixed_differences(samples, lengths, degree):
     for axis, length in enumerate(lengths):
         remaining = [range(n) if i != axis else (0,) for i, n in enumerate(lengths)]
@@ -71,10 +79,10 @@ def verify_region(geometry, alphabet, cutoff, base, points, dimension, constrain
         h = bottom - top
         lengths.append(h * (alphabet - h) + 1)
     rows = {}
-    # The numerator has total width degree at most the polytope dimension.
-    # Higher-order mixed differences vanish, so only sample the lower set.
+    # Each jump inside a varying run uses a distinct free coordinate.
+    width_degree = varying_degree_bound(geometry, alphabet, varying)
     for index in product(*(range(n) for n in lengths)):
-        if sum(index) > dimension:
+        if sum(index) > width_degree:
             continue
         widths = list(base)
         for axis, offset in zip(varying, index):
@@ -84,7 +92,7 @@ def verify_region(geometry, alphabet, cutoff, base, points, dimension, constrain
         rows[index] = row
     constant = rows[(0,) * len(varying)]
     # Form the exact coefficient differences once, before evaluating at each rational point.
-    differences = mixed_differences(rows, lengths, dimension)
+    differences = mixed_differences(rows, lengths, width_degree)
     for i, (p, q) in enumerate(points, 1):
         sign = (-1) ** (degree - i)
         assert sign * scaled_value(constant, p, q) > 0, (base, p, q)
