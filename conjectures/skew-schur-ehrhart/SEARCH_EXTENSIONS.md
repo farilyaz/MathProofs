@@ -80,7 +80,9 @@ The [long-strip search](long_strip_search.py) evaluated the polynomial two-state
 
 A follow-up computed the complete numerators for all 30 strips with 16 runs in this experiment. Exact polynomial multiplication recovers the numerator from the transfer counts, and certified root isolation found only real roots in every case, through degree 378. The complete numerators for six shorter strips agreed with the independent Jacobi–Trudi calculation. Each 16-run numerator also agreed with the separate coefficient-tail calculation at both ends.
 
-The middle-coefficient scan computes complete numerators for the 47- and 128-run strips and tests every interior Newton inequality and consecutive $3\times3$ Toeplitz minor. If all roots are real, the nonnegative coefficients and positive constant term force every root to be negative. The coefficient sequence is then a convolution of positive two-term sequences. Its Toeplitz matrix is a product of nonnegative bidiagonal Toeplitz matrices, and Cauchy–Binet gives nonnegative minors. A violation of either test would certify a nonreal root after independently replaying the numerator. All 60 numerators passed both tests, through degree 3,065. The full root counts for these longer strips remain undetermined.
+The middle-coefficient scan computes complete numerators for the 47- and 128-run strips and tests every interior Newton inequality and consecutive $3\times3$ Toeplitz minor. If all roots are real, the nonnegative coefficients and positive constant term force every root to be negative. The coefficient sequence is then a convolution of positive two-term sequences. Its Toeplitz matrix is a product of nonnegative bidiagonal Toeplitz matrices, and Cauchy–Binet gives nonnegative minors. A violation of either test would certify a nonreal root after independently replaying the numerator. All 60 numerators passed both tests, through degree 3,065.
+
+The full-count replay then certified all 30 strips with 47 runs and all 30 with 128 runs. Each complete numerator had as many certified sign changes as its degree. The maximum degrees were 1,121 and 3,065, respectively. Together with the earlier 16-run root isolation, this certifies all 90 strips in the original two-ended experiment.
 
 ## Three rows beyond the proved alphabet range
 
@@ -132,6 +134,8 @@ uv run --with python-flint python -B three_row_large_alphabets.py --rows 4
 uv run --with python-flint python -B three_row_large_alphabets.py --rows 4 --uncovered
 python3 -B long_strip_search.py
 uv run --with python-flint python -B long_strip_search.py --full
+uv run --with python-flint python -B long_strip_search.py --full --full-runs 47
+uv run --with python-flint python -B long_strip_search.py --full --full-runs 128
 uv run --with python-flint python -B long_strip_search.py --middle
 uv run --with python-flint python -B coefficient_window_search.py
 uv run --with python-flint python -B coefficient_window_search.py --irregular

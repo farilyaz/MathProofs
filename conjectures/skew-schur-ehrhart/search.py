@@ -3,7 +3,7 @@
 
 import argparse
 from itertools import pairwise
-from math import comb, gcd
+from math import comb, exp2, floor, gcd, log2
 
 
 def determinant(matrix):
@@ -159,6 +159,40 @@ def certified_root_count(coefficients):
     if any(root.imag.contains(0) and not root.imag.is_zero() for root, _ in roots):
         return real_root_count(coefficients)
     return sum(multiplicity for root, multiplicity in roots if root.imag.is_zero())
+
+
+def sign_change_bound(row, subdivisions, precision):
+    """Count disjoint negative-root intervals using certified signs at dyadic points."""
+    from flint import arb, arb_poly, ctx
+
+    if len(row) <= 1 or any(coefficient <= 0 for coefficient in row):
+        return 0
+    # Adjacent coefficient ratios suggest where to sample. The proof uses only signs.
+    estimates = [log2(left) - log2(right) for left, right in zip(row, row[1:])]
+    bounds = [estimates[0] - 2, *estimates, estimates[-1] + 2]
+    logs = {left + (right - left) * j / subdivisions
+            for left, right in zip(bounds, bounds[1:]) for j in range(subdivisions)}
+    logs.add(bounds[-1])
+    previous_sign = 1  # The constant coefficient gives the sign at zero.
+    changes = 0
+    with ctx.workprec(precision):
+        polynomial = arb_poly(row)
+        for logarithm in sorted(logs):
+            exponent = floor(logarithm)
+            point = -arb(exp2(logarithm - exponent)) * arb(2)**exponent
+            value = polynomial(point)
+            sign = 1 if value > 0 else -1 if value < 0 else 0
+            if sign:
+                changes += sign != previous_sign
+                previous_sign = sign
+    # For positive leading coefficient, the sign at negative infinity is (-1)^degree.
+    return changes + (previous_sign != (-1)**(len(row) - 1))
+
+
+def has_full_sign_certificate(row):
+    degree = len(row) - 1
+    return (sign_change_bound(row, 4, 4096) == degree
+            or sign_change_bound(row, 12, 8192) == degree)
 
 
 def is_real_rooted(coefficients, count_roots=real_root_count):

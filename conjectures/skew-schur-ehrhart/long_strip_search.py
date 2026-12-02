@@ -4,7 +4,7 @@ from itertools import product
 from math import comb
 
 from column_transfer import count_complementary_strip
-from search import certified_root_count, determinant, numerator, real_root_count
+from search import certified_root_count, determinant, has_full_sign_certificate, numerator, real_root_count
 from tail_search import moment_obstruction
 from wide_run import shape_from_runs
 
@@ -71,9 +71,9 @@ def coefficient_obstruction(row):
     return None
 
 
-def search(full=False, middle=False):
-    checked = largest = 0
-    lengths = (16,) if full else (47, 128) if middle else (16, 47, 128)
+def search(full=False, middle=False, full_runs=16):
+    checked = largest = sign_certificates = 0
+    lengths = (full_runs,) if full else (47, 128) if middle else (16, 47, 128)
     for k,h in ((6,3),(7,3),(8,3),(8,4),(9,4),(10,5)):
         cross_check((1,3,2),k,h)
         if full or middle:
@@ -92,7 +92,9 @@ def search(full=False, middle=False):
                 head, tail = ends
                 assert row[:len(head)] == head and row[::-1][:len(tail)] == tail
                 obstruction = coefficient_obstruction(row) if middle else None
-                if obstruction or (full and certified_root_count(row) < degree):
+                by_signs = full and has_full_sign_certificate(row)
+                sign_certificates += by_signs
+                if obstruction or (full and not by_signs and certified_root_count(row) < degree):
                     diagram = strip_shape(widths, k, h)
                     assert numerator(*diagram, k) == row
                     if obstruction is None:
@@ -104,6 +106,8 @@ def search(full=False, middle=False):
             largest = max(largest,degree)
         if full or middle:
             print(f'Alphabet {k}, starting height {h}: checks passed', flush=True)
+    if full:
+        print(f'{sign_certificates} of {checked} numerators certified by alternating signs')
     method = 'full root counts' if full else 'coefficient checks' if middle else 'two-ended checks'
     print(f'{checked} {method} passed, maximum numerator degree {largest}')
 
@@ -112,6 +116,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--middle', action='store_true', help='test interior Newton inequalities and Toeplitz minors for the 47- and 128-run cases')
-    modes.add_argument('--full', action='store_true', help='count all real roots for the 16-run cases')
+    modes.add_argument('--full', action='store_true', help='count all real roots for the selected run count')
+    parser.add_argument('--full-runs', type=int, choices=(16, 47, 128), default=16,
+                        help='number of runs in full root-count mode')
     args = parser.parse_args()
-    search(full=args.full, middle=args.middle)
+    if args.full_runs != 16 and not args.full:
+        parser.error('--full-runs requires --full')
+    search(full=args.full, middle=args.middle, full_runs=args.full_runs)
