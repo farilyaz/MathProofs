@@ -86,7 +86,7 @@ The [three-row search](three_row_large_alphabets.py) checks the twelve connected
 
 ## Four rows over five and six letters
 
-The same [search](three_row_large_alphabets.py) checked all 90 connected nonstraight four-row geometries up to rotation over five letters and again over six letters. Each run width ranged over $\{1,2,13\}$. All 46,992 complete numerators were certified real-rooted, through degree 20. An independent orbit count gave 23,496 assignments per alphabet after identifying reversed width lists for rotation-symmetric geometries. Arbitrary widths in these two alphabet sizes remain open.
+The same [search](three_row_large_alphabets.py) checked all 90 connected nonstraight four-row geometries up to rotation over five letters and again over six letters. Each run width ranged over $\{1,2,13\}$. All 46,992 complete numerators were certified real-rooted, through degree 20. An independent orbit count gave 23,496 assignments per alphabet after identifying reversed width lists for rotation-symmetric geometries. The [single-run verifier](five_row_rays.py) also certified all 408 choices of geometry and widened run per alphabet. It keeps every other width equal to one and allows the selected width to be any positive integer. The verifier uses alternating exact signs and forward differences for the infinite range and Sturm counts below its cutoff. A four-row counterexample over five or six letters therefore needs at least two runs wider than one.
 
 ## Replay
 
@@ -102,6 +102,7 @@ uv run --with numpy python -B five_row_pairs.py
 uv run --with numpy python -B five_row_pairs.py --count 3
 uv run --with numpy python -B five_row_pairs.py --count 4
 uv run --with sympy python -B five_row_rays.py
+uv run --with sympy python -B five_row_rays.py --four-rows
 uv run --with python-flint python -B five_row_search.py
 uv run --with python-flint python -B five_row_search.py --mixed
 uv run --with python-flint python -B nine_letter_neighborhood.py
