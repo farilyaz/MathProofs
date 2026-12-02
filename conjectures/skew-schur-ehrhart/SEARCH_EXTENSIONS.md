@@ -106,6 +106,8 @@ The [window search](coefficient_window_search.py) checked every degree-six windo
 
 The finite-alphabet follow-up took every thirteenth shape from the seeded 300-shape Jensen search, starting with the first. It used exact Jacobi–Trudi determinants and polynomial multiplication to compute all 24 numerators, then checked both ends against the separate reciprocity calculation. Certified root isolation passed all 13,845 degree-six windows, through underlying numerator degree 1,226.
 
+Both batches were replayed at window degree twelve. All 9,808 strip windows and all 13,701 irregular-shape windows were certified real-rooted. A degree-six window is a further derivative-and-reversal reduction of a degree-twelve window containing it, up to a positive scalar, so the larger windows test more coefficients together.
+
 ## Replay
 
 ```sh
@@ -117,6 +119,8 @@ uv run --with python-flint python -B long_strip_search.py --full
 uv run --with python-flint python -B long_strip_search.py --middle
 uv run --with python-flint python -B coefficient_window_search.py
 uv run --with python-flint python -B coefficient_window_search.py --irregular
+uv run --with python-flint python -B coefficient_window_search.py --width 12
+uv run --with python-flint python -B coefficient_window_search.py --width 12 --irregular
 uv run --with python-flint python -B staggered_search.py
 uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B diagonal_widths.py --unequal

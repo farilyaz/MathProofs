@@ -18,19 +18,20 @@ def window_polynomial(row, start, width):
                       for j in range(width + 1)])
 
 
-def check_windows(row, alphabet, shape):
-    width = 6
+def check_windows(row, alphabet, shape, width):
     for start in range(len(row) - width):
         window = window_polynomial(row, start, width)
-        if certified_root_count(window) < width:
-            assert real_root_count(window) < width
+        while window and window[-1] == 0:
+            window.pop()
+        if window and certified_root_count(window) < len(window) - 1:
+            assert real_root_count(window) < len(window) - 1
             diagram = shape()
             assert numerator(*diagram, alphabet) == row
             raise RuntimeError(f'Verified counterexample: {diagram=}, {alphabet=}, {start=}, {window=}')
-    return len(row) - width
+    return max(0, len(row) - width)
 
 
-def search_irregular():
+def search_irregular(width=6):
     from flint import fmpz_poly
 
     from tail_jensen_search import flint_determinant, shapes
@@ -47,13 +48,13 @@ def search_irregular():
         row = [int(product_poly[i]) for i in range(degree + 1)]
         head, tail = numerator_ends(outer, inner, alphabet, d, c, 11)
         assert row[:len(head)] == head and row[::-1][:len(tail)] == tail
-        windows += check_windows(row, alphabet, lambda: (outer, inner))
+        windows += check_windows(row, alphabet, lambda: (outer, inner), width)
         largest = max(largest, degree)
         checked += 1
-    print(f'{windows} degree-six windows passed across {checked} irregular numerators, maximum degree {largest}')
+    print(f'{windows} degree-{width} windows passed across {checked} irregular numerators, maximum degree {largest}')
 
 
-def search():
+def search(width=6):
     checked = windows = largest = 0
     for alphabet, height in ((6, 3), (7, 3), (8, 3), (8, 4), (9, 4), (10, 5)):
         for length, pattern in product((24, 32), ((1, 1, 19, 2, 1, 3, 41), (1, 13, 1, 1, 1, 5, 23))):
@@ -61,17 +62,21 @@ def search():
             degree, (head, tail) = tails(widths, alphabet, height)
             row = full_numerator(widths, alphabet, height, degree)
             assert row[:len(head)] == head and row[::-1][:len(tail)] == tail
-            windows += check_windows(row, alphabet, lambda: strip_shape(widths, alphabet, height))
+            windows += check_windows(row, alphabet, lambda: strip_shape(widths, alphabet, height), width)
             largest = max(largest, degree)
             checked += 1
         print(f'Alphabet {alphabet}, starting height {height}: four numerators checked', flush=True)
-    print(f'{windows} degree-six windows passed across {checked} numerators, maximum degree {largest}')
+    print(f'{windows} degree-{width} windows passed across {checked} numerators, maximum degree {largest}')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--irregular', action='store_true', help='test a sample of the finite-alphabet Jensen shapes')
-    if parser.parse_args().irregular:
-        search_irregular()
+    parser.add_argument('--width', type=int, default=6, help='degree of each coefficient window')
+    args = parser.parse_args()
+    if args.width < 2:
+        parser.error('--width must be at least 2')
+    if args.irregular:
+        search_irregular(args.width)
     else:
-        search()
+        search(args.width)
