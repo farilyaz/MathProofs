@@ -26,13 +26,13 @@ def determinant(matrix):
     return sign * matrix[-1][-1]
 
 
-def tableau_count(outer, inner, alphabet, stretch):
+def tableau_count(outer, inner, alphabet, stretch, det=determinant):
     def entry(i, j):
         index = stretch * (outer[i] - inner[j]) - i + j
         return comb(index + alphabet - 1, alphabet - 1) if index >= 0 else 0
 
     rows = range(len(outer))
-    return determinant([[entry(i, j) for j in rows] for i in rows])
+    return det([[entry(i, j) for j in rows] for i in rows])
 
 
 def coordinate_bounds(outer, inner, alphabet, level, row):

@@ -1,10 +1,13 @@
-"""Search interior windows of complementary-strip Ehrhart numerators."""
+"""Search coefficient windows of complementary strips or irregular skew shapes."""
 
-from itertools import product
+import argparse
+from itertools import islice, product
 from math import comb
 
+from codegree import free_bounds
 from long_strip_search import full_numerator, strip_shape, tails
-from search import certified_root_count, numerator, primitive, real_root_count
+from search import certified_root_count, numerator, primitive, real_root_count, tableau_count
+from tail_search import earliest_codegree, numerator_ends
 
 
 def window_polynomial(row, start, width):
@@ -15,6 +18,41 @@ def window_polynomial(row, start, width):
                       for j in range(width + 1)])
 
 
+def check_windows(row, alphabet, shape):
+    width = 6
+    for start in range(len(row) - width):
+        window = window_polynomial(row, start, width)
+        if certified_root_count(window) < width:
+            assert real_root_count(window) < width
+            diagram = shape()
+            assert numerator(*diagram, alphabet) == row
+            raise RuntimeError(f'Verified counterexample: {diagram=}, {alphabet=}, {start=}, {window=}')
+    return len(row) - width
+
+
+def search_irregular():
+    from flint import fmpz_poly
+
+    from tail_jensen_search import flint_determinant, shapes
+
+    checked = windows = largest = 0
+    for outer, inner, alphabet in islice(shapes(), 0, None, 13):
+        bounds = free_bounds(outer, inner, alphabet)
+        d, c = len(bounds), earliest_codegree(bounds)
+        degree = d + 1 - c
+        counts = [tableau_count(outer, inner, alphabet, n, flint_determinant)
+                  for n in range(d + 2)]
+        product_poly = fmpz_poly(counts) * fmpz_poly([1, -1]) ** (d + 1)
+        assert all(product_poly[i] == 0 for i in range(degree + 1, d + 2))
+        row = [int(product_poly[i]) for i in range(degree + 1)]
+        head, tail = numerator_ends(outer, inner, alphabet, d, c, 11)
+        assert row[:len(head)] == head and row[::-1][:len(tail)] == tail
+        windows += check_windows(row, alphabet, lambda: (outer, inner))
+        largest = max(largest, degree)
+        checked += 1
+    print(f'{windows} degree-six windows passed across {checked} irregular numerators, maximum degree {largest}')
+
+
 def search():
     checked = windows = largest = 0
     for alphabet, height in ((6, 3), (7, 3), (8, 3), (8, 4), (9, 4), (10, 5)):
@@ -23,15 +61,7 @@ def search():
             degree, (head, tail) = tails(widths, alphabet, height)
             row = full_numerator(widths, alphabet, height, degree)
             assert row[:len(head)] == head and row[::-1][:len(tail)] == tail
-            width = 6
-            for start in range(degree - width + 1):
-                window = window_polynomial(row, start, width)
-                if certified_root_count(window) < width:
-                    assert real_root_count(window) < width
-                    diagram = strip_shape(widths, alphabet, height)
-                    assert numerator(*diagram, alphabet) == row
-                    raise RuntimeError(f'Verified counterexample: {diagram=}, {alphabet=}, {start=}, {window=}')
-                windows += 1
+            windows += check_windows(row, alphabet, lambda: strip_shape(widths, alphabet, height))
             largest = max(largest, degree)
             checked += 1
         print(f'Alphabet {alphabet}, starting height {height}: four numerators checked', flush=True)
@@ -39,4 +69,9 @@ def search():
 
 
 if __name__ == '__main__':
-    search()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--irregular', action='store_true', help='test a sample of the finite-alphabet Jensen shapes')
+    if parser.parse_args().irregular:
+        search_irregular()
+    else:
+        search()

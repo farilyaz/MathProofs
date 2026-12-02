@@ -104,6 +104,8 @@ Differentiation and reversal preserve real-rootedness. Thus a certified nonreal 
 
 The [window search](coefficient_window_search.py) checked every degree-six window of 24 complementary strips with 24 or 32 runs and two periodic width patterns. It certified all 9,952 windows, with underlying numerator degrees up to 761. The complete polynomials matched the independently calculated coefficient tails. The window conditions leave their full root counts undetermined.
 
+The finite-alphabet follow-up took every thirteenth shape from the seeded 300-shape Jensen search, starting with the first. It used exact Jacobi–Trudi determinants and polynomial multiplication to compute all 24 numerators, then checked both ends against the separate reciprocity calculation. Certified root isolation passed all 13,845 degree-six windows, through underlying numerator degree 1,226.
+
 ## Replay
 
 ```sh
@@ -114,6 +116,7 @@ python3 -B long_strip_search.py
 uv run --with python-flint python -B long_strip_search.py --full
 uv run --with python-flint python -B long_strip_search.py --middle
 uv run --with python-flint python -B coefficient_window_search.py
+uv run --with python-flint python -B coefficient_window_search.py --irregular
 uv run --with python-flint python -B staggered_search.py
 uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B diagonal_widths.py --unequal

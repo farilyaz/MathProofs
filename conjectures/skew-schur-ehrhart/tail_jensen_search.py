@@ -15,15 +15,20 @@ def flint_determinant(matrix):
     return int(fmpz_mat(matrix).det())
 
 
-def search():
+def shapes():
     rng = Random(20261203)
-    checked = tests = largest = 0
     for _ in range(300):
         alphabet = rng.randint(24, 90)
         rows = rng.randint(6, 16)
         outer, inner = random_shape(rng, rows, alphabet)
         if not inner[0] or any(product_cut(a, b, alphabet) for a, b in pairwise(column_runs(outer, inner))):
             continue
+        yield outer, inner, alphabet
+
+
+def search():
+    checked = tests = largest = 0
+    for outer, inner, alphabet in shapes():
         bounds = free_bounds(outer, inner, alphabet)
         d, c = len(bounds), earliest_codegree(bounds)
         ends = numerator_ends(outer, inner, alphabet, d, c, 11, flint_determinant)
