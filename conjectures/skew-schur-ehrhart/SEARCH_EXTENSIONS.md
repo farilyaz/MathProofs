@@ -108,6 +108,12 @@ The finite-alphabet follow-up took every thirteenth shape from the seeded 300-sh
 
 Both batches were replayed at window degree twelve. All 9,808 strip windows and all 13,701 irregular-shape windows were certified real-rooted. A degree-six window is a further derivative-and-reversal reduction of a degree-twelve window containing it, up to a positive scalar, so the larger windows test more coefficients together.
 
+## Generalized Laguerre inequalities
+
+If a real polynomial $H$ has only real roots $r_i$ and leading coefficient $a$, then $|H(x+iy)|^2=a^2\prod_i((x-r_i)^2+y^2)$ has nonnegative coefficients in $y^2$ for every real $x$. Writing $b_j=H^{(j)}(x)/j!$, the coefficients of $y^2$ and $y^4$ are $b_1^2-2b_0b_2$ and $b_2^2-2b_1b_3+2b_0b_4$. The [search](laguerre_search.py) checks both signs exactly at $x=-m10^k$, where $m$ is 1, 2, or 5 and $-10\le k\le10$. At a rational point with positive denominator $q$, the scaled derivative evaluations give a common positive power of $q$ in each expression.
+
+All 6,048 inequalities passed across the 24 complementary strips and 24 irregular shapes also used for the window tests, through numerator degree 1,226. The finite rational grid gives necessary conditions, and the full root counts remain open.
+
 ## Replay
 
 ```sh
@@ -121,6 +127,7 @@ uv run --with python-flint python -B coefficient_window_search.py
 uv run --with python-flint python -B coefficient_window_search.py --irregular
 uv run --with python-flint python -B coefficient_window_search.py --width 12
 uv run --with python-flint python -B coefficient_window_search.py --width 12 --irregular
+uv run --with python-flint python -B laguerre_search.py
 uv run --with python-flint python -B staggered_search.py
 uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B diagonal_widths.py --unequal
