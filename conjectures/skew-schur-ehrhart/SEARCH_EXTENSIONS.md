@@ -156,6 +156,12 @@ Reversing and complementing every column in a strict chain, then reversing the c
 
 The clustered-gap replay placed three consecutive deeper interfaces at the center of each strip. Over eight letters the central gaps were $(3,3,3)$ or $(3,2,3)$, and over ten letters they were $(4,4,4)$ or $(4,3,4)$. All other gaps were one. For 8- and 12-run shapes with the two uneven width patterns above, all 16 numerators had full real-root certificates, through degree 219. Each shape matched the independent determinant at stretches $1$, $2$, and $d+1$.
 
+## Deep overlaps at every interface
+
+The [deep-overlap search](deep_overlap_search.py) tests strips whose neighboring runs share at least two rows and are at least three rows away from the forced-product condition at every interface. At each of 6, 10, and 16 runs and each of 10, 14, and 18 letters, it draws eight distinct geometries from a fixed seed. Each geometry gets three width patterns. One favors narrow runs, one inserts widths 31 or 127 at every third run, and one makes the central run 127 columns wide with all other widths at most three.
+
+All 216 complete numerators had as many certified sign changes as their degree. The maximum degrees over 10, 14, and 18 letters were 181, 287, and 403, respectively. For every numerator the first and last five coefficients agreed with direct calculations using Ehrhart reciprocity and independently computed codegree. The plain Python determinant and coefficient transform also matched the FLINT output on a separate six-run check for each alphabet.
+
 ## Adaptive width search
 
 The [adaptive search](adaptive_width_search.py) starts with 36 seeded skew shapes over alphabets of eight through sixteen letters, with four through nine rows. At each of six rounds it chooses the twelve shapes with the smallest normalized Newton ratios. It then tries eight changes per chosen shape, replacing one through three run widths by values from $\{1,2,3,7,17,63\}$. The column geometry and alphabet stay fixed during each change. For degree $d$ and coefficients $a_j$, the score is the minimum of
@@ -246,6 +252,7 @@ uv run --with python-flint python -B close_shape_pairs.py --three-width-tails
 uv run --with python-flint python -B close_shape_pairs.py --three-width-faces
 uv run --with python-flint python -B close_shape_pairs.py --three-width-edges 8
 uv run --with python-flint python -B close_shape_pairs.py --three-width-edges 9
+uv run --with python-flint python -B deep_overlap_search.py
 for alphabet in 8 9; do
   for run in 0 1 2 3 4; do
     uv run --with python-flint python -B certify_wide_run.py 220,220,206,159,47,47 219 "$alphabet" "$run" --flint
