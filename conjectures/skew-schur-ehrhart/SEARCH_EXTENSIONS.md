@@ -172,6 +172,10 @@ All 156 distinct numerators in this mode had every root real, through degree 101
 
 The relative-spacing mode divides each log-root gap by the average of its neighbors, or by its sole neighbor at an endpoint. This prioritizes an unusually close pair relative to nearby roots. After the same four mutation rounds, the search checks every legal unit change in width, partition boundary, or alphabet size around the seven lowest-scoring shapes. All 277 distinct numerators were certified real-rooted. The smallest relative spacing fell from approximately 0.236608 to 0.188586. The closest relative pair occurred at degree 24 over eight letters, and that numerator independently passed the alternating-sign certificate.
 
+The closest relative-spacing shape has outer partition $(220,220,206,159,47,47)$ and inner partition $(219)$. For each of its five runs at alphabet sizes eight and nine, the verifier fixed all other run widths and allowed the chosen width to take any positive integer value. All ten families passed. The sign certificate began at width ten or earlier, so only 24 finite root counts were needed. The largest remaining width ranges are covered by the exact signs.
+
+The replay uses certified FLINT bounds to choose dyadic separators for each limiting polynomial. It checks the separator signs with integer arithmetic before taking forward differences. This avoids the slow symbolic separator search on this example. [Width certificate argument](WIDE_RUNS.md#certifying-all-widths-by-forward-differences)
+
 ## Replay
 
 ```sh
@@ -212,6 +216,11 @@ uv run --with python-flint python -B near_cut_search.py --cluster-gaps
 uv run --with python-flint python -B adaptive_width_search.py
 uv run --with python-flint python -B adaptive_width_search.py --root-gap
 uv run --with python-flint python -B adaptive_width_search.py --relative-gap
+for alphabet in 8 9; do
+  for run in 0 1 2 3 4; do
+    uv run --with python-flint python -B certify_wide_run.py 220,220,206,159,47,47 219 "$alphabet" "$run" --flint
+  done
+done
 uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B diagonal_widths.py --unequal
 uv run --with numpy python -B five_row_pairs.py

@@ -2,10 +2,13 @@
 """Prove real-rootedness for every positive width of one fixed column run."""
 
 import argparse
+from fractions import Fraction
+from math import floor
 from functools import cache
 
 from codegree import free_bounds, widening_threshold
-from search import column_height, column_runs, dimension, numerator, real_root_count
+from search import (certified_root_count, column_height, column_runs, dimension,
+                    has_full_sign_certificate, numerator, real_root_count)
 from wide_run import limit_numerator, widen
 
 
@@ -35,6 +38,34 @@ def separating_points(coefficients):
     return signed
 
 
+def flint_separating_points(coefficients):
+    """Use certified root balls to find dyadic separators."""
+    from flint import ctx, fmpz_poly
+
+    def dyadic(bound):
+        mantissa, exponent = bound.man_exp()
+        return Fraction(int(mantissa)) * Fraction(2)**int(exponent)
+
+    with ctx.workprec(128):
+        roots = fmpz_poly(coefficients).complex_roots()
+        degree = len(coefficients) - 1
+        if len(roots) != degree or any(m != 1 or not root.imag.is_zero() for root, m in roots):
+            raise ValueError('The limit numerator must have only simple real roots')
+        intervals = sorted((dyadic(root.real.lower()), dyadic(root.real.upper())) for root, _ in roots)
+
+    points = []
+    for i, ((_, left_upper), (right_lower, _)) in enumerate(zip(intervals, intervals[1:]), 1):
+        if left_upper >= right_lower:
+            raise ValueError('Certified root intervals overlap')
+        denominator = 1
+        while (numerator := floor(left_upper * denominator) + 1) >= right_lower * denominator:
+            denominator *= 2
+        sign = (-1) ** (degree - i)
+        assert sign * scaled_value(coefficients, numerator, denominator) > 0
+        points.append((numerator, denominator, sign))
+    return points
+
+
 def scaled_value(coefficients, p, q):
     result, scale = 0, 1
     for coefficient in reversed(coefficients):
@@ -49,7 +80,7 @@ def forward_differences(values):
         values = [right - left for left, right in zip(values, values[1:])]
 
 
-def certify(outer, inner, alphabet, index):
+def certify(outer, inner, alphabet, index, *, separators=separating_points, count_roots=real_root_count):
     if column_height(outer, inner) > alphabet:
         raise ValueError('The diagram has a column taller than the alphabet')
     runs = tuple(column_runs(outer, inner))
@@ -63,7 +94,7 @@ def certify(outer, inner, alphabet, index):
     cutoff, c = widening_threshold(free_bounds(outer, inner, alphabet), start_mark, start_mark + width)
     limit = limit_numerator(runs, index, alphabet, degree)
     assert len(limit) == degree + 2 - c
-    points = separating_points(limit)
+    points = separators(limit)
 
     @cache
     def coefficients(w):
@@ -96,10 +127,11 @@ def certify(outer, inner, alphabet, index):
         print(f'{p}/{q}, sign {sign:+d}, smallest signed forward difference {min(values)}')
     for w in range(1, start):
         row = coefficients(w)
-        if real_root_count(row) != len(row) - 1:
+        if count_roots(row) != len(row) - 1:
+            assert real_root_count(row) != len(row) - 1
             print(f'COUNTEREXAMPLE {w=} shape={widen(runs, index, w)} coefficients={row}')
             return False
-    print(f'All positive widths certified, including {start - 1} finite Sturm checks')
+    print(f'All positive widths certified, including {start - 1} finite root counts')
     return True
 
 
@@ -113,7 +145,14 @@ if __name__ == '__main__':
     parser.add_argument('inner', type=parse_partition)
     parser.add_argument('alphabet', type=int)
     parser.add_argument('run', type=int, help='zero-based run index from the left')
+    parser.add_argument('--flint', action='store_true', help='use certified FLINT root bounds and counts')
     args = parser.parse_args()
     inner = args.inner + (0,) * (len(args.outer) - len(args.inner))
-    if not certify(args.outer, inner, args.alphabet, args.run):
+    options = {}
+    if args.flint:
+        def count(row):
+            return len(row) - 1 if has_full_sign_certificate(row) else certified_root_count(row)
+
+        options = {'separators': flint_separating_points, 'count_roots': count}
+    if not certify(args.outer, inner, args.alphabet, args.run, **options):
         raise SystemExit(1)
