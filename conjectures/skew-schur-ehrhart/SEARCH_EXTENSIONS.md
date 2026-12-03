@@ -180,6 +180,10 @@ The [two-width follow-up](close_shape_pairs.py) searches around the same shape w
 
 Four eight-letter pairs also passed exact certificates for every point in their large-width regions. Numbering runs from zero at the left, the pairs $(0,1)$, $(0,2)$, $(0,3)$, and $(1,3)$ have certified common lower bounds 256, 128, 128, and 512, respectively. The two widths in each region can increase independently. None of the 20 complete two-width families passed the attempted common-separator partitions up to cutoff 16. The finite search found no nonreal root.
 
+The [quadratic-width replay](diagonal_widths.py) tested the same 20 pairs over eight and nine letters with widths $(W,W^2)$ and $(W^2,W)$, fixing the other runs at their original widths. All 40 families were certified for every positive integer $W$. Separators from finite samples covered 24 families. The other 16 involved the last run and required candidate separators from the leading polynomial in $W$.
+
+If $D$ bounds the total degree in the two selected widths and $D_2$ bounds the degree in the squared width, the substitution has degree at most $D+D_2$ in $W$. The verifier uses the free-coordinate bounds for both terms. Its highest nonzero forward difference gives the leading polynomial up to a positive factor. Certified FLINT bounds on that polynomial propose separators, and exact forward differences along the parameter then certify the infinite tail. Exact root counts cover the finite prefix. The earlier linear-width benchmark still certified all 5,569 earlier families with the tighter degree bound.
+
 ## Replay
 
 ```sh
@@ -228,6 +232,7 @@ for alphabet in 8 9; do
 done
 uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B diagonal_widths.py --unequal
+uv run --with numpy --with python-flint python -B diagonal_widths.py --quadratic-pairs
 uv run --with numpy python -B five_row_pairs.py
 uv run --with numpy python -B five_row_pairs.py --count 3
 uv run --with numpy python -B five_row_pairs.py --count 4
