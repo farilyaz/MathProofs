@@ -35,12 +35,12 @@ def endpoint_chains(alphabet, height, deficit):
 
 
 @cache
-def compatible_indices(alphabet, deficit, previous_height, height):
-    _, left_suffixes, _ = endpoint_chains(alphabet, previous_height, deficit)
-    right_prefixes, _, _ = endpoint_chains(alphabet, height, deficit)
+def compatible_indices(alphabet, deficit, previous_height, height, depth):
+    _, left_suffixes, _ = endpoint_chains(alphabet, previous_height, depth)
+    right_prefixes, _, _ = endpoint_chains(alphabet, height, depth)
     distance = alphabet - deficit
     return [tuple(i for i, suffix in enumerate(left_suffixes)
-                  if all(s + p <= distance for s, p in zip(suffix, reversed(prefix))))
+                  if all(s + p <= distance for s, p in zip(suffix[:deficit], reversed(prefix[:deficit]))))
             for prefix in right_prefixes]
 
 
@@ -57,8 +57,11 @@ def flint_kernel(alphabet, height, deficit):
     ]), len(prefixes), len(suffixes)
 
 
-def count_near_cut(heights, widths, alphabet, stretch, deficit=1, *, flint=False):
-    """Count a strip with every adjacent bottom-minus-top distance equal to k minus deficit."""
+def count_near_cut(heights, widths, alphabet, stretch, deficit=1, *, flint=False, gaps=None):
+    """Count a strip with adjacent distances equal to k minus the corresponding gaps."""
+    gaps = (deficit,) * (len(heights) - 1) if gaps is None else gaps
+    assert len(gaps) == len(heights) - 1
+    depth = max(gaps, default=1)
     if stretch == 0:
         return 1
 
@@ -68,10 +71,10 @@ def count_near_cut(heights, widths, alphabet, stretch, deficit=1, *, flint=False
     @cache
     def transfer(height, length):
         if flint:
-            kernel, n_prefixes, n_suffixes = flint_kernel(alphabet, height, deficit)
+            kernel, n_prefixes, n_suffixes = flint_kernel(alphabet, height, depth)
             weights = fmpz_mat([[comb(length - 1, j) for j in range(kernel.nrows())]])
             return fmpz_mat(n_prefixes, n_suffixes, (weights * kernel).entries())
-        _, suffix_states, kernel = endpoint_chains(alphabet, height, deficit)
+        _, suffix_states, kernel = endpoint_chains(alphabet, height, depth)
         weights = [comb(length - 1, j) for j in range(max(map(len, kernel)))]
         return [[sum(weight * row[suffix] for weight, row in zip(weights, chains))
                  for suffix in range(len(suffix_states))]
@@ -79,13 +82,13 @@ def count_near_cut(heights, widths, alphabet, stretch, deficit=1, *, flint=False
 
     previous_height = None
     previous = [1]
-    for height, width in zip(heights, widths, strict=True):
+    for i, (height, width) in enumerate(zip(heights, widths, strict=True)):
         matrix = transfer(height, width * stretch)
         if previous_height is None:
             incoming = [1] * (matrix.nrows() if flint else len(matrix))
         else:
             incoming = [sum(previous[i] for i in allowed)
-                        for allowed in compatible_indices(alphabet, deficit, previous_height, height)]
+                        for allowed in compatible_indices(alphabet, gaps[i - 1], previous_height, height, depth)]
         if flint:
             previous = (fmpz_mat([incoming]) * matrix).entries()
         else:

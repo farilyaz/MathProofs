@@ -144,6 +144,12 @@ The compressed transfer now groups columns by these profiles. It uses the same s
 
 The twelve-letter replay uses FLINT integer matrices for the transfer. It forms each run matrix by multiplying its binomial-weight row by the precomputed chain-count matrix. The resulting entries use the same exact sums as the plain Python transfer. The FLINT path agreed with all 160 short direct column counts and with the plain transfer at four stretches of a 48-run twelve-letter shape.
 
+## Mixed interface gaps
+
+A single strip can use different gaps $g$ at different interfaces. The transfer stores endpoint profiles through the largest gap in the strip. Each interface uses just the first $g$ coordinates of each profile. Both integer backends agreed with 216 direct tableau counts on three-run test shapes with gaps from one through three.
+
+The [mixed-gap replay](near_cut_search.py) tested 16 strips with 12 or 18 runs over eight and ten letters. The interface gaps repeat either $(1,3,2)$ or $(3,3,1,2)$, and each gap pattern was paired with two uneven width patterns. All numerators had as many certified sign changes as their degree, through degree 321. For each shape the transfer matched Jacobi–Trudi counts at stretches $1$, $2$, and $d+1$.
+
 ## Replay
 
 ```sh
@@ -178,6 +184,7 @@ uv run --with python-flint python -B near_cut_search.py --long
 uv run --with python-flint python -B near_cut_search.py --long --deficit 2 --alphabet 8
 uv run --with python-flint python -B near_cut_search.py --long --deficit 2 --alphabet 10
 uv run --with python-flint python -B near_cut_search.py --long --deficit 2 --alphabet 12 --flint-transfer
+uv run --with python-flint python -B near_cut_search.py --mixed
 uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B diagonal_widths.py --unequal
 uv run --with numpy python -B five_row_pairs.py
