@@ -1,10 +1,12 @@
 """Check variable-height skew shapes one row away from forced product cuts."""
 
+import argparse
 from itertools import pairwise, product
 
 from flint import fmpz_poly
 
 from column_transfer import count_by_columns
+from near_cut_transfer import count_near_cut
 from search import (certified_root_count, dimension, has_full_sign_certificate,
                     numerator, product_cut, real_root_count, tableau_count)
 from tail_jensen_search import flint_determinant
@@ -22,14 +24,18 @@ def make_runs(heights, widths, alphabet):
     return [(top + shift, bottom + shift, width) for top, bottom, width in runs]
 
 
-def search():
+def search(long=False):
     checked = largest = signs = 0
-    for alphabet in (6, 8, 10, 12):
+    for alphabet in ((6, 8, 10) if long else (6, 8, 10, 12)):
         low, high = alphabet // 2, alphabet - 2
         height_patterns = ((low, high), (low, low + 1, high), (high, high, low))
         width_patterns = ((1,), (1, 3, 17), (19, 1, 2), (1, 1, 37, 2))
+        lengths = (24, 48) if long else (6, 10)
+        if long:
+            height_patterns = height_patterns[:2]
+            width_patterns = width_patterns[1:3]
         batch = set()
-        for length, height_pattern, width_pattern in product((6, 10), height_patterns, width_patterns):
+        for length, height_pattern, width_pattern in product(lengths, height_patterns, width_patterns):
             heights = [height_pattern[i % len(height_pattern)] for i in range(length)]
             widths = [width_pattern[i % len(width_pattern)] for i in range(length)]
             runs = make_runs(heights, widths, alphabet)
@@ -39,7 +45,12 @@ def search():
             if diagram in batch:
                 continue
             d = dimension(*diagram, alphabet)
-            counts = [tableau_count(*diagram, alphabet, n, flint_determinant) for n in range(d + 2)]
+            if long:
+                counts = [count_near_cut(heights, widths, alphabet, n) for n in range(d + 2)]
+                for n in (1, 2, d + 1):
+                    assert counts[n] == tableau_count(*diagram, alphabet, n, flint_determinant)
+            else:
+                counts = [tableau_count(*diagram, alphabet, n, flint_determinant) for n in range(d + 2)]
             row = [int(x) for x in (fmpz_poly(counts) * fmpz_poly([1, -1]) ** (d + 1)).coeffs()[:d + 2]]
             assert row[0] == 1 and row[-1] == 0 and min(row) == 0
             while row[-1] == 0:
@@ -60,4 +71,6 @@ def search():
 
 
 if __name__ == '__main__':
-    search()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--long', action='store_true', help='use the compressed transfer on 24- and 48-run strips')
+    search(parser.parse_args().long)

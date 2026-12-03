@@ -132,6 +132,10 @@ Let $b$ be the bottom mark of the left column and $t$ the top mark of the right 
 
 The [search](near_cut_search.py) tested 96 shapes with varying column heights, 6 or 10 runs, and alphabet sizes 6, 8, 10, or 12. Every adjacent pair was one row away from a forced product cut. All numerators had as many certified sign changes as their degree, up to degree 261. Independent column counts checked the first positive stretch of one shape per alphabet.
 
+The [compressed transfer](near_cut_transfer.py) records the initial minimum-prefix length and final maximum-suffix length of each run. To compute a run of length $N$, it tabulates strict chains of column fillings grouped by those lengths and weights each chain with $j$ strict jumps by $\binom{N-1}{j}$. Consecutive run matrices compose by summing over compatible lengths $s+m<k$. The strict chains are computed once per height and alphabet, independently of the widths and stretch.
+
+This transfer passed 80 direct comparisons on short strips. The [long replay](near_cut_search.py) certified all 24 numerators from 24- and 48-run shapes over alphabets of six, eight, and ten letters, through degree 861. For each shape, independent Jacobi–Trudi counts matched the transfer at stretches $1$, $2$, and $d+1$, where $d$ is its polytope dimension.
+
 ## Replay
 
 ```sh
@@ -162,6 +166,7 @@ for offset in 1 2 3 4 5 6 7 8 9 10 11 12; do
 done
 uv run --with python-flint python -B staggered_search.py
 uv run --with python-flint python -B near_cut_search.py
+uv run --with python-flint python -B near_cut_search.py --long
 uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B diagonal_widths.py --unequal
 uv run --with numpy python -B five_row_pairs.py
