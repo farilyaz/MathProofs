@@ -42,6 +42,16 @@ For row lengths $\ell_i$ and $|z|\le R$, the first omitted row-bound term is $R^
 
 The replay tested truncation degrees 12, 20, 36, and 60 for all 1,626 connected skew shapes in the earlier search through outer size 14. Across 23,368 upper-half-plane truncation roots, none gave a certified nonreal zero of the infinite series. This leaves open the possibility of zeros outside the tested disks or where the remainder bound is inconclusive.
 
+#### Sharper remainder bounds
+
+Partition the cells into disjoint rectangles, each with height $h$ and width $w$ before stretching. A uniform random ordering restricts independently to the blocks, and any standard skew tableau must respect the row and column comparisons inside each block. The hook-length formula therefore bounds $A_n$ by
+$$ B_n=\prod_{(h,w)}\prod_{i=0}^{h-1}\frac{i!}{(nw+i)!}. $$
+For any fixed testing radius $R$, the ratio of terms $B_nR^n$ is
+$$ \frac{R}{\prod_{(h,w)}\prod_{i=0}^{h-1}\prod_{j=1}^{w}(nw+i+j)}. $$
+It decreases in $n$, so its first value in the omitted tail gives a geometric bound whenever that value is below one.
+
+The replay includes 12 exact terms beyond each truncation before applying the geometric bound. It takes the smallest certified bound from three partitions: single rows, groups of equal consecutive row spans, and column runs. The three rectangle bounds dominated the exact coefficients at stretches one through three in 14,634 comparisons. For shape $(3,3,2)/(1)$ at truncation degree 12 and radius 12, the combined bound was about 8.91 times smaller than the original row bound. The full replay with the sharper bound finished with the same 23,368 candidates and no certified nonreal zero.
+
 ## Shifted Jensen polynomials
 
 Write $\gamma_j=j!A_j$. A second exact obstruction is a nonreal root of any shifted Jensen polynomial
