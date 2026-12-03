@@ -52,6 +52,12 @@ It decreases in $n$, so its first value in the omitted tail gives a geometric bo
 
 The replay includes 12 exact terms beyond each truncation before applying the geometric bound. It takes the smallest certified bound from three partitions: single rows, groups of equal consecutive row spans, and column runs. The three rectangle bounds dominated the exact coefficients at stretches one through three in 14,634 comparisons. For shape $(3,3,2)/(1)$ at truncation degree 12 and radius 12, the combined bound was about 8.91 times smaller than the original row bound. The full replay with the sharper bound finished with the same 23,368 candidates and no certified nonreal zero.
 
+#### Ruling out truncation artifacts
+
+A disk centered on a root of $P_m$ can also be checked against a longer truncation. The replay isolates the roots of $P_{84}$ and counts how many enclosures lie entirely inside the disk. Each enclosure must lie strictly inside or strictly outside. The same product of boundary-distance lower bounds then applies to $P_{84}$, and the tail after degree 84 is bounded using twelve additional exact terms and the rectangle estimate. Rouché's theorem transfers the disk root count to $G$ whenever the boundary bound dominates this tail. In particular, it can certify a zero-free disk around an apparent root of the shorter truncation.
+
+Every one of the 23,368 candidate centers in the 1,626-shape replay had a certified zero-free disk of positive radius. The replay certifies these disks only. It leaves the rest of the complex plane untested. A separate check certified an artifact disk for the quadratic Taylor polynomial of the exponential and found a genuinely nonreal root of a quartic using the same refined count.
+
 ## Shifted Jensen polynomials
 
 Write $\gamma_j=j!A_j$. A second exact obstruction is a nonreal root of any shifted Jensen polynomial
