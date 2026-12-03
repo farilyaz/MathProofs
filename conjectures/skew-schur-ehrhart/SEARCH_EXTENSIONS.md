@@ -156,6 +156,16 @@ Reversing and complementing every column in a strict chain, then reversing the c
 
 The clustered-gap replay placed three consecutive deeper interfaces at the center of each strip. Over eight letters the central gaps were $(3,3,3)$ or $(3,2,3)$, and over ten letters they were $(4,4,4)$ or $(4,3,4)$. All other gaps were one. For 8- and 12-run shapes with the two uneven width patterns above, all 16 numerators had full real-root certificates, through degree 219. Each shape matched the independent determinant at stretches $1$, $2$, and $d+1$.
 
+## Adaptive width search
+
+The [adaptive search](adaptive_width_search.py) starts with 36 seeded skew shapes over alphabets of eight through sixteen letters, with four through nine rows. At each of six rounds it chooses the twelve shapes with the smallest normalized Newton ratios. It then tries eight changes per chosen shape, replacing one through three run widths by values from $\{1,2,3,7,17,63\}$. The column geometry and alphabet stay fixed during each change. For degree $d$ and coefficients $a_j$, the score is the minimum of
+$$
+\frac{j(d-j)a_j^2}{(j+1)(d-j+1)a_{j-1}a_{j+1}}
+$$
+over interior indices with positive denominator. Real-rootedness requires these ratios to be at least one.
+
+All 565 distinct numerators were certified by alternating signs, through degree 115. The lowest ratio fell from approximately $1.067055$ among the initial shapes to $1.066019$ in the full search. The ratios guided candidate selection, and the exact sign certificates verified every candidate.
+
 ## Replay
 
 ```sh
@@ -193,6 +203,7 @@ uv run --with python-flint python -B near_cut_search.py --long --deficit 2 --alp
 uv run --with python-flint python -B near_cut_search.py --mixed
 uv run --with python-flint python -B near_cut_search.py --single-gap
 uv run --with python-flint python -B near_cut_search.py --cluster-gaps
+uv run --with python-flint python -B adaptive_width_search.py
 uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B diagonal_widths.py --unequal
 uv run --with numpy python -B five_row_pairs.py
