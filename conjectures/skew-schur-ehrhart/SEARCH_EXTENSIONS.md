@@ -188,6 +188,8 @@ The [limit-guided two-width replay](close_shape_pairs.py) completed all 20 indep
 
 The complement consists of the boundary rays with one width fixed in $\{1,\ldots,15\}$. Along each ray, the verifier uses the one-width leading polynomial to find separators, certifies the unbounded tail, and counts the roots of each earlier polynomial exactly. For some rays the coarsest dyadic separators lay too close to a limiting root. Choosing separators from the middle half of each certified gap resolved the remaining rays. This covers every positive integer pair of widths, with the other three fixed at their original values.
 
+The three-width replay checked all ten choices of three runs at each of the two alphabet sizes. For all 20 choices, limit separators gave exact certificates throughout the region where each selected width is at least 16. All three widths can vary independently there. The remaining three-width regions, where one or more selected widths are below 16, are outside this certificate.
+
 ## Replay
 
 ```sh
@@ -230,6 +232,7 @@ uv run --with python-flint python -B adaptive_width_search.py --root-gap
 uv run --with python-flint python -B adaptive_width_search.py --relative-gap
 uv run --with python-flint python -B close_shape_pairs.py
 uv run --with python-flint python -B close_shape_pairs.py --limit-tails
+uv run --with python-flint python -B close_shape_pairs.py --three-width-tails
 for alphabet in 8 9; do
   for run in 0 1 2 3 4; do
     uv run --with python-flint python -B certify_wide_run.py 220,220,206,159,47,47 219 "$alphabet" "$run" --flint

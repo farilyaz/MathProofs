@@ -56,14 +56,14 @@ def tail_cutoff(geometry, fixed, alphabet, pair, dimension, constraints):
     return None
 
 
-def limit_tail(geometry, fixed, alphabet, pair, dimension, constraints):
-    degree = varying_degree_bound(geometry, alphabet, pair)
+def limit_tail(geometry, fixed, alphabet, axes, dimension, constraints):
+    degree = varying_degree_bound(geometry, alphabet, axes)
     candidates = []
-    for faster in ((None,) if len(pair) == 1 else (None, *pair)):
+    for faster in ((None,) if len(axes) == 1 else (None, *axes)):
         cap = degree + (varying_degree_bound(geometry, alphabet, (faster,)) if faster is not None else 0)
         block = [
             coefficients(geometry, alphabet, tuple(
-                w**2 if axis == faster else w if axis in pair else value for axis, value in enumerate(fixed)
+                w**2 if axis == faster else w if axis in axes else value for axis, value in enumerate(fixed)
             ))
             for w in range(16, 17 + cap)
         ]
@@ -73,10 +73,10 @@ def limit_tail(geometry, fixed, alphabet, pair, dimension, constraints):
                 candidates.append(points)
 
     for start in (16, 32, 64, 128, 256, 512):
-        base = tuple(start if i in pair else value for i, value in enumerate(fixed))
+        base = tuple(start if i in axes else value for i, value in enumerate(fixed))
         for points in candidates:
             try:
-                verify_region(geometry, alphabet, start, base, points, dimension, constraints, varying=pair)
+                verify_region(geometry, alphabet, start, base, points, dimension, constraints, varying=axes)
             except AssertionError:
                 continue
             return start
@@ -125,6 +125,19 @@ def search_limits():
     print(f'{complete} of 20 independent-width families certified for all positive widths')
 
 
+def search_three_tails():
+    geometry, fixed = close_shape_geometry()
+    certified = 0
+    for alphabet in (8, 9):
+        dimension, constraints = template_paths(geometry, alphabet)
+        for axes in combinations(range(len(geometry)), 3):
+            cutoff = limit_tail(geometry, fixed, alphabet, axes, dimension, constraints)
+            certified += cutoff is not None
+            print(f'{alphabet=}, {axes=}, {cutoff=}', flush=True)
+            coefficients.cache_clear()
+    print(f'{certified} of 20 three-width tails certified')
+
+
 def close_shape_geometry():
     diagram = (220, 220, 206, 159, 47, 47), (219, 0, 0, 0, 0, 0)
     runs = tuple(column_runs(*diagram))
@@ -168,8 +181,13 @@ def search():
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--limit-tails', action='store_true', help='certify tails and boundary rays using growth limits')
-    if parser.parse_args().limit_tails:
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--three-width-tails', action='store_true', help='certify regions with three large widths')
+    modes.add_argument('--limit-tails', action='store_true', help='certify tails and boundary rays using growth limits')
+    args = parser.parse_args()
+    if args.three_width_tails:
+        search_three_tails()
+    elif args.limit_tails:
         search_limits()
     else:
         search()
