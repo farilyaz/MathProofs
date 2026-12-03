@@ -3,27 +3,12 @@
 import argparse
 from itertools import combinations
 
-from certify_wide_run import flint_separating_points, forward_differences, scaled_value
+from certify_wide_run import flint_separating_points, forward_differences, limit_points, scaled_value
 from certify_width_geometry import coefficients, shape, template_paths, varying_degree_bound
 from column_transfer import count_by_columns
 from five_row_pairs import points
 from search import certified_root_count, column_runs, has_full_sign_certificate, real_root_count, tableau_count
 from verify_three_row_atlas import atlas_geometries
-
-
-def limit_points(block):
-    from flint import fmpz_poly
-
-    differences = [fmpz_poly(row) for row in block]
-    leading = differences[0]
-    while len(differences) > 1:
-        differences = [right - left for left, right in zip(differences, differences[1:])]
-        if differences[0]:
-            leading = differences[0]
-    try:
-        return [(p, q) for p, q, _ in flint_separating_points(list(map(int, leading.coeffs())))]
-    except ValueError:
-        return []
 
 
 def certify(geometry, rates, dimension, paths, alphabet=4, *, fixed_widths=None, powers=None):

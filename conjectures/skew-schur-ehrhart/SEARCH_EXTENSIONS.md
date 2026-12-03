@@ -184,6 +184,10 @@ The [quadratic-width replay](diagonal_widths.py) tested the same 20 pairs over e
 
 If $D$ bounds the total degree in the two selected widths and $D_2$ bounds the degree in the squared width, the substitution has degree at most $D+D_2$ in $W$. The verifier uses the free-coordinate bounds for both terms. Its highest nonzero forward difference gives the leading polynomial up to a positive factor. Certified FLINT bounds on that polynomial propose separators, and exact forward differences along the parameter then certify the infinite tail. Exact root counts cover the finite prefix. The earlier linear-width benchmark still certified all 5,569 earlier families with the tighter degree bound.
 
+The [limit-guided two-width replay](close_shape_pairs.py) completed all 20 independent-width families around the same shape over eight and nine letters. It tried separators from the leading polynomials along $(W,W)$, $(W,W^2)$, and $(W^2,W)$. For every pair, the exact mixed differences certified the entire region where both widths are at least 16.
+
+The complement consists of the boundary rays with one width fixed in $\{1,\ldots,15\}$. Along each ray, the verifier uses the one-width leading polynomial to find separators, certifies the unbounded tail, and counts the roots of each earlier polynomial exactly. For some rays the coarsest dyadic separators lay too close to a limiting root. Choosing separators from the middle half of each certified gap resolved the remaining rays. This covers every positive integer pair of widths, with the other three fixed at their original values.
+
 ## Replay
 
 ```sh
@@ -225,6 +229,7 @@ uv run --with python-flint python -B adaptive_width_search.py
 uv run --with python-flint python -B adaptive_width_search.py --root-gap
 uv run --with python-flint python -B adaptive_width_search.py --relative-gap
 uv run --with python-flint python -B close_shape_pairs.py
+uv run --with python-flint python -B close_shape_pairs.py --limit-tails
 for alphabet in 8 9; do
   for run in 0 1 2 3 4; do
     uv run --with python-flint python -B certify_wide_run.py 220,220,206,159,47,47 219 "$alphabet" "$run" --flint

@@ -1,10 +1,11 @@
 """Test pairs of widths around the shape selected by relative root spacing."""
 
+import argparse
 from itertools import combinations, product
 
 from adaptive_width_search import verify_counterexample
-from certify_wide_run import flint_separating_points
-from certify_width_geometry import coefficients, shape, template_paths, verify_region
+from certify_wide_run import flint_separating_points, limit_points
+from certify_width_geometry import coefficients, shape, template_paths, varying_degree_bound, verify_region
 from search import certified_root_count, column_runs, has_full_sign_certificate
 
 
@@ -55,11 +56,84 @@ def tail_cutoff(geometry, fixed, alphabet, pair, dimension, constraints):
     return None
 
 
-def search():
+def limit_tail(geometry, fixed, alphabet, pair, dimension, constraints):
+    degree = varying_degree_bound(geometry, alphabet, pair)
+    candidates = []
+    for faster in ((None,) if len(pair) == 1 else (None, *pair)):
+        cap = degree + (varying_degree_bound(geometry, alphabet, (faster,)) if faster is not None else 0)
+        block = [
+            coefficients(geometry, alphabet, tuple(
+                w**2 if axis == faster else w if axis in pair else value for axis, value in enumerate(fixed)
+            ))
+            for w in range(16, 17 + cap)
+        ]
+        for centered in (True, False):
+            points = limit_points(block, centered=centered)
+            if points:
+                candidates.append(points)
+
+    for start in (16, 32, 64, 128, 256, 512):
+        base = tuple(start if i in pair else value for i, value in enumerate(fixed))
+        for points in candidates:
+            try:
+                verify_region(geometry, alphabet, start, base, points, dimension, constraints, varying=pair)
+            except AssertionError:
+                continue
+            return start
+        row = coefficients(geometry, alphabet, base)
+        if not has_full_sign_certificate(row) and certified_root_count(row) < len(row) - 1:
+            verify_counterexample(shape(geometry, base), alphabet, row)
+    return None
+
+
+def certify_edges(geometry, fixed, alphabet, pair, bound, dimension, constraints):
+    seen = set()
+    for axis, other in (pair, pair[::-1]):
+        for width in range(1, bound):
+            edge = list(fixed)
+            edge[axis] = width
+            edge = tuple(edge)
+            cutoff = limit_tail(geometry, edge, alphabet, (other,), dimension, constraints)
+            if cutoff is None:
+                print(f'Uncertified edge: {alphabet=}, {pair=}, {axis=}, {width=}', flush=True)
+                return False
+            for value in range(1, cutoff):
+                base = edge[:other] + (value,) + edge[other + 1:]
+                if base in seen:
+                    continue
+                seen.add(base)
+                row = coefficients(geometry, alphabet, base)
+                if not has_full_sign_certificate(row) and certified_root_count(row) < len(row) - 1:
+                    verify_counterexample(shape(geometry, base), alphabet, row)
+    return True
+
+
+def search_limits():
+    geometry, fixed = close_shape_geometry()
+    tails = complete = 0
+    for alphabet in (8, 9):
+        dimension, constraints = template_paths(geometry, alphabet)
+        for pair in combinations(range(len(geometry)), 2):
+            cutoff = limit_tail(geometry, fixed, alphabet, pair, dimension, constraints)
+            if cutoff is not None:
+                tails += 1
+                covered = certify_edges(geometry, fixed, alphabet, pair, cutoff, dimension, constraints)
+                complete += covered
+                print(f'{alphabet=}, {pair=}, {cutoff=}, complete coverage {covered}', flush=True)
+            coefficients.cache_clear()
+    print(f'{tails} of 20 independent-width tails certified with limit separators')
+    print(f'{complete} of 20 independent-width families certified for all positive widths')
+
+
+def close_shape_geometry():
     diagram = (220, 220, 206, 159, 47, 47), (219, 0, 0, 0, 0, 0)
     runs = tuple(column_runs(*diagram))
     geometry = tuple((top, bottom) for top, bottom, _ in runs)
-    fixed = tuple(width for _, _, width in runs)
+    return geometry, tuple(width for _, _, width in runs)
+
+
+def search():
+    geometry, fixed = close_shape_geometry()
     passed = tails = finite = largest = 0
     for alphabet in (8, 9):
         dimension, constraints = template_paths(geometry, alphabet)
@@ -93,4 +167,9 @@ def search():
 
 
 if __name__ == '__main__':
-    search()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--limit-tails', action='store_true', help='certify tails and boundary rays using growth limits')
+    if parser.parse_args().limit_tails:
+        search_limits()
+    else:
+        search()

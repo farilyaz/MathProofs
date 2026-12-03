@@ -38,7 +38,7 @@ def separating_points(coefficients):
     return signed
 
 
-def flint_separating_points(coefficients):
+def flint_separating_points(coefficients, *, centered=False):
     """Use certified root balls to find dyadic separators."""
     from flint import ctx, fmpz_poly
 
@@ -57,6 +57,10 @@ def flint_separating_points(coefficients):
     for i, ((_, left_upper), (right_lower, _)) in enumerate(zip(intervals, intervals[1:]), 1):
         if left_upper >= right_lower:
             raise ValueError('Certified root intervals overlap')
+        if centered:
+            quarter = (right_lower - left_upper) / 4
+            left_upper += quarter
+            right_lower -= quarter
         denominator = 1
         while (numerator := floor(left_upper * denominator) + 1) >= right_lower * denominator:
             denominator *= 2
@@ -64,6 +68,21 @@ def flint_separating_points(coefficients):
         assert sign * scaled_value(coefficients, numerator, denominator) > 0
         points.append((numerator, denominator, sign))
     return points
+
+
+def limit_points(block, *, centered=False):
+    from flint import fmpz_poly
+
+    differences = [fmpz_poly(row) for row in block]
+    leading = differences[0]
+    while len(differences) > 1:
+        differences = [right - left for left, right in zip(differences, differences[1:])]
+        if differences[0]:
+            leading = differences[0]
+    try:
+        return [(p, q) for p, q, _ in flint_separating_points(list(map(int, leading.coeffs())), centered=centered)]
+    except ValueError:
+        return []
 
 
 def scaled_value(coefficients, p, q):
