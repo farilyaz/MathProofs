@@ -56,8 +56,9 @@ def mixed_differences(samples, lengths, degree):
     return [row for row in samples.values() if any(row)]
 
 
-def verify_region(geometry, alphabet, cutoff, base, points, dimension, constraints):
-    varying = tuple(i for i, width in enumerate(base) if width == cutoff)
+def verify_region(geometry, alphabet, cutoff, base, points, dimension, constraints, *, varying=None):
+    if varying is None:
+        varying = tuple(i for i, width in enumerate(base) if width == cutoff)
     if not varying:
         row = coefficients(geometry, alphabet, base)
         assert not points and real_root_count(row) == len(row) - 1

@@ -176,6 +176,10 @@ The closest relative-spacing shape has outer partition $(220,220,206,159,47,47)$
 
 The replay uses certified FLINT bounds to choose dyadic separators for each limiting polynomial. It checks the separator signs with integer arithmetic before taking forward differences. This avoids the slow symbolic separator search on this example. [Width certificate argument](WIDE_RUNS.md#certifying-all-widths-by-forward-differences)
 
+The [two-width follow-up](close_shape_pairs.py) searches around the same shape with two selected widths varying and the remaining three fixed. Over eight and nine letters, it certified all 9,902 distinct numerators on the grid $\{1,\ldots,16,24,32,47,64,112,128,256\}$, through degree 36.
+
+Four eight-letter pairs also passed exact certificates for every point in their large-width regions. Numbering runs from zero at the left, the pairs $(0,1)$, $(0,2)$, $(0,3)$, and $(1,3)$ have certified common lower bounds 256, 128, 128, and 512, respectively. The two widths in each region can increase independently. None of the 20 complete two-width families passed the attempted common-separator partitions up to cutoff 16. The finite search found no nonreal root.
+
 ## Replay
 
 ```sh
@@ -216,6 +220,7 @@ uv run --with python-flint python -B near_cut_search.py --cluster-gaps
 uv run --with python-flint python -B adaptive_width_search.py
 uv run --with python-flint python -B adaptive_width_search.py --root-gap
 uv run --with python-flint python -B adaptive_width_search.py --relative-gap
+uv run --with python-flint python -B close_shape_pairs.py
 for alphabet in 8 9; do
   for run in 0 1 2 3 4; do
     uv run --with python-flint python -B certify_wide_run.py 220,220,206,159,47,47 219 "$alphabet" "$run" --flint
