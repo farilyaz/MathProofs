@@ -154,6 +154,8 @@ A further replay tested 16 strips with 12 or 24 runs and one strongly coupled ce
 
 Reversing and complementing every column in a strict chain, then reversing the chain order, exchanges the initial prefix and final suffix profiles. The transfer uses this identity to construct a kernel with the smaller profile depth on the initial side and transpose it when needed. The optimization agreed with direct column counts in 48 checks and with Jacobi–Trudi at stretches 2 and 300 for two twelve-letter strips.
 
+The clustered-gap replay placed three consecutive deeper interfaces at the center of each strip. Over eight letters the central gaps were $(3,3,3)$ or $(3,2,3)$, and over ten letters they were $(4,4,4)$ or $(4,3,4)$. All other gaps were one. For 8- and 12-run shapes with the two uneven width patterns above, all 16 numerators had full real-root certificates, through degree 219. Each shape matched the independent determinant at stretches $1$, $2$, and $d+1$.
+
 ## Replay
 
 ```sh
@@ -190,6 +192,7 @@ uv run --with python-flint python -B near_cut_search.py --long --deficit 2 --alp
 uv run --with python-flint python -B near_cut_search.py --long --deficit 2 --alphabet 12 --flint-transfer
 uv run --with python-flint python -B near_cut_search.py --mixed
 uv run --with python-flint python -B near_cut_search.py --single-gap
+uv run --with python-flint python -B near_cut_search.py --cluster-gaps
 uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B diagonal_widths.py --unequal
 uv run --with numpy python -B five_row_pairs.py
