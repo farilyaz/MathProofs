@@ -166,6 +166,10 @@ over interior indices with positive denominator. Real-rootedness requires these 
 
 All 565 distinct numerators were certified by alternating signs, through degree 115. The lowest ratio fell from approximately $1.067055$ among the initial shapes to $1.066019$ in the full search. The ratios guided candidate selection, and the exact sign certificates verified every candidate.
 
+The root-spacing mode chooses candidates by the smallest distance between neighboring logarithms of root magnitudes. It starts with 20 seeded shapes, then spends four rounds proposing changes to widths, outer and inner partition boundaries, or alphabet size from the seven best-scoring shapes. The ranking uses approximations to the logarithms after a certified root count. Invalid diagrams and forced product cuts are filtered before counting.
+
+All 156 distinct numerators in this mode had every root real, through degree 101. Refinement reduced the smallest observed logarithmic spacing from approximately 0.132561 to 0.084994. The degree-101 shape with the closest roots also passed an independent alternating-sign certificate.
+
 ## Replay
 
 ```sh
@@ -204,6 +208,7 @@ uv run --with python-flint python -B near_cut_search.py --mixed
 uv run --with python-flint python -B near_cut_search.py --single-gap
 uv run --with python-flint python -B near_cut_search.py --cluster-gaps
 uv run --with python-flint python -B adaptive_width_search.py
+uv run --with python-flint python -B adaptive_width_search.py --root-gap
 uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B diagonal_widths.py --unequal
 uv run --with numpy python -B five_row_pairs.py
