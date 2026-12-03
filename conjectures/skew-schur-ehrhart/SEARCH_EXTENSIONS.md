@@ -146,9 +146,13 @@ The twelve-letter replay uses FLINT integer matrices for the transfer. It forms 
 
 ## Mixed interface gaps
 
-A single strip can use different gaps $g$ at different interfaces. The transfer stores endpoint profiles through the largest gap in the strip. Each interface uses just the first $g$ coordinates of each profile. Both integer backends agreed with 216 direct tableau counts on three-run test shapes with gaps from one through three.
+A single strip can use different gaps $g$ at different interfaces. The transfer stores separate prefix and suffix depths for each run. Each depth equals the gap at the corresponding interface, and a free endpoint uses an empty profile. A transition only compares profiles at its own gap, so a single deep interface does not enlarge the state spaces elsewhere. Both integer backends agreed with 216 direct tableau counts on three-run test shapes with gaps from one through three.
 
 The [mixed-gap replay](near_cut_search.py) tested 16 strips with 12 or 18 runs over eight and ten letters. The interface gaps repeat either $(1,3,2)$ or $(3,3,1,2)$, and each gap pattern was paired with two uneven width patterns. All numerators had as many certified sign changes as their degree, through degree 321. For each shape the transfer matched Jacobi–Trudi counts at stretches $1$, $2$, and $d+1$.
+
+A further replay tested 16 strips with 12 or 24 runs and one strongly coupled central interface. The central gap ranged from three to five, and every other gap was one. All 16 numerators had full real-root certificates over ten and twelve letters, through degree 779. Both backends agreed with 384 direct column counts for short shapes using gaps from one through four.
+
+Reversing and complementing every column in a strict chain, then reversing the chain order, exchanges the initial prefix and final suffix profiles. The transfer uses this identity to construct a kernel with the smaller profile depth on the initial side and transpose it when needed. The optimization agreed with direct column counts in 48 checks and with Jacobi–Trudi at stretches 2 and 300 for two twelve-letter strips.
 
 ## Replay
 
@@ -185,6 +189,7 @@ uv run --with python-flint python -B near_cut_search.py --long --deficit 2 --alp
 uv run --with python-flint python -B near_cut_search.py --long --deficit 2 --alphabet 10
 uv run --with python-flint python -B near_cut_search.py --long --deficit 2 --alphabet 12 --flint-transfer
 uv run --with python-flint python -B near_cut_search.py --mixed
+uv run --with python-flint python -B near_cut_search.py --single-gap
 uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B diagonal_widths.py --unequal
 uv run --with numpy python -B five_row_pairs.py
