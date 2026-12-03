@@ -140,7 +140,9 @@ This transfer passed 80 direct comparisons on short strips. The [long replay](ne
 
 More generally, write $g=k-(b-t)$ for the gap from the forced-product condition. At a shared row, let the left slack be its maximum minus its entry, and the right slack be its entry minus its minimum. The comparison fails when the two slacks sum to less than $g$. Left slacks are weakly decreasing down their column, and right slacks are weakly increasing. For every threshold $e$ from zero to $g-1$, let $s_e$ count the suffix whose left slack is at most $e$, and let $m_{g-1-e}$ count the prefix whose right slack is at most $g-1-e$. The interface is compatible exactly when $s_e+m_{g-1-e}\le b-t$ for every $e$.
 
-The compressed transfer now groups columns by these profiles. It uses the same strict-chain counts and weights as before and composes successive matrices by the profile criterion. The generalized implementation matched 160 direct column counts over gaps one and two. Over alphabets of eight and ten letters, all 16 tested 24- and 48-run numerators had certified full real-root counts. Each numerator also matched independent Jacobi–Trudi counts at stretches $1$, $2$, and $d+1$.
+The compressed transfer now groups columns by these profiles. It uses the same strict-chain counts and weights as before and composes successive matrices by the profile criterion. The generalized implementation matched 160 direct column counts over gaps one and two. Over alphabets of eight and ten letters, all 16 tested 24- and 48-run numerators had certified full real-root counts. The eight twelve-letter cases also had complete real-root certificates, through degree 1,123. Each numerator matched independent Jacobi–Trudi counts at stretches $1$, $2$, and $d+1$.
+
+The twelve-letter replay uses FLINT integer matrices for the transfer. It forms each run matrix by multiplying its binomial-weight row by the precomputed chain-count matrix. The resulting entries use the same exact sums as the plain Python transfer. The FLINT path agreed with all 160 short direct column counts and with the plain transfer at four stretches of a 48-run twelve-letter shape.
 
 ## Replay
 
@@ -175,6 +177,7 @@ uv run --with python-flint python -B near_cut_search.py
 uv run --with python-flint python -B near_cut_search.py --long
 uv run --with python-flint python -B near_cut_search.py --long --deficit 2 --alphabet 8
 uv run --with python-flint python -B near_cut_search.py --long --deficit 2 --alphabet 10
+uv run --with python-flint python -B near_cut_search.py --long --deficit 2 --alphabet 12 --flint-transfer
 uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B diagonal_widths.py --unequal
 uv run --with numpy python -B five_row_pairs.py

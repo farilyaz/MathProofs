@@ -24,7 +24,7 @@ def make_runs(heights, widths, alphabet, deficit=1):
     return [(top + shift, bottom + shift, width) for top, bottom, width in runs]
 
 
-def search(long=False, deficit=1, only_alphabet=None):
+def search(long=False, deficit=1, only_alphabet=None, flint_transfer=False):
     checked = largest = signs = 0
     alphabets = (8, 10, 12) if deficit == 2 else (6, 8, 10) if long else (6, 8, 10, 12)
     for alphabet in alphabets:
@@ -49,7 +49,7 @@ def search(long=False, deficit=1, only_alphabet=None):
                 continue
             d = dimension(*diagram, alphabet)
             if long:
-                counts = [count_near_cut(heights, widths, alphabet, n, deficit) for n in range(d + 2)]
+                counts = [count_near_cut(heights, widths, alphabet, n, deficit, flint=flint_transfer) for n in range(d + 2)]
                 for n in (1, 2, d + 1):
                     assert counts[n] == tableau_count(*diagram, alphabet, n, flint_determinant)
             else:
@@ -78,7 +78,10 @@ if __name__ == '__main__':
     parser.add_argument('--long', action='store_true', help='use the compressed transfer on 24- and 48-run strips')
     parser.add_argument('--deficit', type=int, choices=(1, 2), default=1)
     parser.add_argument('--alphabet', type=int, choices=(8, 10, 12), help='replay one alphabet')
+    parser.add_argument('--flint-transfer', action='store_true', help='use FLINT integer matrices in long mode')
     args = parser.parse_args()
+    if args.flint_transfer and not args.long:
+        parser.error('--flint-transfer requires --long')
     if args.alphabet == 12 and args.long and args.deficit == 1:
         parser.error('the one-row-gap long batch covers alphabets 6, 8, and 10')
-    search(args.long, args.deficit, args.alphabet)
+    search(args.long, args.deficit, args.alphabet, args.flint_transfer)

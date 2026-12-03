@@ -44,13 +44,33 @@ def compatible_indices(alphabet, deficit, previous_height, height):
             for prefix in right_prefixes]
 
 
-def count_near_cut(heights, widths, alphabet, stretch, deficit=1):
+@cache
+def flint_kernel(alphabet, height, deficit):
+    from flint import fmpz_mat
+
+    prefixes, suffixes, kernel = endpoint_chains(alphabet, height, deficit)
+    order = max(map(len, kernel))
+    return fmpz_mat([
+        [chains[j][s] if j < len(chains) else 0
+         for chains in kernel for s in range(len(suffixes))]
+        for j in range(order)
+    ]), len(prefixes), len(suffixes)
+
+
+def count_near_cut(heights, widths, alphabet, stretch, deficit=1, *, flint=False):
     """Count a strip with every adjacent bottom-minus-top distance equal to k minus deficit."""
     if stretch == 0:
         return 1
 
+    if flint:
+        from flint import fmpz_mat
+
     @cache
     def transfer(height, length):
+        if flint:
+            kernel, n_prefixes, n_suffixes = flint_kernel(alphabet, height, deficit)
+            weights = fmpz_mat([[comb(length - 1, j) for j in range(kernel.nrows())]])
+            return fmpz_mat(n_prefixes, n_suffixes, (weights * kernel).entries())
         _, suffix_states, kernel = endpoint_chains(alphabet, height, deficit)
         weights = [comb(length - 1, j) for j in range(max(map(len, kernel)))]
         return [[sum(weight * row[suffix] for weight, row in zip(weights, chains))
@@ -62,11 +82,14 @@ def count_near_cut(heights, widths, alphabet, stretch, deficit=1):
     for height, width in zip(heights, widths, strict=True):
         matrix = transfer(height, width * stretch)
         if previous_height is None:
-            incoming = [1] * len(matrix)
+            incoming = [1] * (matrix.nrows() if flint else len(matrix))
         else:
             incoming = [sum(previous[i] for i in allowed)
                         for allowed in compatible_indices(alphabet, deficit, previous_height, height)]
-        previous = [sum(count * value for count, value in zip(incoming, column))
-                    for column in zip(*matrix)]
+        if flint:
+            previous = (fmpz_mat([incoming]) * matrix).entries()
+        else:
+            previous = [sum(count * value for count, value in zip(incoming, column))
+                        for column in zip(*matrix)]
         previous_height = height
-    return sum(previous)
+    return int(sum(previous))
