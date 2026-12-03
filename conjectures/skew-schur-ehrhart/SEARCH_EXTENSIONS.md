@@ -188,7 +188,10 @@ The [limit-guided two-width replay](close_shape_pairs.py) completed all 20 indep
 
 The complement consists of the boundary rays with one width fixed in $\{1,\ldots,15\}$. Along each ray, the verifier uses the one-width leading polynomial to find separators, certifies the unbounded tail, and counts the roots of each earlier polynomial exactly. For some rays the coarsest dyadic separators lay too close to a limiting root. Choosing separators from the middle half of each certified gap resolved the remaining rays. This covers every positive integer pair of widths, with the other three fixed at their original values.
 
-The three-width replay checked all ten choices of three runs at each of the two alphabet sizes. For all 20 choices, limit separators gave exact certificates throughout the region where each selected width is at least 16. All three widths can vary independently there. The remaining three-width regions, where one or more selected widths are below 16, are outside this certificate.
+The three-width replay checked all ten choices of three runs at each of the two alphabet sizes. For all 20 choices, limit separators gave exact certificates throughout the region where each selected width is at least 16. All three widths can vary independently there.
+
+
+The boundary-face replay fixes one of the three selected widths at each integer from 1 through 15. It certifies the other two widths independently from 16 upward by exact mixed forward differences. The two unselected widths stay at their original values. All 450 labeled faces per alphabet passed, corresponding to 447 distinct faces per alphabet after merging duplicates. Together with the all-large regions, this covers every point of the 20 three-width families with at least two selected widths at least 16. The three-width cases with two or more selected widths below 16 still require coverage.
 
 ## Replay
 
@@ -233,6 +236,7 @@ uv run --with python-flint python -B adaptive_width_search.py --relative-gap
 uv run --with python-flint python -B close_shape_pairs.py
 uv run --with python-flint python -B close_shape_pairs.py --limit-tails
 uv run --with python-flint python -B close_shape_pairs.py --three-width-tails
+uv run --with python-flint python -B close_shape_pairs.py --three-width-faces
 for alphabet in 8 9; do
   for run in 0 1 2 3 4; do
     uv run --with python-flint python -B certify_wide_run.py 220,220,206,159,47,47 219 "$alphabet" "$run" --flint

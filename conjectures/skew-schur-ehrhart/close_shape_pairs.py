@@ -1,7 +1,7 @@
-"""Test pairs of widths around the shape selected by relative root spacing."""
+"""Certify width families around the shape selected by relative root spacing."""
 
 import argparse
-from itertools import combinations, product
+from itertools import chain, combinations, product
 
 from adaptive_width_search import verify_counterexample
 from certify_wide_run import flint_separating_points, limit_points
@@ -56,9 +56,8 @@ def tail_cutoff(geometry, fixed, alphabet, pair, dimension, constraints):
     return None
 
 
-def limit_tail(geometry, fixed, alphabet, axes, dimension, constraints):
+def limit_candidates(geometry, fixed, alphabet, axes):
     degree = varying_degree_bound(geometry, alphabet, axes)
-    candidates = []
     for faster in ((None,) if len(axes) == 1 else (None, *axes)):
         cap = degree + (varying_degree_bound(geometry, alphabet, (faster,)) if faster is not None else 0)
         block = [
@@ -70,11 +69,17 @@ def limit_tail(geometry, fixed, alphabet, axes, dimension, constraints):
         for centered in (True, False):
             points = limit_points(block, centered=centered)
             if points:
-                candidates.append(points)
+                yield points
 
-    for start in (16, 32, 64, 128, 256, 512):
+
+def limit_tail(geometry, fixed, alphabet, axes, dimension, constraints, starts=(16, 32, 64, 128, 256, 512)):
+    generated = limit_candidates(geometry, fixed, alphabet, axes)
+    tried = []
+    for start in starts:
         base = tuple(start if i in axes else value for i, value in enumerate(fixed))
-        for points in candidates:
+        for index, points in enumerate(chain(tuple(tried), generated)):
+            if index == len(tried):
+                tried.append(points)
             try:
                 verify_region(geometry, alphabet, start, base, points, dimension, constraints, varying=axes)
             except AssertionError:
@@ -138,6 +143,35 @@ def search_three_tails():
     print(f'{certified} of 20 three-width tails certified')
 
 
+def search_three_faces():
+    geometry, fixed = close_shape_geometry()
+    for alphabet in (8, 9):
+        dimension, constraints = template_paths(geometry, alphabet)
+        verified = total = 0
+        results = {}
+        for triple in combinations(range(len(geometry)), 3):
+            for axis in triple:
+                axes = tuple(i for i in triple if i != axis)
+                for width in range(1, 16):
+                    base = list(fixed)
+                    base[axis] = width
+                    for varying in axes:
+                        base[varying] = 16
+                    face = tuple(base)
+                    key = axes, face
+                    if key not in results:
+                        results[key] = limit_tail(
+                            geometry, face, alphabet, axes, dimension, constraints, starts=(16,)
+                        ) == 16
+                        coefficients.cache_clear()
+                    verified += results[key]
+                    total += 1
+                    if not results[key]:
+                        print(f'Uncertified face: {alphabet=}, {triple=}, {axis=}, {width=}', flush=True)
+            print(f'Alphabet {alphabet}: {verified} of {total} labeled faces certified after {triple}', flush=True)
+        print(f'Alphabet {alphabet}: {sum(results.values())} of {len(results)} distinct faces certified', flush=True)
+
+
 def close_shape_geometry():
     diagram = (220, 220, 206, 159, 47, 47), (219, 0, 0, 0, 0, 0)
     runs = tuple(column_runs(*diagram))
@@ -182,10 +216,13 @@ def search():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--three-width-faces', action='store_true', help='certify regions with two large widths and one small width')
     modes.add_argument('--three-width-tails', action='store_true', help='certify regions with three large widths')
     modes.add_argument('--limit-tails', action='store_true', help='certify tails and boundary rays using growth limits')
     args = parser.parse_args()
-    if args.three_width_tails:
+    if args.three_width_faces:
+        search_three_faces()
+    elif args.three_width_tails:
         search_three_tails()
     elif args.limit_tails:
         search_limits()
