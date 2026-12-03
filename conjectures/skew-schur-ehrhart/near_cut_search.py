@@ -1,0 +1,63 @@
+"""Check variable-height skew shapes one row away from forced product cuts."""
+
+from itertools import pairwise, product
+
+from flint import fmpz_poly
+
+from column_transfer import count_by_columns
+from search import (certified_root_count, dimension, has_full_sign_certificate,
+                    numerator, product_cut, real_root_count, tableau_count)
+from tail_jensen_search import flint_determinant
+from wide_run import shape_from_runs
+
+
+def make_runs(heights, widths, alphabet):
+    runs = []
+    top = 0
+    for height, width in zip(heights, widths, strict=True):
+        bottom = top + height
+        runs.append((top, bottom, width))
+        top = bottom - alphabet + 1
+    shift = -runs[-1][0]
+    return [(top + shift, bottom + shift, width) for top, bottom, width in runs]
+
+
+def search():
+    checked = largest = signs = 0
+    for alphabet in (6, 8, 10, 12):
+        low, high = alphabet // 2, alphabet - 2
+        height_patterns = ((low, high), (low, low + 1, high), (high, high, low))
+        width_patterns = ((1,), (1, 3, 17), (19, 1, 2), (1, 1, 37, 2))
+        batch = set()
+        for length, height_pattern, width_pattern in product((6, 10), height_patterns, width_patterns):
+            heights = [height_pattern[i % len(height_pattern)] for i in range(length)]
+            widths = [width_pattern[i % len(width_pattern)] for i in range(length)]
+            runs = make_runs(heights, widths, alphabet)
+            assert all(a[1] - b[0] == alphabet - 1 and not product_cut(a, b, alphabet)
+                       for a, b in pairwise(runs))
+            diagram = shape_from_runs(runs)
+            if diagram in batch:
+                continue
+            d = dimension(*diagram, alphabet)
+            counts = [tableau_count(*diagram, alphabet, n, flint_determinant) for n in range(d + 2)]
+            row = [int(x) for x in (fmpz_poly(counts) * fmpz_poly([1, -1]) ** (d + 1)).coeffs()[:d + 2]]
+            assert row[0] == 1 and row[-1] == 0 and min(row) == 0
+            while row[-1] == 0:
+                row.pop()
+            by_signs = has_full_sign_certificate(row)
+            if not by_signs and certified_root_count(row) < len(row) - 1:
+                assert numerator(*diagram, alphabet) == row
+                assert real_root_count(row) < len(row) - 1
+                raise RuntimeError(f'Verified counterexample: {diagram=}, {alphabet=}, {row=}')
+            if not batch:
+                assert counts[1] == count_by_columns(*diagram, alphabet, 1)
+            batch.add(diagram)
+            signs += by_signs
+            largest = max(largest, len(row) - 1)
+        checked += len(batch)
+        print(f'Alphabet {alphabet}: {len(batch)} complete root counts passed', flush=True)
+    print(f'{checked} numerators certified, {signs} by signs, maximum degree {largest}')
+
+
+if __name__ == '__main__':
+    search()

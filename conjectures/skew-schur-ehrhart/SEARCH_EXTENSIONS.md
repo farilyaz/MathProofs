@@ -126,6 +126,12 @@ For the final replay, adjacent coefficient ratios guide the choice of dyadic poi
 
 The verifier applied the alternating-sign test to three fresh samples from the 300 seeded finite-alphabet shapes. Using zero-based indices, the samples start at 1, 2, and 3 and each advances by 13. All 69 numerators had as many certified sign changes as their degree, with degrees up to 1,164. These samples and the original offset-zero sample contain 93 distinct shapes, all with certified complete real-root counts. Offsets 4 through 12 supplied the remaining 207 shapes, in nine batches of 23. Every numerator had as many certified sign changes as its degree. An independent enumeration confirmed 300 distinct shapes and maximum numerator degree 1,293. The complete counts therefore cover the entire seeded sample.
 
+## Interfaces one row away from a product cut
+
+Let $b$ be the bottom mark of the left column and $t$ the top mark of the right column, with $b-t=k-1$ for alphabet size $k$. At a shared row $i$, the maximum left entry is $k-b+i$, exactly one above the minimum right entry $i-t$. The comparison fails precisely when both extrema are attained in the same row. In an increasing column, entries attaining their upper bounds occupy a suffix, and entries attaining their lower bounds occupy a prefix. If those lengths are $s$ on the left and $m$ on the right, the two extremal segments intersect precisely when $b-s+1\le t+m$, or $s+m\ge k$. Thus only the two extremal lengths determine each interface.
+
+The [search](near_cut_search.py) tested 96 shapes with varying column heights, 6 or 10 runs, and alphabet sizes 6, 8, 10, or 12. Every adjacent pair was one row away from a forced product cut. All numerators had as many certified sign changes as their degree, up to degree 261. Independent column counts checked the first positive stretch of one shape per alphabet.
+
 ## Replay
 
 ```sh
@@ -155,6 +161,7 @@ for offset in 1 2 3 4 5 6 7 8 9 10 11 12; do
   uv run --with python-flint python -B coefficient_window_search.py --irregular --irregular-offset "$offset" --full-through 1500
 done
 uv run --with python-flint python -B staggered_search.py
+uv run --with python-flint python -B near_cut_search.py
 uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B diagonal_widths.py --unequal
 uv run --with numpy python -B five_row_pairs.py
