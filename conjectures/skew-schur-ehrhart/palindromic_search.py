@@ -39,7 +39,7 @@ def check_palindromic(diagram, alphabet, row):
         verify_counterexample(diagram, alphabet, row)
 
 
-def search(last_size, max_alphabet):
+def search(last_size, max_alphabet, *, visit=None):
     screened = monic = two_matched = three_matched = palindromes = dilations = largest = 0
     seen = set()
     for size in range(1, last_size + 1):
@@ -78,6 +78,8 @@ def search(last_size, max_alphabet):
                     continue
                 palindromes += 1
                 check_palindromic(diagram, alphabet, row)
+                if visit is not None:
+                    visit(diagram, alphabet, row)
                 seen.add((diagram, alphabet))
                 largest = max(largest, degree)
                 for factor in range(2, c + 1):
@@ -90,6 +92,8 @@ def search(last_size, max_alphabet):
                     scaled_degree = d + 1 - c // factor
                     scaled = complete_row(enlarged, alphabet, d, scaled_degree)
                     check_palindromic(enlarged, alphabet, scaled)
+                    if visit is not None:
+                        visit(enlarged, alphabet, scaled)
                     seen.add(key)
                     dilations += 1
                     largest = max(largest, scaled_degree)

@@ -195,6 +195,14 @@ The [search](palindromic_search.py) uses reciprocity to compare opposite ends be
 
 Of 171,253 screened pairs, 787 were monic and 285 matched the first two coefficients at both ends. All 285 also matched the first three and were fully palindromic. The search added 517 new dilations as it ran, some of which later reappeared in the initial scan. All 789 distinct verified pairs were real-rooted, through numerator degree 107. The agreement of the first two coefficients did not have a false positive in this range.
 
+### Perturbations near reciprocal roots
+
+The [perturbation replay](near_palindrome_search.py) starts from the 504 distinct palindromic pairs and dilations found with outer size at most 16 before dilation and alphabets at most 18. The multiplicity of $-1$ in a numerator of degree $e$ is $e-2\deg\Gamma$. No seed had a repeated root at $-1$.
+
+For a negative root $\rho$ of $\Gamma$, the two corresponding roots of $H$ are $-\exp(a)$ and $-\exp(-a)$ with $a=2\operatorname{arsinh}(1/(2\sqrt{-\rho}))$. The replay ranks seeds by the closest logarithmic gap at the center of the reciprocal roots, including the root $-1$ when present. The smallest observed central gap was approximately $0.11613087$. It chooses the 48 closest seeds, then changes one alphabet size, partition boundary, or run width at a time.
+
+All 928 distinct retained perturbations were nonpalindromic and had as many certified sign changes as their degree, through degree 105. A separate group of 21 perturbations agreed with the plain Python numerator and direct Sturm root count.
+
 ## Deep overlaps at every interface
 
 The [deep-overlap search](deep_overlap_search.py) tests strips whose neighboring runs share at least two rows and are at least three rows away from the forced-product condition at every interface. At each of 6, 10, and 16 runs and each of 10, 14, and 18 letters, it draws eight distinct geometries from a fixed seed. Each geometry gets three width patterns. One favors narrow runs, one inserts widths 31 or 127 at every third run, and one makes the central run 127 columns wide with all other widths at most three.
@@ -293,6 +301,7 @@ uv run --with python-flint python -B close_shape_pairs.py --three-width-edges 8
 uv run --with python-flint python -B close_shape_pairs.py --three-width-edges 9
 uv run --with python-flint python -B deep_overlap_search.py
 uv run --with python-flint python -B palindromic_search.py --last-size 18 --max-alphabet 24
+uv run --with python-flint python -B near_palindrome_search.py
 for alphabet in 8 9; do
   for run in 0 1 2 3 4; do
     uv run --with python-flint python -B certify_wide_run.py 220,220,206,159,47,47 219 "$alphabet" "$run" --flint
