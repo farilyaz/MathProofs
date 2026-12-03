@@ -32,7 +32,15 @@ $$ [z^j]H_k(z/k^S)\longrightarrow A_j. $$
 
 This induces necessary conditions on the entire series $G(z)=\sum_{n\ge0}A_nz^n$. For example, a negative shifted moment minor from the $A_j$ gives counterexamples at every sufficiently large finite alphabet, by continuity of Newton identities and the determinant. The ordinary moment $p_0$ depends on the degree and is omitted in this limit. Alternatively, if a sequence of arbitrarily large alphabets has real-rooted numerators, those scaled polynomials converge uniformly on compact sets. Indeed, the coefficients of each are bounded above by $b_1^j/j!$, where $b_1$ is its bounded scaled linear coefficient. Thus a verified nonreal zero of $G$ would also disprove the original conjecture for all sufficiently large alphabets.
 
-The [alphabet-limit search](alphabet_limit.py) uses exact factorial determinants and shifted moment matrices. It found no obstruction in 1,626 connected shapes through outer size 14 using the first eight coefficients, or in 600 seeded irregular shapes. A useful independent bound for future complex-zero searches is $A_n\le\prod_i (n(\lambda_i-\mu_i))!^{-1}$, obtained by dropping column comparisons on a random ordering of the cells. It gives a geometric bound on the series tail on each fixed disk after a sufficiently large truncation.
+The [alphabet-limit search](alphabet_limit.py) uses exact factorial determinants and shifted moment matrices. It found no obstruction in 1,626 connected shapes through outer size 14 using the first eight coefficients, or in 600 seeded irregular shapes. The complex-zero search uses the independent bound $A_n\le\prod_i (n(\lambda_i-\mu_i))!^{-1}$, obtained by dropping column comparisons on a random ordering of the cells. It gives a geometric bound on the series tail on each fixed disk after a sufficiently large truncation.
+
+### Direct complex-zero search
+
+The [Rouché replay](alphabet_limit_zeros.py) isolates the roots of the exact truncation $P_m(z)=\sum_{n=0}^{m}A_nz^n$. For each upper-half-plane root it tries disks centered at the midpoint of its enclosure. A disk must lie wholly above the real axis and contain just the chosen enclosure. The reverse triangle inequality bounds the distance from its boundary to each root enclosure, and multiplying those lower bounds gives a lower bound for $|P_m|$ on the whole boundary.
+
+For row lengths $\ell_i$ and $|z|\le R$, the first omitted row-bound term is $R^{m+1}/\prod_i((m+1)\ell_i)!$. The ratio of successive row-bound terms is at most $R/\prod_i\prod_{j=1}^{\ell_i}((m+1)\ell_i+j)$ throughout the tail. When that ratio is below one, the corresponding geometric series bounds $|G-P_m|$. The replay uses rigorous Arb intervals for both bounds. If the lower bound exceeds the upper bound, Rouché's theorem certifies a nonreal zero of $G$ and hence falsifies the real-rootedness claim at every sufficiently large finite alphabet for that shape.
+
+The replay tested truncation degrees 12, 20, 36, and 60 for all 1,626 connected skew shapes in the earlier search through outer size 14. Across 23,368 upper-half-plane truncation roots, none gave a certified nonreal zero of the infinite series. This leaves open the possibility of zeros outside the tested disks or where the remainder bound is inconclusive.
 
 ## Shifted Jensen polynomials
 
@@ -278,4 +286,5 @@ uv run --with python-flint python -B tail_jensen_search.py
 python3 -B alphabet_limit.py --last-size 14 --length 8 --random-cases 600
 python3 -B alphabet_limit.py --last-size 14 --length 10 --jensen
 uv run --with python-flint python -B alphabet_limit.py --last-size 14 --length 17 --jensen --flint
+uv run --with python-flint python -B alphabet_limit_zeros.py
 ```
