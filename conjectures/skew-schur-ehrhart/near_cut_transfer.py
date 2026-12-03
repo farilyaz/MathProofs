@@ -8,46 +8,65 @@ from column_transfer import precedes
 
 
 @cache
-def endpoint_chains(alphabet, height):
-    """Tabulate strict column chains by initial prefix and final suffix lengths."""
+def endpoint_chains(alphabet, height, deficit):
+    """Tabulate strict column chains grouped by endpoint profiles."""
     fillings = list(combinations(range(1, alphabet + 1), height))
-    prefixes = [sum(value == i for i, value in enumerate(column, 1)) for column in fillings]
-    suffixes = [sum(value == alphabet - height + i for i, value in enumerate(column, 1))
-                for column in fillings]
+    prefixes = [tuple(sum(value - i <= e for i, value in enumerate(column, 1))
+                      for e in range(deficit)) for column in fillings]
+    suffixes = [tuple(sum(alphabet - height + i - value <= e for i, value in enumerate(column, 1))
+                      for e in range(deficit)) for column in fillings]
+    prefix_states = sorted(set(prefixes))
+    suffix_states = sorted(set(suffixes))
+    suffix_index = {state: i for i, state in enumerate(suffix_states)}
     predecessors = [[j for j, left in enumerate(fillings[:i]) if precedes(left, right, 0, 0)]
                     for i, right in enumerate(fillings)]
     kernel = []
-    for prefix in range(height + 1):
-        counts = [int(value == prefix) for value in prefixes]
+    for prefix in prefix_states:
+        counts = [int(state == prefix) for state in prefixes]
         by_jump = []
         while any(counts):
-            row = [0] * (height + 1)
-            for suffix, count in zip(suffixes, counts):
-                row[suffix] += count
+            row = [0] * len(suffix_states)
+            for state, count in zip(suffixes, counts):
+                row[suffix_index[state]] += count
             by_jump.append(tuple(row))
             counts = [sum(counts[j] for j in choices) for choices in predecessors]
         kernel.append(tuple(by_jump))
-    return tuple(kernel)
+    return tuple(prefix_states), tuple(suffix_states), tuple(kernel)
 
 
-def count_near_cut(heights, widths, alphabet, stretch):
-    """Count a strip whose adjacent bottom-minus-top distances are all alphabet minus one."""
+@cache
+def compatible_indices(alphabet, deficit, previous_height, height):
+    _, left_suffixes, _ = endpoint_chains(alphabet, previous_height, deficit)
+    right_prefixes, _, _ = endpoint_chains(alphabet, height, deficit)
+    distance = alphabet - deficit
+    return [tuple(i for i, suffix in enumerate(left_suffixes)
+                  if all(s + p <= distance for s, p in zip(suffix, reversed(prefix))))
+            for prefix in right_prefixes]
+
+
+def count_near_cut(heights, widths, alphabet, stretch, deficit=1):
+    """Count a strip with every adjacent bottom-minus-top distance equal to k minus deficit."""
     if stretch == 0:
         return 1
 
     @cache
     def transfer(height, length):
-        return [[sum(comb(length - 1, j) * row[suffix] for j, row in enumerate(chain_counts))
-                 for suffix in range(height + 1)]
-                for chain_counts in endpoint_chains(alphabet, height)]
+        _, suffix_states, kernel = endpoint_chains(alphabet, height, deficit)
+        weights = [comb(length - 1, j) for j in range(max(map(len, kernel)))]
+        return [[sum(weight * row[suffix] for weight, row in zip(weights, chains))
+                 for suffix in range(len(suffix_states))]
+                for chains in kernel]
 
+    previous_height = None
     previous = [1]
     for height, width in zip(heights, widths, strict=True):
         matrix = transfer(height, width * stretch)
-        partial = [0]
-        for value in previous:
-            partial.append(partial[-1] + value)
-        incoming = [partial[min(len(previous), alphabet - prefix)] for prefix in range(height + 1)]
-        previous = [sum(count * row[suffix] for count, row in zip(incoming, matrix))
-                    for suffix in range(height + 1)]
+        if previous_height is None:
+            incoming = [1] * len(matrix)
+        else:
+            incoming = [sum(previous[i] for i in allowed)
+                        for allowed in compatible_indices(alphabet, deficit, previous_height, height)]
+        previous = [sum(count * value for count, value in zip(incoming, column))
+                    for column in zip(*matrix)]
+        previous_height = height
     return sum(previous)

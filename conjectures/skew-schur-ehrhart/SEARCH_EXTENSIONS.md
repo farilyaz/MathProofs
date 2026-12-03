@@ -136,6 +136,12 @@ The [compressed transfer](near_cut_transfer.py) records the initial minimum-pref
 
 This transfer passed 80 direct comparisons on short strips. The [long replay](near_cut_search.py) certified all 24 numerators from 24- and 48-run shapes over alphabets of six, eight, and ten letters, through degree 861. For each shape, independent Jacobi–Trudi counts matched the transfer at stretches $1$, $2$, and $d+1$, where $d$ is its polytope dimension.
 
+## Interfaces two rows away from a product cut
+
+More generally, write $g=k-(b-t)$ for the gap from the forced-product condition. At a shared row, let the left slack be its maximum minus its entry, and the right slack be its entry minus its minimum. The comparison fails when the two slacks sum to less than $g$. Left slacks are weakly decreasing down their column, and right slacks are weakly increasing. For every threshold $e$ from zero to $g-1$, let $s_e$ count the suffix whose left slack is at most $e$, and let $m_{g-1-e}$ count the prefix whose right slack is at most $g-1-e$. The interface is compatible exactly when $s_e+m_{g-1-e}\le b-t$ for every $e$.
+
+The compressed transfer now groups columns by these profiles. It uses the same strict-chain counts and weights as before and composes successive matrices by the profile criterion. The generalized implementation matched 160 direct column counts over gaps one and two. Over alphabets of eight and ten letters, all 16 tested 24- and 48-run numerators had certified full real-root counts. Each numerator also matched independent Jacobi–Trudi counts at stretches $1$, $2$, and $d+1$.
+
 ## Replay
 
 ```sh
@@ -167,6 +173,8 @@ done
 uv run --with python-flint python -B staggered_search.py
 uv run --with python-flint python -B near_cut_search.py
 uv run --with python-flint python -B near_cut_search.py --long
+uv run --with python-flint python -B near_cut_search.py --long --deficit 2 --alphabet 8
+uv run --with python-flint python -B near_cut_search.py --long --deficit 2 --alphabet 10
 uv run --with numpy python -B diagonal_widths.py
 uv run --with numpy python -B diagonal_widths.py --unequal
 uv run --with numpy python -B five_row_pairs.py

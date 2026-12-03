@@ -13,21 +13,24 @@ from tail_jensen_search import flint_determinant
 from wide_run import shape_from_runs
 
 
-def make_runs(heights, widths, alphabet):
+def make_runs(heights, widths, alphabet, deficit=1):
     runs = []
     top = 0
     for height, width in zip(heights, widths, strict=True):
         bottom = top + height
         runs.append((top, bottom, width))
-        top = bottom - alphabet + 1
+        top = bottom - alphabet + deficit
     shift = -runs[-1][0]
     return [(top + shift, bottom + shift, width) for top, bottom, width in runs]
 
 
-def search(long=False):
+def search(long=False, deficit=1, only_alphabet=None):
     checked = largest = signs = 0
-    for alphabet in ((6, 8, 10) if long else (6, 8, 10, 12)):
-        low, high = alphabet // 2, alphabet - 2
+    alphabets = (8, 10, 12) if deficit == 2 else (6, 8, 10) if long else (6, 8, 10, 12)
+    for alphabet in alphabets:
+        if only_alphabet is not None and alphabet != only_alphabet:
+            continue
+        low, high = alphabet // 2, alphabet - deficit - 1
         height_patterns = ((low, high), (low, low + 1, high), (high, high, low))
         width_patterns = ((1,), (1, 3, 17), (19, 1, 2), (1, 1, 37, 2))
         lengths = (24, 48) if long else (6, 10)
@@ -38,15 +41,15 @@ def search(long=False):
         for length, height_pattern, width_pattern in product(lengths, height_patterns, width_patterns):
             heights = [height_pattern[i % len(height_pattern)] for i in range(length)]
             widths = [width_pattern[i % len(width_pattern)] for i in range(length)]
-            runs = make_runs(heights, widths, alphabet)
-            assert all(a[1] - b[0] == alphabet - 1 and not product_cut(a, b, alphabet)
+            runs = make_runs(heights, widths, alphabet, deficit)
+            assert all(a[1] - b[0] == alphabet - deficit and not product_cut(a, b, alphabet)
                        for a, b in pairwise(runs))
             diagram = shape_from_runs(runs)
             if diagram in batch:
                 continue
             d = dimension(*diagram, alphabet)
             if long:
-                counts = [count_near_cut(heights, widths, alphabet, n) for n in range(d + 2)]
+                counts = [count_near_cut(heights, widths, alphabet, n, deficit) for n in range(d + 2)]
                 for n in (1, 2, d + 1):
                     assert counts[n] == tableau_count(*diagram, alphabet, n, flint_determinant)
             else:
@@ -73,4 +76,9 @@ def search(long=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--long', action='store_true', help='use the compressed transfer on 24- and 48-run strips')
-    search(parser.parse_args().long)
+    parser.add_argument('--deficit', type=int, choices=(1, 2), default=1)
+    parser.add_argument('--alphabet', type=int, choices=(8, 10, 12), help='replay one alphabet')
+    args = parser.parse_args()
+    if args.alphabet == 12 and args.long and args.deficit == 1:
+        parser.error('the one-row-gap long batch covers alphabets 6, 8, and 10')
+    search(args.long, args.deficit, args.alphabet)
