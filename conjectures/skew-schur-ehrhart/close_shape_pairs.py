@@ -172,6 +172,51 @@ def search_three_faces():
         print(f'Alphabet {alphabet}: {sum(results.values())} of {len(results)} distinct faces certified', flush=True)
 
 
+def search_three_edges(alphabet):
+    geometry, fixed = close_shape_geometry()
+    dimension, constraints = template_paths(geometry, alphabet)
+    cutoffs = {}
+    checked = set()
+    complete = labeled = 0
+    for triple in combinations(range(len(geometry)), 3):
+        triple_complete = True
+        for axis in triple:
+            small_axes = tuple(i for i in triple if i != axis)
+            for widths in product(range(1, 16), repeat=2):
+                base = list(fixed)
+                for small_axis, width in zip(small_axes, widths):
+                    base[small_axis] = width
+                base[axis] = 16
+                key = axis, tuple(base)
+                if key not in cutoffs:
+                    cutoffs[key] = limit_tail(
+                        geometry, key[1], alphabet, (axis,), dimension, constraints,
+                        starts=(1, 4, 8, 16, 32, 64, 128, 256, 512),
+                    )
+                    coefficients.cache_clear()
+                cutoff = cutoffs[key]
+                labeled += 1
+                if cutoff is None:
+                    triple_complete = False
+                    print(f'Uncertified ray: {alphabet=}, {triple=}, {axis=}, {widths=}', flush=True)
+                for width in range(1, cutoff if cutoff is not None else 17):
+                    base[axis] = width
+                    point = tuple(base)
+                    if point in checked:
+                        continue
+                    row = coefficients(geometry, alphabet, point)
+                    if not has_full_sign_certificate(row) and certified_root_count(row) < len(row) - 1:
+                        verify_counterexample(shape(geometry, point), alphabet, row)
+                    checked.add(point)
+                coefficients.cache_clear()
+        complete += triple_complete
+        print(f'{alphabet=}, {triple=}, {triple_complete=}, {labeled} labeled rays checked', flush=True)
+    certified = sum(cutoff is not None for cutoff in cutoffs.values())
+    print(f'Alphabet {alphabet}: {certified} of {len(cutoffs)} distinct rays certified, '
+          f'{len(checked)} finite points checked, {complete} of 10 triples covered by the combined replays',
+          flush=True)
+
+
 def close_shape_geometry():
     diagram = (220, 220, 206, 159, 47, 47), (219, 0, 0, 0, 0, 0)
     runs = tuple(column_runs(*diagram))
@@ -216,11 +261,15 @@ def search():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--three-width-edges', type=int, choices=(8, 9), metavar='ALPHABET',
+                       help='certify rays with two small widths and their finite prefixes')
     modes.add_argument('--three-width-faces', action='store_true', help='certify regions with two large widths and one small width')
     modes.add_argument('--three-width-tails', action='store_true', help='certify regions with three large widths')
     modes.add_argument('--limit-tails', action='store_true', help='certify tails and boundary rays using growth limits')
     args = parser.parse_args()
-    if args.three_width_faces:
+    if args.three_width_edges:
+        search_three_edges(args.three_width_edges)
+    elif args.three_width_faces:
         search_three_faces()
     elif args.three_width_tails:
         search_three_tails()

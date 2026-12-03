@@ -191,7 +191,14 @@ The complement consists of the boundary rays with one width fixed in $\{1,\ldots
 The three-width replay checked all ten choices of three runs at each of the two alphabet sizes. For all 20 choices, limit separators gave exact certificates throughout the region where each selected width is at least 16. All three widths can vary independently there.
 
 
-The boundary-face replay fixes one of the three selected widths at each integer from 1 through 15. It certifies the other two widths independently from 16 upward by exact mixed forward differences. The two unselected widths stay at their original values. All 450 labeled faces per alphabet passed, corresponding to 447 distinct faces per alphabet after merging duplicates. Together with the all-large regions, this covers every point of the 20 three-width families with at least two selected widths at least 16. The three-width cases with two or more selected widths below 16 still require coverage.
+The boundary-face replay fixes one of the three selected widths at each integer from 1 through 15. It certifies the other two widths independently from 16 upward by exact mixed forward differences. The two unselected widths stay at their original values. All 450 labeled faces per alphabet passed, corresponding to 447 distinct faces per alphabet after merging duplicates. Together with the all-large regions, this covers every point of the 20 three-width families with at least two selected widths at least 16.
+
+
+The edge replay fixes two selected widths at values from 1 through 15 and lets the remaining selected width range over all positive integers. It uses limit separators and integer forward differences to certify each unbounded tail, then checks the finite prefix by certified sign changes or root counts. Every point with at least two selected widths below 16 is on at least one of these rays, including the points where all three are below 16.
+
+All 6,660 distinct rays passed at each alphabet size, covering 6,750 labeled rays per alphabet. The replay also certified 15,450 distinct finite points over eight letters and 15,354 over nine letters. Together the three replays prove real-rootedness for all 20 three-width families with arbitrary positive selected widths and the other two widths fixed at their original values.
+
+For a potential counterexample, the verifier recovers the first $d+2$ stretch counts from the candidate numerator and checks them against both Jacobi–Trudi and column transfer. It then requires a strict deficit in the Sturm root count.
 
 ## Replay
 
@@ -237,6 +244,8 @@ uv run --with python-flint python -B close_shape_pairs.py
 uv run --with python-flint python -B close_shape_pairs.py --limit-tails
 uv run --with python-flint python -B close_shape_pairs.py --three-width-tails
 uv run --with python-flint python -B close_shape_pairs.py --three-width-faces
+uv run --with python-flint python -B close_shape_pairs.py --three-width-edges 8
+uv run --with python-flint python -B close_shape_pairs.py --three-width-edges 9
 for alphabet in 8 9; do
   for run in 0 1 2 3 4; do
     uv run --with python-flint python -B certify_wide_run.py 220,220,206,159,47,47 219 "$alphabet" "$run" --flint

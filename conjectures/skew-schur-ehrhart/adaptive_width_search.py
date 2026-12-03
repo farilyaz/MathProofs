@@ -3,6 +3,7 @@
 import argparse
 from fractions import Fraction
 from itertools import pairwise
+from math import comb
 from random import Random
 
 from search import (certified_root_count, column_height, column_runs, dimension, has_full_sign_certificate,
@@ -23,9 +24,13 @@ def weakest_newton_ratio(row):
 def verify_counterexample(diagram, alphabet, row):
     from column_transfer import count_by_columns
 
+    d = dimension(*diagram, alphabet)
+    assert 0 < len(row) <= d + 1 and row[-1] != 0
+    for n in range(d + 2):
+        from_row = sum(coefficient * comb(d + n - j, d)
+                       for j, coefficient in enumerate(row[:n + 1]))
+        assert from_row == count_by_columns(*diagram, alphabet, n) == tableau_count(*diagram, alphabet, n)
     assert real_root_count(row) < len(row) - 1
-    for n in range(dimension(*diagram, alphabet) + 2):
-        assert count_by_columns(*diagram, alphabet, n) == tableau_count(*diagram, alphabet, n)
     raise RuntimeError(f'Verified counterexample: {diagram=}, {alphabet=}, {row=}')
 
 
