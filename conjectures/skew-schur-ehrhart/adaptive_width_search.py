@@ -92,7 +92,34 @@ def mutate(diagram, alphabet, rng):
     return shape_from_runs(runs), alphabet
 
 
-def search_close_roots():
+def unit_neighbors(diagram, alphabet):
+    for delta in (-1, 1):
+        yield diagram, alphabet + delta
+        for side, partition in enumerate(diagram):
+            for i in range(len(partition) - side):
+                parts = list(diagram)
+                parts[side] = partition[:i] + (partition[i] + delta,) + partition[i + 1:]
+                yield tuple(parts), alphabet
+        runs = tuple(column_runs(*diagram))
+        for i, (top, bottom, width) in enumerate(runs):
+            if width + delta > 0:
+                yield shape_from_runs(runs[:i] + ((top, bottom, width + delta),) + runs[i + 1:]), alphabet
+
+
+def local_gap_score(logs):
+    gaps = [b - a for a, b in pairwise(logs)]
+    if not gaps:
+        return float('inf')
+    if min(gaps) == 0:
+        return 0.0
+    if len(gaps) == 1:
+        return 1.0
+    ratios = [gaps[0] / gaps[1], gaps[-1] / gaps[-2]]
+    ratios.extend(2 * center / (left + right) for left, center, right in zip(gaps, gaps[1:], gaps[2:]))
+    return min(ratios)
+
+
+def search_close_roots(relative=False):
     from flint import fmpz_poly
 
     rng = Random(20261205)
@@ -124,7 +151,7 @@ def search_close_roots():
             scores[key] = float('inf')
         else:
             logs = sorted(float((-root.real).log()) for root, multiplicity in roots for _ in range(multiplicity))
-            scores[key] = min(b - a for a, b in pairwise(logs))
+            scores[key] = local_gap_score(logs) if relative else min(b - a for a, b in pairwise(logs))
         largest = max(largest, degree)
 
     while len(scores) < 20:
@@ -137,16 +164,24 @@ def search_close_roots():
         for diagram, alphabet in sorted(scores, key=scores.__getitem__)[:7]:
             for _ in range(8):
                 check(*mutate(diagram, alphabet, rng))
+    if relative:
+        for diagram, alphabet in sorted(scores, key=scores.__getitem__)[:7]:
+            for neighbor in unit_neighbors(diagram, alphabet):
+                check(*neighbor)
     best = min(scores, key=scores.__getitem__)
     print(f'{len(scores)} certified root counts, maximum degree {largest}')
-    print(f'Smallest log-root spacing: {initial:.8f} initially, {scores[best]:.8f} after refinement')
+    metric = 'relative log-root spacing' if relative else 'log-root spacing'
+    print(f'Smallest {metric}: {initial:.8f} initially, {scores[best]:.8f} after refinement')
     print(f'Closest-root shape and alphabet: {best}')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--root-gap', action='store_true', help='guide mutations by log-root spacing')
-    if parser.parse_args().root_gap:
-        search_close_roots()
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--relative-gap', action='store_true', help='rank each root gap against its neighbors')
+    modes.add_argument('--root-gap', action='store_true', help='guide mutations by log-root spacing')
+    args = parser.parse_args()
+    if args.root_gap or args.relative_gap:
+        search_close_roots(args.relative_gap)
     else:
         search()
