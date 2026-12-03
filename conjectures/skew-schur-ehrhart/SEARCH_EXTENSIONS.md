@@ -180,6 +180,21 @@ Reversing and complementing every column in a strict chain, then reversing the c
 
 The clustered-gap replay placed three consecutive deeper interfaces at the center of each strip. Over eight letters the central gaps were $(3,3,3)$ or $(3,2,3)$, and over ten letters they were $(4,4,4)$ or $(4,3,4)$. All other gaps were one. For 8- and 12-run shapes with the two uneven width patterns above, all 16 numerators had full real-root certificates, through degree 219. Each shape matched the independent determinant at stretches $1$, $2$, and $d+1$.
 
+## Palindromic numerators and their dilations
+
+For a palindromic numerator $H(t)$ of degree $e$, write $H(t)=(1+t)^e\Gamma(t/(1+t)^2)$. The coefficients of $\Gamma$ are obtained by triangular subtraction from the first $\lfloor e/2\rfloor+1$ coefficients of $H$. If $H$ has only real roots, its nonnegative coefficients and positive constant term imply that all roots are negative. Every reciprocal pair contributes a factor
+$$
+(1+\alpha t)(1+\alpha^{-1}t)=(1+t)^2+(\alpha+\alpha^{-1}-2)t
+\qquad(\alpha>0).
+$$
+The remaining roots are at $-1$. Conversely, each factor $1+bz$ of $\Gamma(z)$ with $b>0$ lifts to $(1+t)^2+bt$, with two negative roots. Thus $H$ is real-rooted exactly when $\Gamma$ has only negative real roots, allowing a constant $\Gamma$. This reduces the root-count degree by at least half. [Gal's gamma transform](https://arxiv.org/abs/math/0501046)
+
+If the Ehrhart codegree is $c$, the reciprocity formula above implies that palindromicity is equivalent to $E^\circ(n)=E(n-c)$ for all $n\ge c$, with $E^\circ$ zero at positive integers below $c$. For a positive divisor $q$ of $c$, the stretched shape has interior count $E^\circ(qn)=E(q(n-c/q))$ for $n\ge c/q$. Its codegree is $c/q$, and its numerator is again palindromic.
+
+The [search](palindromic_search.py) uses reciprocity to compare opposite ends before computing the full numerator. The screening range uses connected skew shapes through outer size 18, alphabets 4 through 24, and numerator degree at least four. It skips product cuts, saturated shapes, and rotated duplicates. Full coefficient symmetry is checked before each gamma root count. The replay also counts the roots for the palindromic dilations. Ten independent direct Sturm counts on the original numerators agreed with the gamma test and its full coefficient reconstruction.
+
+Of 171,253 screened pairs, 787 were monic and 285 matched the first two coefficients at both ends. All 285 also matched the first three and were fully palindromic. The search added 517 new dilations as it ran, some of which later reappeared in the initial scan. All 789 distinct verified pairs were real-rooted, through numerator degree 107. The agreement of the first two coefficients did not have a false positive in this range.
+
 ## Deep overlaps at every interface
 
 The [deep-overlap search](deep_overlap_search.py) tests strips whose neighboring runs share at least two rows and are at least three rows away from the forced-product condition at every interface. At each of 6, 10, and 16 runs and each of 10, 14, and 18 letters, it draws eight distinct geometries from a fixed seed. Each geometry gets three width patterns. One favors narrow runs, one inserts widths 31 or 127 at every third run, and one makes the central run 127 columns wide with all other widths at most three.
@@ -277,6 +292,7 @@ uv run --with python-flint python -B close_shape_pairs.py --three-width-faces
 uv run --with python-flint python -B close_shape_pairs.py --three-width-edges 8
 uv run --with python-flint python -B close_shape_pairs.py --three-width-edges 9
 uv run --with python-flint python -B deep_overlap_search.py
+uv run --with python-flint python -B palindromic_search.py --last-size 18 --max-alphabet 24
 for alphabet in 8 9; do
   for run in 0 1 2 3 4; do
     uv run --with python-flint python -B certify_wide_run.py 220,220,206,159,47,47 219 "$alphabet" "$run" --flint
