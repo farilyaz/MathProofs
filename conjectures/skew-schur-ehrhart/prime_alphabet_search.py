@@ -9,17 +9,18 @@ from math import comb, gcd, isqrt
 from pathlib import Path
 from random import Random
 
-from flint import fmpz_poly
+from flint import fmpz, fmpz_poly
 
 from alphabet_limit import jensen_coefficients
 from codegree import codegree, free_bounds
-from search import (certified_root_count, column_height, column_runs, determinant, has_full_sign_certificate,
+from search import (certified_root_count, column_height, column_runs, determinant, dimension, has_full_sign_certificate,
                     numerator, primitive, product_cut, real_root_count, tableau_count)
 from tail_jensen_search import flint_determinant
 from tail_search import earliest_codegree, moment_obstruction, numerator_ends, random_shape
 from wide_run import shape_from_runs
 
 
+LEADING_ONLY_FROM = 8192
 ALPHABETS = (5, 7, 11, 17, 31, 61, 127, 251, 509, 1021, 2039, 4093, 8, 9, 12, 16, 97, 193, 307, 521)
 
 
@@ -78,6 +79,11 @@ def signed_count(diagram, alphabet, stretch, det=flint_determinant):
     outer, inner = diagram
     order = alphabet - 1
 
+    def binomial(upper):
+        if upper < order:
+            return 0
+        return fmpz.bin_uiui(upper, order) if min(order, upper - order) >= 128 else comb(upper, order)
+
     def entry(i, j):
         slope = outer[i] - inner[j]
         offset = j - i
@@ -85,8 +91,8 @@ def signed_count(diagram, alphabet, stretch, det=flint_determinant):
             return 0
         upper = stretch * slope + offset + order
         if upper >= 0:
-            return comb(upper, order)
-        return (-1)**order * comb(order - 1 - upper, order)
+            return binomial(upper)
+        return (-1)**order * binomial(order - 1 - upper)
 
     return det([[entry(i, j) for j in range(len(inner))] for i in range(len(outer))])
 
@@ -107,20 +113,25 @@ def newton_failure(row, degree):
     return None
 
 
-def tail_failure(ends, degree, *, independent=False):
+def tail_failure(ends, degree, *, independent=False, degree_bound=False):
     root_count = real_root_count if independent else certified_root_count
     det = determinant if independent else flint_determinant
     for side, row in enumerate(ends):
         j = newton_failure(row, degree)
         if j is not None:
             return {'test': 'Newton', 'side': side, 'index': j}
-        minor = moment_obstruction(row, degree, det)
+        minor = moment_obstruction(row, None if degree_bound else degree, det)
         if minor is not None:
             return {'test': 'Hankel', 'side': side, 'minor': minor}
         for shift in {0, min(3, len(row) - 3)}:
             size = len(row) - shift - 1
-            polynomial = primitive(jensen_coefficients(row, shift, size))
-            if root_count(polynomial) < size:
+            polynomial = jensen_coefficients(row, shift, size)
+            while polynomial and polynomial[-1] == 0:
+                polynomial.pop()
+            if len(polynomial) <= 2:
+                continue
+            polynomial = primitive(polynomial)
+            if not has_full_sign_certificate(polynomial) and root_count(polynomial) < len(polynomial) - 1:
                 return {'test': 'Jensen', 'side': side, 'shift': shift, 'polynomial': polynomial}
     return None
 
@@ -141,7 +152,24 @@ def score(ends, degree):
     return min(ratios, default=Fraction(1))
 
 
+def leading_coefficients(d, evaluate):
+    counts = [evaluate(n) for n in range(9)]
+    return [sum((-1)**j * comb(d + 1, j) * counts[i - j] for j in range(i + 1))
+            for i in range(len(counts))]
+
+
 def check(diagram, alphabet, index, full_limit):
+    if alphabet >= LEADING_ONLY_FROM:
+        d = dimension(*diagram, alphabet)
+        head = leading_coefficients(d, lambda n: signed_count(diagram, alphabet, n))
+        failure = tail_failure((head,), d, degree_bound=True)
+        if failure is not None:
+            independent = leading_coefficients(d, lambda n: tableau_count(*diagram, alphabet, n))
+            assert head == independent
+            assert tail_failure((independent,), d, independent=True, degree_bound=True) == failure
+            return d, False, dict(failure, degree_upper_bound=d, coefficients=head)
+        return d, False, None
+
     bounds = free_bounds(*diagram, alphabet)
     d, c = len(bounds), earliest_codegree(bounds)
     degree = d + 1 - c
@@ -189,6 +217,7 @@ def run(directory, seed, full_limit, cases):
             state = json.loads(state_path.read_text())
             if (state['seed'], state['full_limit']) != (seed, full_limit):
                 raise ValueError('Resume with the original seed and full-limit')
+        state.setdefault('leading_only', 0)
         witness_path = directory / 'counterexample.json'
         if witness_path.exists():
             print(f'Verified witness already saved at {witness_path}', flush=True)
@@ -205,6 +234,7 @@ def run(directory, seed, full_limit, cases):
                 return
             state['next_index'] += 1
             state['full_counts'] += full
+            state['leading_only'] += alphabet >= LEADING_ONLY_FROM
             state['largest_dimension'] = max(state['largest_dimension'], d)
             state['largest_alphabet'] = max(state['largest_alphabet'], alphabet)
             key = str(alphabet)
