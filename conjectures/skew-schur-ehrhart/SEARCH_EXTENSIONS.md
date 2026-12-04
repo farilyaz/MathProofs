@@ -76,6 +76,10 @@ The [finite-alphabet replay](tail_jensen_search.py) applies the same necessary c
 
 For two successive height-two runs sharing one row, the [focused search](nine_letter_neighborhood.py) certified all 273 complete numerators with alphabet sizes 8 through 20 and unordered width pairs from 1 through 6. Rotation exchanges the widths. This includes the nine-letter interlacing failure. Each individual numerator in this range has only real roots.
 
+The three-run replay starts with heights two and two, sharing one row as above, and takes the two original widths from $(1,1),(2,1),(1,2)$. It appends every distinct third run that shares a row with its neighbor and avoids a forced product cut. Rotation accounts for extensions at the other end. For each geometry over $8,9,10,12,16,20$ letters, the appended width independently ranges over all positive integers.
+
+All 360 such families passed. The verifier computes the stabilization width for the codegree, uses the leading width polynomial to propose rational separators, and checks the signs of all forward differences at those separators to certify the unbounded tail. It certified all 10,422 remaining finite prefixes by sign changes or exact root counts. The largest threshold used was 64. Ten additional cases matched the plain Python numerator and exact Sturm counts. [Width certificate argument](WIDE_RUNS.md#certifying-all-widths-by-forward-differences)
+
 ## Five rows over four letters
 
 After the four-row proof, the [five-row search](five_row_search.py) enumerated all 169 connected, nonstraight five-row geometries up to rotation that have no forced product cut. In each geometry it tested every assignment of widths from $\{1,2\}$ and, separately, every assignment from $\{1,17\}$. Omitting the duplicated all-one assignment gave 39,687 certified full root counts. Every tested numerator had only real roots. The follow-up search below handles mixed assignments.
@@ -322,6 +326,7 @@ uv run --with sympy python -B five_row_rays.py --four-rows
 uv run --with python-flint python -B five_row_search.py
 uv run --with python-flint python -B five_row_search.py --mixed
 uv run --with python-flint python -B nine_letter_neighborhood.py
+uv run --with python-flint python -B nine_letter_neighborhood.py --extensions 8 9 10 12 16 20
 uv run --with python-flint python -B tail_search.py --trials 3000 --flint
 uv run --with python-flint python -B tail_jensen_search.py
 python3 -B alphabet_limit.py --last-size 14 --length 8 --random-cases 600
