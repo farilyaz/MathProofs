@@ -8,7 +8,7 @@ from flint import fmpz_poly
 
 from adaptive_width_search import verify_counterexample
 from codegree import free_bounds
-from search import certified_root_count, column_height, column_runs, connected_shapes, product_cut, tableau_count
+from search import certified_root_count, column_height, column_runs, connected_shapes, has_full_sign_certificate, product_cut, tableau_count
 from tail_jensen_search import flint_determinant
 from tail_search import earliest_codegree, numerator_ends, polynomial_evaluation
 
@@ -39,7 +39,7 @@ def check_palindromic(diagram, alphabet, row):
         verify_counterexample(diagram, alphabet, row)
 
 
-def search(last_size, max_alphabet, *, visit=None):
+def search(last_size, max_alphabet, *, visit=None, visit_asymmetric=None):
     screened = monic = two_matched = three_matched = palindromes = dilations = largest = 0
     seen = set()
     for size in range(1, last_size + 1):
@@ -67,14 +67,15 @@ def search(last_size, max_alphabet, *, visit=None):
                     continue
                 monic += 1
                 head, tail = numerator_ends(*diagram, alphabet, d, c, 3, flint_determinant)
-                if head[:2] != tail[:2]:
+                two_matched += head[:2] == tail[:2]
+                ends_match = head == tail
+                three_matched += ends_match
+                if not ends_match and visit_asymmetric is None:
                     continue
-                two_matched += 1
-                if head != tail:
-                    continue
-                three_matched += 1
                 row = complete_row(diagram, alphabet, d, degree)
                 if row != row[::-1]:
+                    if visit_asymmetric is not None:
+                        visit_asymmetric(diagram, alphabet, d, row)
                     continue
                 palindromes += 1
                 check_palindromic(diagram, alphabet, row)
@@ -103,9 +104,48 @@ def search(last_size, max_alphabet, *, visit=None):
               flush=True)
 
 
+def search_monic_asymmetric(last_size, max_alphabet):
+    """Verify the monic cases discarded by the palindromic screening and their dilations."""
+    seen = set()
+    signs = largest = 0
+    seeds = 0
+
+    def check(diagram, alphabet, row):
+        nonlocal signs, largest
+        degree = len(row) - 1
+        if has_full_sign_certificate(row):
+            signs += 1
+        elif certified_root_count(row) < degree:
+            verify_counterexample(diagram, alphabet, row)
+        seen.add((diagram, alphabet))
+        largest = max(largest, degree)
+
+    def inspect(diagram, alphabet, d, row):
+        nonlocal seeds
+        seeds += 1
+        if (diagram, alphabet) not in seen:
+            check(diagram, alphabet, row)
+        for factor in (2, 3):
+            enlarged = tuple(tuple(factor * part for part in boundary) for boundary in diagram)
+            if (enlarged, alphabet) in seen:
+                continue
+            bounds = free_bounds(*enlarged, alphabet)
+            assert len(bounds) == d
+            degree = d + 1 - earliest_codegree(bounds)
+            check(enlarged, alphabet, complete_row(enlarged, alphabet, d, degree))
+
+    search(last_size, max_alphabet, visit_asymmetric=inspect)
+    print(f'{seeds} asymmetric monic seeds; {len(seen)} distinct pairs with dilations, '
+          f'{signs} by signs, maximum degree {largest}', flush=True)
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--last-size', type=int, default=16)
     parser.add_argument('--max-alphabet', type=int, default=18)
+    parser.add_argument('--monic-asymmetric', action='store_true',
+                        help='also verify asymmetric monic numerators and dilations by two and three')
     args = parser.parse_args()
-    search(args.last_size, args.max_alphabet)
+    if args.monic_asymmetric:
+        search_monic_asymmetric(args.last_size, args.max_alphabet)
+    else:
+        search(args.last_size, args.max_alphabet)

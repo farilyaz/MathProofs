@@ -78,7 +78,7 @@ For two successive height-two runs sharing one row, the [focused search](nine_le
 
 The three-run replay starts with heights two and two, sharing one row as above, and takes the two original widths from $(1,1),(2,1),(1,2)$. It appends every distinct third run that shares a row with its neighbor and avoids a forced product cut. Rotation accounts for extensions at the other end. For each geometry over $8,9,10,12,16,20$ letters, the appended width independently ranges over all positive integers.
 
-All 360 such families passed. The verifier computes the stabilization width for the codegree, uses the leading width polynomial to propose rational separators, and checks the signs of all forward differences at those separators to certify the unbounded tail. It certified all 10,422 remaining finite prefixes by sign changes or exact root counts. The largest threshold used was 64. Ten additional cases matched the plain Python numerator and exact Sturm counts. [Width certificate argument](WIDE_RUNS.md#certifying-all-widths-by-forward-differences)
+All 360 such families passed. The verifier computes the stabilization width for the codegree, uses the leading width polynomial to propose rational separators, and checks the signs of all forward differences at those separators to certify the unbounded tail. It certified all 10,422 individual widths in the finite prefixes by sign changes or exact root counts. The largest threshold used was 64. Ten additional cases matched the plain Python numerator and exact Sturm counts. [Width certificate argument](WIDE_RUNS.md#certifying-all-widths-by-forward-differences)
 
 ## Five rows over four letters
 
@@ -199,6 +199,20 @@ The [search](palindromic_search.py) uses reciprocity to compare opposite ends be
 
 Of 171,253 screened pairs, 787 were monic and 285 matched the first two coefficients at both ends. All 285 also matched the first three and were fully palindromic. The search added 517 new dilations as it ran, some of which later reappeared in the initial scan. All 789 distinct verified pairs were real-rooted, through numerator degree 107. The agreement of the first two coefficients did not have a false positive in this range.
 
+### Asymmetric monic numerators
+
+The same screening run found 502 monic numerators with unequal ends. These have exactly one interior lattice point at the first stretch admitting an interior point. The replay counted every root of those numerators and, as cross-checks, of their dilations by two and three. All 1,472 distinct pairs had complete sign certificates, through degree 149.
+
+### Removing common width factors
+
+Let $r$ be the greatest common divisor of the positive column-run widths. Dividing those widths by $r$ gives another integral skew shape. Its stretch polynomial $E_0(n)$ and the original one satisfy $E(n)=E_0(rn)$, so the original numerator is the Veronese transform
+$$
+H(t)=\left((1+t+\cdots+t^{r-1})^{d+1}H_0(t)\right)^{\langle r,0\rangle},
+$$
+where the section keeps coefficients at indices divisible by $r$ and divides their exponents by $r$. Integral dilation preserves real-rootedness of lattice-polytope numerators. Consequently any counterexample implies one with coprime column-run widths at the same alphabet size. [Liu, Corollary 9.6](https://arxiv.org/html/2610.06338v1)
+
+The [exhaustive scanner](search.py) applies this reduction with `--primitive-widths`. Its enumerated diagrams are anchored at zero, so the gcd of their boundary marks equals the gcd of their widths. A replay verified 1,080 retained cases at outer sizes through 10 and alphabet sizes 11 through 16, skipping saturated columns and forced product cuts. The Veronese identity also matched 33 direct numerator computations for scaled shapes.
+
 ### Perturbations near reciprocal roots
 
 The [perturbation replay](near_palindrome_search.py) starts from the 504 distinct palindromic pairs and dilations found with outer size at most 16 before dilation and alphabets at most 18. The multiplicity of $-1$ in a numerator of degree $e$ is $e-2\deg\Gamma$. No seed had a repeated root at $-1$.
@@ -305,6 +319,8 @@ uv run --with python-flint python -B close_shape_pairs.py --three-width-edges 8
 uv run --with python-flint python -B close_shape_pairs.py --three-width-edges 9
 uv run --with python-flint python -B deep_overlap_search.py
 uv run --with python-flint python -B palindromic_search.py --last-size 18 --max-alphabet 24
+uv run --with python-flint python -B palindromic_search.py --last-size 18 --max-alphabet 24 --monic-asymmetric
+uv run --with python-flint python -B search.py --last-size 10 --min-alphabet 11 --max-alphabet 16 --skip-saturated --skip-product-cuts --primitive-widths --flint
 uv run --with python-flint python -B near_palindrome_search.py
 for alphabet in 8 9; do
   for run in 0 1 2 3 4; do

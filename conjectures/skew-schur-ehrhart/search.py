@@ -204,11 +204,15 @@ def is_real_rooted(coefficients, count_roots=real_root_count):
     return count_roots(coefficients) == degree
 
 
-def search(first_size, last_size, min_alphabet, max_alphabet, skip_saturated=False, skip_product_cuts=False, count_roots=real_root_count):
+def search(first_size, last_size, min_alphabet, max_alphabet, skip_saturated=False, skip_product_cuts=False,
+           count_roots=real_root_count, *, primitive_widths=False):
     for size in range(first_size, last_size + 1):
         checked = 0
         for outer, inner in connected_shapes(size):
             if not inner[0]:
+                continue
+            # The connected-shape enumeration anchors the leftmost endpoint at zero.
+            if primitive_widths and gcd(*outer, *inner) > 1:
                 continue
             height = column_height(outer, inner)
             runs = tuple(column_runs(outer, inner)) if skip_product_cuts else ()
@@ -234,10 +238,13 @@ if __name__ == '__main__':
                         help='check only shapes without a column of height equal to the alphabet size')
     parser.add_argument('--skip-product-cuts', action='store_true',
                         help='omit shapes that split at a forced column boundary')
+    parser.add_argument('--primitive-widths', action='store_true',
+                        help='omit common integer dilations of all column widths')
     parser.add_argument('--flint', action='store_true',
                         help='use certified root balls from optional python-flint')
     args = parser.parse_args()
     assert numerator((3, 2), (1, 0), 3) == [1, 16, 22, 3]
     if not search(args.first_size, args.last_size, args.min_alphabet, args.max_alphabet, args.skip_saturated,
-                  args.skip_product_cuts, certified_root_count if args.flint else real_root_count):
+                  args.skip_product_cuts, certified_root_count if args.flint else real_root_count,
+                  primitive_widths=args.primitive_widths):
         raise SystemExit(1)
