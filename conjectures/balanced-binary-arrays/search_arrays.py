@@ -59,13 +59,15 @@ def certify_witness(n, r, d, row):
     return {'n': n, 'r': r, 'd': d, 'degree': len(row) - 1, 'real_roots': roots, 'coefficients': row}
 
 
-def search(engine, r, d, limit, witness_path, *, verified_through=0, on_verified=None, max_states=None):
+def search(engine, r, d, limit, witness_path, *, verified_through=0, on_verified=None, max_states=None, prune=False):
     if witness_path.exists():
         raise FileExistsError(f'witness destination already exists: {witness_path}')
     checked = 0
     command = [str(engine.resolve()), str(r), str(d), str(limit)]
-    if max_states is not None:
-        command.append(str(max_states))
+    if max_states is not None or prune:
+        command.append(str(max_states or 0))
+    if prune:
+        command.append('--prune')
     with Popen(command, stdout=PIPE, text=True) as worker:
         try:
             for line in worker.stdout:
@@ -112,6 +114,7 @@ if __name__ == '__main__':
     parser.add_argument('max_rows', type=int, nargs='?')
     parser.add_argument('--engine', type=Path, help='path to the compiled counting engine')
     parser.add_argument('--witness', type=Path, default=Path('counterexample.json'))
+    parser.add_argument('--prune', action='store_true', help='discard states that cannot balance by the requested horizon')
     parser.add_argument('--replay', type=Path, help='verify a saved witness without the C++ engine')
     args = parser.parse_args()
     if args.replay:
@@ -123,4 +126,4 @@ if __name__ == '__main__':
     else:
         if args.engine is None or None in (args.row_limit, args.columns, args.max_rows):
             parser.error('search requires ROW_LIMIT COLUMNS MAX_ROWS and --engine')
-        search(args.engine, args.row_limit, args.columns, args.max_rows, args.witness)
+        search(args.engine, args.row_limit, args.columns, args.max_rows, args.witness, prune=args.prune)

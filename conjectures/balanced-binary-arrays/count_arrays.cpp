@@ -29,8 +29,8 @@ struct Group {
 
 class Counter {
 public:
-    Counter(int columns, int row_limit, int last_row, std::size_t max_states)
-        : columns_(columns), row_limit_(row_limit), last_row_(last_row), max_states_(max_states) {
+    Counter(int columns, int row_limit, int last_row, std::size_t max_states, bool prune)
+        : columns_(columns), row_limit_(row_limit), last_row_(last_row), max_states_(max_states), prune_(prune) {
         if (columns < 1 || columns > max_columns || row_limit < 1 || row_limit > columns ||
             last_row < 1) {
             throw std::invalid_argument("require 1 <= row limit <= columns <= 12 and rows >= 1");
@@ -61,30 +61,35 @@ public:
             for (const auto& [key, count] : frontier) {
                 std::array<Group, max_columns> groups;
                 int used = 0;
+                std::int64_t load_sum = 0;
                 for (int i = 0; i < columns_; ++i) {
                     int load = static_cast<int>((key >> (bits_ * i)) & mask_);
+                    load_sum += load;
                     if (used && groups[used - 1].load == load) {
                         ++groups[used - 1].size;
                     } else {
                         groups[used++] = {load, 1, i};
                     }
                 }
-                add_rows(groups.data(), groups.data() + used, row_limit_, key, 1, count, next);
+                add_rows(groups.data(), groups.data() + used, row_limit_, key, 1, count, next,
+                         load_sum, last_row_ - row);
                 if (max_states_ && next.size() > max_states_) {
                     throw StateLimit("frontier state limit reached while building row " + std::to_string(row));
                 }
             }
             frontier.swap(next);
-            expected *= row_choices;
-            Integer total = 0;
-            for (const auto& [key, count] : frontier) {
-                total += count;
-            }
-            if (total != expected) {
-                throw std::logic_error("row count failed mass conservation");
+            if (!prune_) {
+                expected *= row_choices;
+                Integer total = 0;
+                for (const auto& [key, count] : frontier) {
+                    total += count;
+                }
+                if (total != expected) {
+                    throw std::logic_error("row count failed mass conservation");
+                }
             }
             std::cout << "{\"n\":" << row << ",\"states\":" << frontier.size() << ",\"coefficients\":[";
-            for (int k = 0; k <= row * row_limit_ / columns_; ++k) {
+            for (int k = 0; k <= std::int64_t(row) * row_limit_ / columns_; ++k) {
                 Key diagonal = 0;
                 for (int i = 0; i < columns_; ++i) {
                     diagonal |= Key(k) << (bits_ * i);
@@ -104,18 +109,26 @@ public:
 
 private:
     void add_rows(const Group* group, const Group* end, int budget, Key key, unsigned ways,
-                  const Integer& count, Frontier& next) const {
+                  const Integer& count, Frontier& next, std::int64_t load_sum, int remaining) const {
         if (group == end || budget == 0) {
+            if (prune_) {
+                auto maximum = static_cast<std::int64_t>((key >> (bits_ * (columns_ - 1))) & mask_);
+                auto minimum = static_cast<std::int64_t>(key & mask_);
+                if (maximum - minimum > remaining ||
+                    columns_ * maximum - load_sum > std::int64_t(row_limit_) * remaining) {
+                    return;
+                }
+            }
             next[key] += count * ways;
             return;
         }
-        add_rows(group + 1, end, budget, key, ways, count, next);
+        add_rows(group + 1, end, budget, key, ways, count, next, load_sum, remaining);
         // Increment the last chosen positions in this tied group to keep the packed loads sorted.
         for (int chosen = 1; chosen <= std::min(budget, group->size); ++chosen) {
             int i = group->start + group->size - chosen;
             key += Key{1} << (bits_ * i);
             add_rows(group + 1, end, budget - chosen, key,
-                     ways * binomial_[group->size][chosen], count, next);
+                     ways * binomial_[group->size][chosen], count, next, load_sum + chosen, remaining);
         }
     }
 
@@ -123,6 +136,7 @@ private:
     int row_limit_;
     int last_row_;
     std::size_t max_states_;
+    bool prune_;
     int bits_;
     Key mask_;
     unsigned binomial_[max_columns + 1][max_columns + 1]{};
@@ -131,11 +145,12 @@ private:
 
 int main(int argc, char** argv) {
     try {
-        if (argc != 4 && argc != 5) {
-            throw std::invalid_argument("usage: count_arrays ROW_LIMIT COLUMNS MAX_ROWS [MAX_STATES]");
+        const bool prune = argc == 6 && std::string(argv[5]) == "--prune";
+        if (argc != 4 && argc != 5 && !prune) {
+            throw std::invalid_argument("usage: count_arrays ROW_LIMIT COLUMNS MAX_ROWS [MAX_STATES [--prune]]");
         }
-        std::size_t max_states = argc == 5 ? std::stoull(argv[4]) : 0;
-        Counter(std::stoi(argv[2]), std::stoi(argv[1]), std::stoi(argv[3]), max_states).run();
+        std::size_t max_states = argc >= 5 ? std::stoull(argv[4]) : 0;
+        Counter(std::stoi(argv[2]), std::stoi(argv[1]), std::stoi(argv[3]), max_states, prune).run();
     } catch (const StateLimit& limit) {
         std::cerr << limit.what() << '\n';
         return 2;

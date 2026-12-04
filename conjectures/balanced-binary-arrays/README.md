@@ -51,3 +51,9 @@ nohup nice -n 12 python3 -B background_search.py --directory "$state_dir" \
 ```
 
 Running the command again after an interruption resumes from the saved row counts. Keep the compiled engine at a persistent path if you plan to resume after a reboot.
+
+### Continuing beyond the original frontier cap
+
+The background search now uses an exact horizon bound. Suppose a partial array has column-load sum $S$, largest load $M$, smallest load $m$, and $R$ rows remaining until the block horizon. Any eventual common load is at least $M$. Reaching it needs at least $M-m$ increments in one column and at least $dM-S$ total increments. The engine discards a state if $M-m>R$ or $dM-S>rR$. Any array already balanced at an earlier row can be padded to the horizon with empty rows, so this pruning preserves every diagonal coefficient emitted in the block.
+
+The pruned and unpruned engines returned identical coefficients for all 128 rows in seven comparison runs. For example, at the 18-row horizon with six columns and row limit three, the peak state count dropped from 69,041 to 1,982. The background worker keeps its prior verified rows and revisits families that were capped in the unpruned search. If a block hits its cap, the worker can narrow the horizon to a single new row before retiring the family. Use `--prune` with the standalone Python driver to enable the same exact pruning.

@@ -44,7 +44,7 @@ def choose(families, max_states):
         rows = family['verified_rows']
         # Leave room for every column load in the engine's 64-bit key.
         maximum_rows = (1 << (64 // d)) - 1
-        if family.get('capped_at_budget', 0) >= max_states or rows >= maximum_rows:
+        if family.get('pruned_cap', 0) >= max_states or rows >= maximum_rows:
             continue
         score = family.get('weakest_newton')
         candidates.append((family['rounds'], Fraction(*score) if score else Fraction(10), order, key, maximum_rows))
@@ -71,6 +71,7 @@ def run(directory, engine, max_states, jobs):
                 'baseline_rows': baseline, 'verified_rows': baseline, 'rounds': 0,
             })
         state['max_states'] = max_states
+        state['method'] = 'horizon pruning'
         state['worker_pid'] = os.getpid()
         remaining = jobs
         print(f"Starting at {state['newly_verified']} additional verified rows, budget {max_states} states",
@@ -87,7 +88,9 @@ def run(directory, engine, max_states, jobs):
             r, d = map(int, key.split(','))
             family = families[key]
             start = family['verified_rows']
-            limit = min(maximum_rows, max(FIRST_BLOCKS[r, d], start + max(5, start // 4)))
+            span = 1 if family.get('short_block') else max(5, start // 9)
+            limit = min(maximum_rows, start + span if family.get('short_block')
+                        else max(FIRST_BLOCKS[r, d], start + span))
             state.update(status='running', current={'r': r, 'd': d, 'next_n': start + 1, 'target_n': limit})
             save(checkpoint, state)
             print(f'r={r} d={d}: checking n={start + 1}..{limit}', flush=True)
@@ -105,7 +108,7 @@ def run(directory, engine, max_states, jobs):
                 save(checkpoint, state)
 
             outcome = search(engine, r, d, limit, witness, verified_through=start,
-                             on_verified=record, max_states=max_states)
+                             on_verified=record, max_states=max_states, prune=True)
             family['rounds'] += 1
             state['completed_blocks'] += 1
             if outcome == 'witness':
@@ -113,8 +116,12 @@ def run(directory, engine, max_states, jobs):
                 save(checkpoint, state)
                 return
             if outcome == 'state limit':
-                family['capped_at_budget'] = max_states
-                print(f"r={r} d={d}: capped after n={family['verified_rows']}", flush=True)
+                if limit > family['verified_rows'] + 1:
+                    family['short_block'] = True
+                    print(f'r={r} d={d}: retrying with a one-row horizon next round', flush=True)
+                else:
+                    family['pruned_cap'] = max_states
+                    print(f"r={r} d={d}: capped after n={family['verified_rows']}", flush=True)
             if remaining is not None:
                 remaining -= 1
         state.update(status='requested block count reached', current=None)
