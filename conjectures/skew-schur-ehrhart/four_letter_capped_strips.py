@@ -1,21 +1,27 @@
 """Search four-letter height-two strips with a height-one run at each end."""
 
-from itertools import product
+import argparse
+from itertools import combinations, pairwise, product
 
 from flint import fmpz_poly
 
 from adaptive_width_search import verify_counterexample, weakest_newton_ratio
-from column_transfer import count_by_columns
+from column_transfer import count_by_columns, precedes
 from four_letters_height_two import strip_step
-from search import certified_root_count, dimension, has_full_sign_certificate, tableau_count
+from near_cut_transfer import count_near_cut
+from search import certified_root_count, column_runs, dimension, has_full_sign_certificate, tableau_count
 from tail_jensen_search import flint_determinant
 from wide_run import shape_from_runs
 
 
-def capped_shape(widths):
+def capped_runs(widths):
     rows = len(widths) - 1
     spans = [(rows - 1, rows), *((top, top + 2) for top in reversed(range(rows - 1))), (0, 1)]
-    return shape_from_runs([(*span, width) for span, width in zip(spans, widths, strict=True)])
+    return [(*span, width) for span, width in zip(spans, widths, strict=True)]
+
+
+def capped_shape(widths):
+    return shape_from_runs(capped_runs(widths))
 
 
 def end_count(paired, single):
@@ -38,7 +44,11 @@ def complete_numerator(widths):
     diagram = capped_shape(widths)
     d = 3 * (len(widths) - 1)
     assert dimension(*diagram, 4) == d
-    counts = [capped_count(widths, n) for n in range(d + 2)]
+    return diagram, numerator_from_counts(diagram, d, lambda n: capped_count(widths, n))
+
+
+def numerator_from_counts(diagram, d, count):
+    counts = [count(n) for n in range(d + 2)]
     for n in (1, 2, d + 1):
         assert counts[n] == count_by_columns(*diagram, 4, n)
     transform = fmpz_poly(counts) * fmpz_poly([1, -1])**(d + 1)
@@ -46,7 +56,7 @@ def complete_numerator(widths):
     assert row[0] == 1 and row[-1] == 0 and min(row) >= 0
     while row[-1] == 0:
         row.pop()
-    return diagram, row
+    return row
 
 
 def verify_transfer():
@@ -81,6 +91,71 @@ def search():
               f'all-one Newton ratio {ratios[0]:.8f}, weakest ratio {min(ratios):.8f}', flush=True)
 
 
+def with_insertions(rows, insertions):
+    base = capped_runs((1,) * (rows + 1))
+    result = []
+    for i, (top, bottom, width) in enumerate(base):
+        result.append((top, bottom, width))
+        if i in insertions:
+            assert 1 <= i < len(base) - 2
+            h, new_width = insertions[i]
+            assert h in (1, 3)
+            start = top if h == 1 else top - 1
+            result.append((start, start + h, new_width))
+    return result
+
+
+def insertion_search():
+    letters = range(1, 5)
+    forbidden = {(left, right)
+                 for left in combinations(letters, 2) for right in combinations(letters, 3)
+                 if not precedes(left, right, 1, 0)}
+    assert forbidden == {((1, 4), (1, 2, 3)), ((2, 4), (1, 2, 3)),
+                         ((3, 4), (1, 2, 3)), ((3, 4), (1, 2, 4))}
+    for rows in (16, 32, 64, 128):
+        center = rows // 2
+        patterns = (
+            {center: (1, 1)},
+            {center: (3, 1)},
+            {center: (1, 11)},
+            {center: (3, 11)},
+            {center + shift: (height, 1) for shift, height in ((-1, 1), (0, 3), (1, 1))},
+            {center + shift: (height, 1) for shift, height in ((-1, 3), (0, 1), (1, 3))},
+            {i: (1 if j % 2 == 0 else 3, 1) for j, i in enumerate(range(2, rows - 2, 4))},
+        )
+        signs = largest = 0
+        ratios = []
+        for insertions in patterns:
+            runs = with_insertions(rows, insertions)
+            heights = tuple(bottom - top for top, bottom, _ in runs)
+            widths = tuple(width for _, _, width in runs)
+            gaps = tuple(4 - left[1] + right[0] for left, right in pairwise(runs))
+            assert all(left[0] <= right[1] - 1 and gap in (1, 2)
+                       for (left, right), gap in zip(pairwise(runs), gaps, strict=True))
+            diagram = shape_from_runs(runs)
+            assert tuple(column_runs(*diagram)) == tuple(runs)
+            d = dimension(*diagram, 4)
+            row = numerator_from_counts(
+                diagram, d, lambda n: count_near_cut(heights, widths, 4, n, flint=True, gaps=gaps)
+            )
+            degree = len(row) - 1
+            if has_full_sign_certificate(row):
+                signs += 1
+            elif certified_root_count(row) < degree:
+                verify_counterexample(diagram, 4, row)
+            largest = max(largest, degree)
+            ratios.append(weakest_newton_ratio(row))
+        best = min(range(len(ratios)), key=ratios.__getitem__)
+        print(f'{rows} rows: {len(patterns)} complete certificates, {signs} by signs, '
+              f'max degree {largest}, weakest Newton ratio {float(ratios[best]):.8f} in pattern {best + 1}',
+              flush=True)
+
+
 if __name__ == '__main__':
-    verify_transfer()
-    search()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--insertions', action='store_true', help='insert runs of height one or three at interior gaps')
+    if parser.parse_args().insertions:
+        insertion_search()
+    else:
+        verify_transfer()
+        search()

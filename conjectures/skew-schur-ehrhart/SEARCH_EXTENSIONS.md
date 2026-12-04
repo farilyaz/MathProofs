@@ -121,6 +121,14 @@ For $r$ rows there are $r-1$ height-two runs and two height-one runs. At the lef
 
 All 22 full numerators were certified real-rooted. The replay used four width patterns at 8, 16, 32, 64, and 128 rows, followed by the all-one pattern at 256 and 512 rows. The weakest normalized Newton ratio was 1.00521374 at 512 rows, where all 1,535 roots were real. The all-one pattern had the smallest tested ratio at each row count.
 
+#### Interior insertions and limits of the two-state transfer
+
+Between consecutive height-two spans $(p,p+2)$ and $(p-1,p+1)$, insert either the height-one span $(p,p+1)$ or the height-three span $(p-1,p+2)$. The height-one insertion creates two gap-two interfaces, and the height-three insertion creates two gap-one interfaces.
+
+Even at gap one, the height-two and height-three matrices from the individual proofs cannot be composed using only the maximum/nonmaximum state. At a height-two to height-three boundary the forbidden pairs are $(14,123)$, $(24,123)$, $(34,123)$, and $(34,124)$, where each string lists a column from top to bottom. This follows from the minimum-prefix and maximum-suffix criterion $s+m\ge4$. In particular, the left columns $14$ and $12$ both belong to the nonmaximum state but give different permissions for the right column $123$. For shape $(2,2,2)/(1)$, Jacobi–Trudi and the generic column count both give 20 at stretch one. A transfer forbidding only the maximum-to-minimum pair would give 23.
+
+The [insertion replay](four_letter_capped_strips.py) uses the full profile transfer. It tests a single insertion at width one or eleven, two alternating three-insertion clusters, and a pattern of spaced alternating insertions. Over 16, 32, 64, and 128 rows, all 28 numerators had complete sign certificates, up to degree 383. The weakest Newton ratio at each length came from the single unit-width height-one insertion and was slightly larger than for the unmodified all-one strip.
+
 ## Staggered runs with periodic widths
 
 The [staggered search](staggered_search.py) tests runs of equal height 2, 3, or 4 whose top and bottom rows move by the same step at each transition. It uses 5, 7, or 9 runs and alphabets of 5, 7, or 9 letters. Steps are positive, smaller than the height, and have step plus height smaller than the alphabet size, ensuring overlap without a forced product cut. The widths repeat a three-entry pattern from $\{1,2,7,31\}$ containing both a 1 and an entry of at least 7. Identifying reversed width lists leaves 663 cases. All complete numerators were certified real-rooted, through degree 158.
@@ -344,6 +352,7 @@ uv run --with python-flint python -B deep_overlap_search.py
 uv run --with python-flint python -B four_letter_frontier.py 6
 uv run --with python-flint python -B four_letter_frontier.py 7
 uv run --with python-flint python -B four_letter_capped_strips.py
+uv run --with python-flint python -B four_letter_capped_strips.py --insertions
 uv run --with python-flint python -B palindromic_search.py --last-size 18 --max-alphabet 24
 uv run --with python-flint python -B palindromic_search.py --last-size 18 --max-alphabet 24 --monic-asymmetric
 uv run --with python-flint python -B search.py --last-size 10 --min-alphabet 11 --max-alphabet 16 --skip-saturated --skip-product-cuts --primitive-widths --flint
