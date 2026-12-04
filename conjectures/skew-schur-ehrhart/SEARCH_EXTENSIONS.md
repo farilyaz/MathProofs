@@ -129,6 +129,22 @@ Even at gap one, the height-two and height-three matrices from the individual pr
 
 The [insertion replay](four_letter_capped_strips.py) uses the full profile transfer. It tests a single insertion at width one or eleven, two alternating three-insertion clusters, and a pattern of spaced alternating insertions. Over 16, 32, 64, and 128 rows, all 28 numerators had complete sign certificates, up to degree 383. The weakest Newton ratio at each length came from the single unit-width height-one insertion and was slightly larger than for the unmodified all-one strip.
 
+#### Exact three-state transfer for mixed heights two and three
+
+At a gap-one interface over $k$ letters, let the two nonsaturated heights be $h_L$ and $h_R$. The compatibility matrix in maximum-suffix and minimum-prefix lengths has entry $C_{s,p}=\mathbf 1_{s+p\le k-1}$. Its rank is
+$$
+1+\max(0,h_L+h_R-k+1).
+$$
+The first row is all ones. Each subsequent distinct row drops its rightmost one. Differences of successive distinct rows provide different coordinate vectors, each with zero first coordinate, while the all-ones row has first coordinate one. This proves independence of the distinct rows. The formula also matched 506 computed ranks over alphabets through twelve.
+
+Over four letters, the mixed height-two/three interface has rank three. Thus a linear transfer through two states cannot represent every pair of endpoint profiles. Three states suffice for strips with no cuts, heights two and three, and gap one at each interface. For height two retain the lengths $0,1,2$. For height three combine lengths $0,1$ and keep $2,3$ separately. Two three-height runs cannot be distinct with gap one. At a mixed boundary the compatibility matrix in these groups is
+$$
+\begin{pmatrix}1&1&1\\1&1&0\\1&0&0\end{pmatrix}.
+$$
+At a height-two to height-two boundary only the last entry is zero. The transfer sums exact chain counts within each run in these groups, using binomial weights for jump locations.
+
+The [three-state replay](four_letter_mixed_heights.py) matched the determinant, generic column transfer, and uncompressed endpoint transfer in 2,144 stretch counts. It then certified all 24 numerators with height patterns $(2,3)$ and $(2,2,3)$, 12 through 128 runs, and three width patterns. The maximum degree was 258, and the lowest normalized Newton ratio was approximately $1.03101457$. There were no nonreal roots in this scan.
+
 ## Staggered runs with periodic widths
 
 The [staggered search](staggered_search.py) tests runs of equal height 2, 3, or 4 whose top and bottom rows move by the same step at each transition. It uses 5, 7, or 9 runs and alphabets of 5, 7, or 9 letters. Steps are positive, smaller than the height, and have step plus height smaller than the alphabet size, ensuring overlap without a forced product cut. The widths repeat a three-entry pattern from $\{1,2,7,31\}$ containing both a 1 and an entry of at least 7. Identifying reversed width lists leaves 663 cases. All complete numerators were certified real-rooted, through degree 158.
@@ -353,6 +369,7 @@ uv run --with python-flint python -B four_letter_frontier.py 6
 uv run --with python-flint python -B four_letter_frontier.py 7
 uv run --with python-flint python -B four_letter_capped_strips.py
 uv run --with python-flint python -B four_letter_capped_strips.py --insertions
+uv run --with python-flint python -B four_letter_mixed_heights.py
 uv run --with python-flint python -B palindromic_search.py --last-size 18 --max-alphabet 24
 uv run --with python-flint python -B palindromic_search.py --last-size 18 --max-alphabet 24 --monic-asymmetric
 uv run --with python-flint python -B search.py --last-size 10 --min-alphabet 11 --max-alphabet 16 --skip-saturated --skip-product-cuts --primitive-widths --flint
