@@ -18,15 +18,18 @@ def strip_shape(widths):
     return outer, inner
 
 
+def strip_step(length, neither, maximum):
+    x, y = length + 1, length + 2
+    return (
+        x * y * (2 * length + 3) // 6 * neither + x * x * maximum,
+        length * x * x * y // 12 * neither + length * x * (2 * length + 1) // 6 * maximum,
+    )
+
+
 def strip_count(widths, stretch):
     neither, maximum = 1, 0
     for width in widths:
-        length = width * stretch
-        x, y = length + 1, length + 2
-        neither, maximum = (
-            x * y * (2 * length + 3) // 6 * neither + x * x * maximum,
-            length * x * x * y // 12 * neither + length * x * (2 * length + 1) // 6 * maximum,
-        )
+        neither, maximum = strip_step(width * stretch, neither, maximum)
     return neither + maximum
 
 

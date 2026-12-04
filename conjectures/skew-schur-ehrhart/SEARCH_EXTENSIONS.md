@@ -109,6 +109,18 @@ The [frontier search](four_letter_frontier.py) enumerates the connected run geom
 
 All 46,234 numerators had as many certified sign changes as their degree. The smallest normalized Newton ratios were approximately $1.47281292$ and $1.40061853$, respectively. In both row counts the minimum occurred for the all-one strip with single-cell end columns and height-two interior columns shifting up by one row each. The width perturbations did not lower either minimum. Sixteen separate checks agreed with the plain Python determinant and Sturm count.
 
+### Longer strips with height-one ends
+
+The [capped-strip replay](four_letter_capped_strips.py) extends the weakest geometry from the six- and seven-row search. Each interior run has height two and shifts up one row from its neighbor. The ends have height one. With $N$ paired columns and $M$ single columns, an end together with its adjacent paired run is a straight shape up to rotation. Its count over four letters is
+$$
+P(N,M)=\frac{(M+1)(N+1)(N+2)(N+M+2)(N+M+3)}{12}.
+$$
+The first end gives the starting state $(P(N,M)-P(N-1,M),P(N-1,M))$. Pinning the last paired column to $(3,4)$ permits deleting it, which gives the second entry. For the opposite end, rotation and complement turn a pinned last maximum into a pinned first minimum. The final end therefore acts by the row vector $(P(N,M),P(N,M)-P(N-1,M))$. The usual two-state height-two transfer applies between these ends.
+
+For $r$ rows there are $r-1$ height-two runs and two height-one runs. At the left end the two state degrees in the stretch are four and five. Each of the $r-3$ middle transfers adds three to both degrees. The right-end weights have degrees five and four, so the count has degree $3r$. The new formula agreed with both Jacobi–Trudi and the generic column transfer in 4,212 small comparisons. Each longer case also matched the generic column transfer at three stretches.
+
+All 22 full numerators were certified real-rooted. The replay used four width patterns at 8, 16, 32, 64, and 128 rows, followed by the all-one pattern at 256 and 512 rows. The weakest normalized Newton ratio was 1.00521374 at 512 rows, where all 1,535 roots were real. The all-one pattern had the smallest tested ratio at each row count.
+
 ## Staggered runs with periodic widths
 
 The [staggered search](staggered_search.py) tests runs of equal height 2, 3, or 4 whose top and bottom rows move by the same step at each transition. It uses 5, 7, or 9 runs and alphabets of 5, 7, or 9 letters. Steps are positive, smaller than the height, and have step plus height smaller than the alphabet size, ensuring overlap without a forced product cut. The widths repeat a three-entry pattern from $\{1,2,7,31\}$ containing both a 1 and an entry of at least 7. Identifying reversed width lists leaves 663 cases. All complete numerators were certified real-rooted, through degree 158.
@@ -331,6 +343,7 @@ uv run --with python-flint python -B close_shape_pairs.py --three-width-edges 9
 uv run --with python-flint python -B deep_overlap_search.py
 uv run --with python-flint python -B four_letter_frontier.py 6
 uv run --with python-flint python -B four_letter_frontier.py 7
+uv run --with python-flint python -B four_letter_capped_strips.py
 uv run --with python-flint python -B palindromic_search.py --last-size 18 --max-alphabet 24
 uv run --with python-flint python -B palindromic_search.py --last-size 18 --max-alphabet 24 --monic-asymmetric
 uv run --with python-flint python -B search.py --last-size 10 --min-alphabet 11 --max-alphabet 16 --skip-saturated --skip-product-cuts --primitive-widths --flint
