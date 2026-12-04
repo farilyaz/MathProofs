@@ -18,6 +18,7 @@ The work proves real-rootedness through degree three, gives a further analytic r
 
 ## Problem catalog
 
+- [Current open-problem audit and computational shortlist](catalog/OPEN_PROBLEM_AUDIT_2026-12-04.md)
 - [20 open problems](catalog/OPEN_MATH_PROBLEMS_REFERENCE.md)
 - [10 finite counterexample targets](catalog/FINITE_COUNTEREXAMPLE_SHORTLIST.md)
 
