@@ -32,3 +32,22 @@ The positional parameters are the row limit, number of columns, and maximum numb
 | 4 | 5 | 1–36 | 28 |
 
 All 203 polynomials passed exact counts. In particular, the four-column rank-two computation extends the published grid for this pair from 40 to 90 rows. This is bounded verification. The general conjecture is still open in the sources checked.
+
+## Background search
+
+The [background worker](background_search.py) runs one counting engine at a time across 21 parameter families. It gives every eligible family a block before starting the next round. Within a round it checks families with weaker observed Newton ratios earlier. That score only orders the work. Every new polynomial receives a complete Sturm count.
+
+Each verified row updates an atomic JSON checkpoint. The four first-sweep ranges enter the checkpoint as the prior baseline. After interruption, the program regenerates the dynamic-programming states needed by the engine and skips repeated root counts. A file lock prevents two workers from writing in the same directory.
+
+The default cap is 1,800,000 frontier states, with at most one old and one developing frontier in memory. A family that reaches the cap yields to the others. If every family reaches its limit, the worker exits with the final checkpoint. A candidate with an independently verified nonreal root instead stops the run and writes a replayable witness.
+
+Compile the engine as above, then choose a persistent directory for the checkpoint and log. For example:
+
+```sh
+state_dir="$HOME/Library/Application Support/math-proofs/balanced-binary-arrays"
+mkdir -p "$state_dir"
+nohup nice -n 12 python3 -B background_search.py --directory "$state_dir" \
+  --engine /tmp/count-balanced-arrays > "$state_dir/worker.log" 2>&1 </dev/null &
+```
+
+Running the command again after an interruption resumes from the saved row counts. Keep the compiled engine at a persistent path if you plan to resume after a reboot.

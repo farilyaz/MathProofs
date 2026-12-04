@@ -59,11 +59,14 @@ def certify_witness(n, r, d, row):
     return {'n': n, 'r': r, 'd': d, 'degree': len(row) - 1, 'real_roots': roots, 'coefficients': row}
 
 
-def search(engine, r, d, limit, witness_path):
+def search(engine, r, d, limit, witness_path, *, verified_through=0, on_verified=None, max_states=None):
     if witness_path.exists():
         raise FileExistsError(f'witness destination already exists: {witness_path}')
     checked = 0
-    with Popen([str(engine.resolve()), str(r), str(d), str(limit)], stdout=PIPE, text=True) as worker:
+    command = [str(engine.resolve()), str(r), str(d), str(limit)]
+    if max_states is not None:
+        command.append(str(max_states))
+    with Popen(command, stdout=PIPE, text=True) as worker:
         try:
             for line in worker.stdout:
                 record = json.loads(line)
@@ -74,23 +77,32 @@ def search(engine, r, d, limit, witness_path):
                     assert row == REFERENCE[n]
                 if n <= 5:
                     assert row == [independent_coefficient(n, r, d, k) for k in range(len(row))]
+                if n <= verified_through:
+                    checked = n
+                    continue
                 if real_root_count(row) < len(row) - 1:
                     witness = certify_witness(n, r, d, row)
                     with witness_path.open('x') as output:
                         json.dump(witness, output, indent=2)
                         output.write('\n')
                     print(f'Verified counterexample at n={n}. Witness saved to {witness_path}', flush=True)
-                    return
-                checked += 1
+                    return 'witness'
+                checked = n
+                if on_verified is not None:
+                    on_verified(n, row, record['states'])
                 if n == 1 or n % 5 == 0 or n == limit:
                     print(f'r={r} d={d} n={n}: {record["states"]} states, degree {len(row)-1}, all roots real',
                           flush=True)
-            if worker.wait() != 0 or checked != limit:
+            status = worker.wait()
+            if status == 2 and max_states is not None:
+                return 'state limit'
+            if status != 0 or checked != limit:
                 raise RuntimeError(f'counting engine stopped after {checked} completed rows')
         finally:
             if worker.poll() is None:
                 worker.terminate()
     print(f'No counterexample in {checked} complete polynomials for r={r}, d={d}.', flush=True)
+    return 'complete'
 
 
 if __name__ == '__main__':

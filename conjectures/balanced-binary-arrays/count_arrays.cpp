@@ -16,6 +16,11 @@ using Key = std::uint64_t;
 using Frontier = std::unordered_map<Key, Integer>;
 constexpr int max_columns = 12;
 
+class StateLimit : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
+
 struct Group {
     int load;
     int size;
@@ -24,8 +29,8 @@ struct Group {
 
 class Counter {
 public:
-    Counter(int columns, int row_limit, int last_row)
-        : columns_(columns), row_limit_(row_limit), last_row_(last_row) {
+    Counter(int columns, int row_limit, int last_row, std::size_t max_states)
+        : columns_(columns), row_limit_(row_limit), last_row_(last_row), max_states_(max_states) {
         if (columns < 1 || columns > max_columns || row_limit < 1 || row_limit > columns ||
             last_row < 1) {
             throw std::invalid_argument("require 1 <= row limit <= columns <= 12 and rows >= 1");
@@ -65,6 +70,9 @@ public:
                     }
                 }
                 add_rows(groups.data(), groups.data() + used, row_limit_, key, 1, count, next);
+                if (max_states_ && next.size() > max_states_) {
+                    throw StateLimit("frontier state limit reached while building row " + std::to_string(row));
+                }
             }
             frontier.swap(next);
             expected *= row_choices;
@@ -114,6 +122,7 @@ private:
     int columns_;
     int row_limit_;
     int last_row_;
+    std::size_t max_states_;
     int bits_;
     Key mask_;
     unsigned binomial_[max_columns + 1][max_columns + 1]{};
@@ -122,10 +131,14 @@ private:
 
 int main(int argc, char** argv) {
     try {
-        if (argc != 4) {
-            throw std::invalid_argument("usage: count_arrays ROW_LIMIT COLUMNS MAX_ROWS");
+        if (argc != 4 && argc != 5) {
+            throw std::invalid_argument("usage: count_arrays ROW_LIMIT COLUMNS MAX_ROWS [MAX_STATES]");
         }
-        Counter(std::stoi(argv[2]), std::stoi(argv[1]), std::stoi(argv[3])).run();
+        std::size_t max_states = argc == 5 ? std::stoull(argv[4]) : 0;
+        Counter(std::stoi(argv[2]), std::stoi(argv[1]), std::stoi(argv[3]), max_states).run();
+    } catch (const StateLimit& limit) {
+        std::cerr << limit.what() << '\n';
+        return 2;
     } catch (const std::exception& error) {
         std::cerr << error.what() << '\n';
         return 1;
