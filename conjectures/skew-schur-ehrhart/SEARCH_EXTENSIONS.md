@@ -318,9 +318,18 @@ All 6,660 distinct rays passed at each alphabet size, covering 6,750 labeled ray
 
 For a potential counterexample, the verifier recovers the first $d+2$ stretch counts from the candidate numerator and checks them against both Jacobi–Trudi and column transfer. It then requires a strict deficit in the Sturm root count.
 
+## Continuous prime-alphabet search
+
+The [worker](prime_alphabet_search.py) samples three shape generators deterministically from the seed and candidate index. It varies row and column-run geometry and samples narrow and uneven widths. Alphabet sizes emphasize primes, with some composite controls and additional primes sampled above 1,024. It removes product cuts and common factors from the widths.
+
+For each candidate it computes up to nine coefficients at each end by reciprocity. It checks Newton inequalities, moment minors, and shifted Jensen polynomials using integer arithmetic. For small dimensions it also computes the complete numerator and certifies every root. It periodically performs complete counts in a larger dimension range, where it prioritizes cases whose end coefficients come close to a Newton violation. Passing the end tests alone gives no full real-root count.
+
+An apparent failure triggers a separate replay using the plain Python determinant and exact arithmetic. For end obstructions, the replay also recomputes the codegree by the path formula. For full numerators, it reconstructs the coefficients and requires a strict deficit in the Sturm count. A verified witness writes `counterexample.json` and stops the worker. The checkpoint records verified work after every candidate. The worker resumes from it when invoked with the same directory, seed, and dimension limit. An exclusive file lock prevents concurrent workers from writing to the same directory.
+
 ## Replay
 
 ```sh
+uv run --with python-flint python -B prime_alphabet_search.py --directory "$HOME/Library/Application Support/math-proofs/prime-alphabet-search"
 uv run --with python-flint python -B three_row_large_alphabets.py
 uv run --with python-flint python -B three_row_large_alphabets.py --rows 4
 uv run --with python-flint python -B three_row_large_alphabets.py --rows 4 --uncovered
