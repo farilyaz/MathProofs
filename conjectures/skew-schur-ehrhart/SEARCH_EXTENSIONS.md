@@ -98,6 +98,17 @@ The [diagonal-width verifier](diagonal_widths.py) allows any subset of runs to h
 
 For the diagonal certificate, each numerator coefficient is polynomial in $W$ of degree at most the polytope dimension $d$, by the total-degree bound in the [column-transfer expansion](WIDE_RUNS.md#all-runs-wide-at-arbitrary-relative-rates). Paths whose gaps are independent of $W$ give the eventual codegree. Once the numerator reaches the corresponding degree, it keeps that degree because all path gaps are nondecreasing. At each candidate rational separator the verifier uses $d+1$ consecutive widths to compute all forward differences of the signed evaluation. A positive starting value and nonnegative differences certify the sign at every later integer width. Sturm counts handle the finite prefix.
 
+## Six and seven rows over four letters
+
+The [frontier search](four_letter_frontier.py) enumerates the connected run geometries up to rotation, discarding straight shapes and forced product cuts. For each geometry it tests 15 periodic width assignments, including the all-one assignment and patterns with narrow runs between widths as large as 47. For each row count it then takes the weakest initial normalized Newton ratio in each geometry, selects the 16 weakest geometries, and perturbs one run or an adjacent pair at a time. Common integer dilations are omitted.
+
+| Rows | Geometries | Initial cases | Additional perturbations | Maximum numerator degree |
+| --- | ---: | ---: | ---: | ---: |
+| 6 | 585 | 8,775 | 2,199 | 18 |
+| 7 | 2,188 | 32,820 | 2,440 | 21 |
+
+All 46,234 numerators had as many certified sign changes as their degree. The smallest normalized Newton ratios were approximately $1.47281292$ and $1.40061853$, respectively. In both row counts the minimum occurred for the all-one strip with single-cell end columns and height-two interior columns shifting up by one row each. The width perturbations did not lower either minimum. Sixteen separate checks agreed with the plain Python determinant and Sturm count.
+
 ## Staggered runs with periodic widths
 
 The [staggered search](staggered_search.py) tests runs of equal height 2, 3, or 4 whose top and bottom rows move by the same step at each transition. It uses 5, 7, or 9 runs and alphabets of 5, 7, or 9 letters. Steps are positive, smaller than the height, and have step plus height smaller than the alphabet size, ensuring overlap without a forced product cut. The widths repeat a three-entry pattern from $\{1,2,7,31\}$ containing both a 1 and an entry of at least 7. Identifying reversed width lists leaves 663 cases. All complete numerators were certified real-rooted, through degree 158.
@@ -318,6 +329,8 @@ uv run --with python-flint python -B close_shape_pairs.py --three-width-faces
 uv run --with python-flint python -B close_shape_pairs.py --three-width-edges 8
 uv run --with python-flint python -B close_shape_pairs.py --three-width-edges 9
 uv run --with python-flint python -B deep_overlap_search.py
+uv run --with python-flint python -B four_letter_frontier.py 6
+uv run --with python-flint python -B four_letter_frontier.py 7
 uv run --with python-flint python -B palindromic_search.py --last-size 18 --max-alphabet 24
 uv run --with python-flint python -B palindromic_search.py --last-size 18 --max-alphabet 24 --monic-asymmetric
 uv run --with python-flint python -B search.py --last-size 10 --min-alphabet 11 --max-alphabet 16 --skip-saturated --skip-product-cuts --primitive-widths --flint
