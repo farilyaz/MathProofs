@@ -1,10 +1,11 @@
 """Exact search for equal LCMs in disjoint intervals of the same length."""
 
 import argparse
+from bisect import bisect_left
 import json
 from functools import cache
 from itertools import product
-from math import factorial, isqrt, lcm, prod
+from math import factorial, gcd, isqrt, lcm, prod
 from pathlib import Path
 
 
@@ -87,14 +88,25 @@ def collisions(k, first_a, last_a):
     residues = [(p, {interval_product(a, k) % p for a in range(p)})
                 for p in primes_through(47) if p > k]
     divisor = factorial(k)
+
+    @cache
+    def divisible_quotients(required):
+        return [g for g in possible if g % required == 0]
+
     for a in range(first_a, last_a + 1):
         product_a = interval_product(a, k)
         g = quotient(a, tables)
         common = product_a // g
         lower = interval_product(a + k, k)
-        for other in possible:
+        # k! must divide common * other, and that product must be large enough
+        # for a disjoint later interval.
+        required = divisor // gcd(divisor, common)
+        candidates = divisible_quotients(required)
+        minimum = (lower + common - 1) // common
+        for i in range(bisect_left(candidates, minimum), len(candidates)):
+            other = candidates[i]
             target = common * other
-            if target < lower or target % divisor or any(target % p not in allowed for p, allowed in residues):
+            if any(target % p not in allowed for p, allowed in residues):
                 continue
             b = inverse_product(target, k, a + k)
             if b is not None and quotient(b, tables) == other:

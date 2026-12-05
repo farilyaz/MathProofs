@@ -29,11 +29,25 @@ The product is strictly increasing on positive starts. Recomputing both LCMs fro
 
 No counterexample was found. The bounded search covered 1,280,000 earlier-start and length pairs. The quotient and product inversion agreed with direct evaluations in 800 checks. An independent exhaustive comparison on small intervals tested all later starts permitted by the largest quotient. The historical unequal-length example was rejected.
 
+## Extended search
+
+For each earlier LCM $L$, a target product $Lg$ must be divisible by $k!$. Thus the later quotient $g$ must be divisible by $k!/\gcd(L,k!)$. It must also satisfy $Lg\ge P_k(a+k)$ since the later interval is disjoint. The scanner caches quotient lists matching the divisibility condition and uses binary search to skip the values below the lower bound. The optimized search agreed with independent brute-force checks at lengths 1–24 for earlier starts through 30. The brute-force upper bound uses $g_k(b)\mid(k-1)!$, which follows by bounding the number of multiples of each prime power in a window.
+
+| Lengths | Earlier starts covered cumulatively | Later start |
+| --- | --- | --- |
+| 5–8 | 1–500,000 | All $b\ge a+k$ |
+| 9–16 | 1–100,000 | All $b\ge a+k$ |
+| 17–24 | 1–50,000 | All $b\ge a+k$ |
+
+No counterexample was found in the cumulative 3,200,000 length and earlier-start pairs.
+
 Run from this directory with Python 3.
 
 ```sh
 python3 -B search.py --last-start 10000
 python3 -B search.py --first-start 10001 --last-start 100000 --last-length 16
+python3 -B search.py --first-length 5 --last-length 8 --first-start 100001 --last-start 500000
+python3 -B search.py --first-length 17 --last-length 24 --first-start 10001 --last-start 50000
 python3 -B search.py --replay counterexample.json
 ```
 
