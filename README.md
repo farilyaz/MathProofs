@@ -1,22 +1,54 @@
-# Math Proofs
+# MathProofs
 
-Partial proofs, counterexamples, and reproducible exact computations for research problems in mathematics.
+Research notes, proofs, counterexamples, and exact computations in combinatorics and number theory. Each project links to the arguments, search bounds, and replay instructions behind its results. Running-search figures are snapshots from 5 December 2026.
 
-## Projects
+## Counterexamples and exact formulas
+
+### Permutation-pattern interval unimodality
+
+We replayed the publicly reported counterexample of top length 109,118 and reproduced its three decisive rank counts. A follow-up search of 12,070 layer words using the same direct-sum construction found a smaller counterexample with bottom length **333** and top length **372**. The consecutive rank sizes are **4,779,709 > 4,778,890 < 4,786,406**. The report gives explicit endpoints and a second calculation using binomial coefficients. The earlier checks of 2,973,865 intervals through top length eight and 48,195 sampled intervals through length sixteen found no witness. The public project reports Lean verification of its original interval. [Our construction and replay](conjectures/permutation-interval-unimodality/SEARCH_REPORT.md) · [Original disproof](https://itsdavis.com/solved-conjectures/results/mcnamara-steingrimsson-rank-unimodality/proof/)
+
+### Morse-link valuations and periods
 
 | Problem | Result |
 | --- | --- |
-| [Erdős #677: equal LCMs of disjoint intervals](conjectures/erdos-677/README.md) | No counterexample in 3.2 million length-and-start cases, each checked against every later disjoint interval. |
-| [Skew Schur Ehrhart real-rootedness](conjectures/skew-schur-ehrhart/README.md) | Proved for three letters and for four letters with at most four rows. A [nine-letter example](conjectures/skew-schur-ehrhart/WIDE_RUNS.md#consecutive-widths-can-fail-to-interlace) disproves consecutive-width interlacing. The general real-rootedness conjecture remains open. |
-| [Balanced binary arrays](conjectures/balanced-binary-arrays/README.md) | Exact counterexample search with Sturm root counts and an independent coefficient verifier. |
-| [Set-partition polynomials](conjectures/set-partition-polynomials/README.md) | Real-rootedness proofs in low degree and consecutive interlacing in specified ranges. |
-| [Morse link valuations: Gao–Gu 4.12](conjectures/gao-gu-4-12/README.md) and [4.13](conjectures/morse-link-valuations/README.md) | Exact counterexamples with reproducible integer certificates. |
-| [Composition ideal unimodality](conjectures/composition-ideal-unimodality/README.md) | Exact search for nonunimodal rank sequences. |
-| [Permutation-pattern interval unimodality](conjectures/permutation-interval-unimodality/README.md) | Counterexample and replay. |
+| Gao–Gu 4.12, the 2-adic formula | Independently replayed the circulated $k=2$ witness at $n=2,3,19$. The adjusted valuations $3,11,8$ force incompatible residues for the proposed 2-adic parameter. Two exact Dyck-path recurrences agree. [Certificate and replay](conjectures/gao-gu-4-12/README.md) |
+| Gao–Gu 4.13, the 5-adic formula | The first failure is $n=785$, with valuation **9** where the conjecture predicts **8**. A nine-state transfer certificate extends the mismatch to every $n=785+156250t$ for integer $t\ge0$. Earlier public work gives the same witness and progression. [Proof and certificate](conjectures/morse-link-valuations/README.md) · [Priority audit](conjectures/morse-link-valuations/PRIOR_ART.md) |
+| Gao–Gu 4.7, pure periodicity modulo powers of 3 | At modulus $3^7$, the proposed shift is 162, yet $L_1\equiv1$ and $L_{163}\equiv730$. For $r\ge3$, the least eventual period modulo $3^r$ is $2\cdot3^{r-3}$, and its first periodic index is $\max(1,\lceil(r-4)/2\rceil)$. For $r=1,2$ the period is one from index zero. The priority audit credits earlier public work on the counterexample and least eventual period. [Proof and Lean counterexample](conjectures/morse-link-valuations/THREE_ADIC_PERIODS.md) · [Priority audit](conjectures/morse-link-valuations/PRIOR_ART.md) |
+| Gao–Gu 4.14, the 3-adic valuation pattern | A residue-tree search forced 96 digits. Newton lifting independently matched them and gave 2,049 digits in the committed certificate. The proof gives the valuation formula for the stable limit and the exact error valuation $v_3(L_n-S_n)=2n+4$ for odd $n\ge3$. The committed calculation establishes the pattern for every odd $3\le n<3^{2047}$. An experimental lift reached 4,097 digits and matched the committed prefix. The all-index question still depends on ruling out exceptionally close positive integer approximations to the 3-adic root. [Analysis and replay](conjectures/morse-link-valuations/THREE_ADIC.md) · [Committed Newton certificate](conjectures/morse-link-valuations/three-adic-newton.json) |
 
-## References
+### Skew Schur Ehrhart numerators
 
-- [Open-problem audit and computational shortlist](catalog/OPEN_PROBLEM_AUDIT_2026-12-04.md)
-- [Search and verification workflow](catalog/COUNTEREXAMPLE_WORKFLOW.md)
-- [All project folders](conjectures/)
-- [Problem catalogs](catalog/)
+- **Proved ranges.** Real-rootedness holds for arbitrary shapes over alphabets of at most three letters, all shapes with at most four rows over four letters, all shapes with at most three rows over five through seven letters, and all shapes with at most two rows over eight through ten letters. The proofs combine interlacing, reductions at product cuts, and integer sign certificates for entire ranges of run widths. Additional strip results cover column heights $1,k-1,k$ and complementary heights $2,k-2$ when the run widths are at least $k-3$. [Proofs and reductions](conjectures/skew-schur-ehrhart/README.md) · [Width certificates](conjectures/skew-schur-ehrhart/WIDE_RUNS.md)
+- **Consecutive-width interlacing fails.** Over nine letters, the shapes $(w+1,w+1,w)/(w,0,0)$ at widths one and two give two real-rooted degree-15 numerators whose Wronskian changes sign. Jacobi–Trudi and independent column transfer produce the same polynomials. The general real-rootedness question remains open. [Counterexample and integer replay](conjectures/skew-schur-ehrhart/WIDE_RUNS.md#consecutive-widths-can-fail-to-interlace)
+- **Exact searches and reductions.** The base scan passed 32,078 shape–alphabet cases through outer size 17 and alphabet size eight. A further scan passed 98,209 cases at outer sizes 18–21 after excluding saturated columns. Follow-ups cover wider and irregular shapes, near-cut interfaces, large-alphabet limits, and palindromic and asymmetric numerators. Complete root counts passed on all 90 complementary strips in one experiment, through degree 3,065, and all 300 shapes in a seeded irregular sample. The continuous prime-alphabet run had reached candidate index 15,179, with 5,253 full root counts and separate coefficient screens, at alphabets up to 65,419. [Base searches](conjectures/skew-schur-ehrhart/README.md#search-results-and-reproduction) · [Follow-up experiments](conjectures/skew-schur-ehrhart/SEARCH_EXTENSIONS.md) · [Prime-alphabet checkpoint](conjectures/skew-schur-ehrhart/prime-alphabet-checkpoint.json)
+
+### Set partitions counted by large blocks
+
+Our exact grid covered $4\le j\le40$ and $0\le n\le160$, including 5,920 consecutive pairs. It found no counterexample and passed an independent coefficient audit. We proved real-rootedness for $j\ge4$ and $n<4j$, including the quadratic and cubic ranges, and an analytic range of growing degree when $n\ge j\ge1024$ and $j^2\ge16n(1+\log n)$. We proved consecutive interlacing for $j\ge131072$ and $n+1\le4j$, and checked the same strip exactly for $4\le j\le100$. Fang later found a nonreal pair at **$j=9$, $n=18{,}420$**, refuting the unrestricted real-rootedness claim. [Grid and audit](conjectures/set-partition-polynomials/REPORT.md) · [Quadratic proof](conjectures/set-partition-polynomials/QUADRATIC_REPORT.md) · [Cubic and growing-degree proofs](conjectures/set-partition-polynomials/CUBIC_REPORT.md) · [Interlacing results](conjectures/set-partition-polynomials/INTERLACING_REPORT.md) · [Fang's result in the proposer's catalog](https://www.symmetricfunctions.com/realRootedOpenProblems.htm)
+
+### Long-cycle and parking-function excedances
+
+- **Long-cycle permutations.** Our report gives the single-cycle proof for $k\le n<2k$, a gamma-polynomial reduction, and an example showing why one termwise sign induction fails. Two coefficient constructions and exact root certificates agreed on 1,168 consecutive pairs for $3\le k\le34$ and $n\le55$. Zuo and ProgramComputer subsequently proved real-rootedness and consecutive interlacing for every cutoff, with a Lean formalization. [Our proof and grid](conjectures/long-cycle-excedances/REPORT.md) · [General theorem and formalization](https://www.symmetricfunctions.com/realRootedWords.htm)
+- **Parking-function excedances.** The project records the exact statistic and a multiplicity-based counting plan. The Cinna Davis project published an exact counterexample at **length 17**, using a violated Laguerre inequality at $t=-1/5$. [Problem notes](conjectures/parking-function-excedances/README.md) · [Public disproof](https://itsdavis.com/solved-conjectures/results/alexandersson-parking-excedance/proof/)
+
+## Open conjectures with completed searches
+
+### Composition-ideal rank-unimodality
+
+The conjecture asks whether the number of distinct generalized subwords of each weight is unimodal for every host composition. The greedy earliest-match dynamic program counts each word once. We cross-checked it with a final-letter recurrence and direct enumeration. The repository's first search ran two exhaustive grids of 87,480 hosts each and 12,000 seeded cases, with some overlap. A separate follow-up passed 1,438,573 exact grid checks on seven- to nine-part hosts, with parts at most six and total weight at least 35, after applying symmetry and proved-family exclusions. It also passed 20,000 additional sampled cases. The continuing background job has checked more than **100,000** further hosts. These searches have found zero counterexamples. [Repository search and replay](conjectures/composition-ideal-unimodality/SEARCH_REPORT.md) · [Conjecture and earlier coverage](https://arxiv.org/html/2602.16355v4) · [One-descent and bitonic proofs](https://arxiv.org/abs/2611.28619)
+
+### Balanced binary arrays
+
+The C++ counter groups columns by load, computes exact diagonal coefficients, and checks its total against the unrestricted legal row count. The Python driver uses Sturm counts, independently reconstructs coefficients from row masks, and replays any flagged polynomial. The pilot passed all 24 rows for row limit 3 and column counts 5 and 6 through 12 rows. The continuing search had added **733 verified polynomials across 21 parameter families** at the checkpoint reviewed, reaching **156 rows** for row limit 2 and 4 columns, and **71 rows** for row limit 2 and 5 columns. No counterexample was found. [Engine and replay](conjectures/balanced-binary-arrays/README.md) · [Pilot](catalog/OPEN_PROBLEM_AUDIT_2026-12-04.md#recommended-first-attack)
+
+### Erdős #677 · Equal LCMs of disjoint intervals
+
+The quotient of an interval product by its LCM is determined by finitely many prime-power residue classes. Enumerating these quotients and inverting the strictly increasing interval product checks **every later disjoint start** for a fixed earlier interval. This excluded 3,200,000 length-and-start cases: lengths 5–8 with earlier starts through 500,000, lengths 9–16 through 100,000, and lengths 17–24 through 50,000. The general problem remains open. [Derivation, validation, and replay](conjectures/erdos-677/README.md)
+
+## Problem notes and literature screening
+
+These project folders record statements, literature checks, and proposed proof or certificate strategies. The dated audit gives the full inventory and attributes results found in the literature. [Open-problem audit](catalog/OPEN_PROBLEM_AUDIT_2026-12-04.md) · [All catalogs](catalog/) · [Exact-search and verification workflow](catalog/COUNTEREXAMPLE_WORKFLOW.md)
+
+- **Finite counterexample targets:** [Erdős–Gyárfás power-of-two cycles](conjectures/erdos-gyarfas-cycles/README.md), [Tuza's triangle packing–covering conjecture](conjectures/tuza-triangle-cover/README.md), [the 1/3–2/3 poset conjecture](conjectures/one-third-two-thirds-posets/README.md), and [Stieltjes moments of pattern-avoidance counts](conjectures/stieltjes-pattern-avoidance/README.md).
+- **Other Erdős targets:** [#60](conjectures/erdos-60/README.md), [#99](conjectures/erdos-99/README.md), [#101](conjectures/erdos-101/README.md), [#155](conjectures/erdos-155/README.md), [#158](conjectures/erdos-158/README.md), [#408](conjectures/erdos-408/README.md), [#410](conjectures/erdos-410/README.md), [#412](conjectures/erdos-412/README.md), [#468](conjectures/erdos-468/README.md), [#517](conjectures/erdos-517/README.md), [#600](conjectures/erdos-600/README.md), [#611](conjectures/erdos-611/README.md), [#614](conjectures/erdos-614/README.md), [#644](conjectures/erdos-644/README.md), [#647](conjectures/erdos-647/README.md), [#665](conjectures/erdos-665/README.md), [#693](conjectures/erdos-693/README.md), [#849](conjectures/erdos-849/README.md), [#893](conjectures/erdos-893/README.md), [#1159](conjectures/erdos-1159/README.md), and [#1206](conjectures/erdos-1206/README.md).
