@@ -1,54 +1,41 @@
-# Erdős #677 — equal LCMs of disjoint intervals
+# Erdős #677 · Equal LCMs of disjoint intervals
 
-For positive starts $a,b$ and length $k$, an exact counterexample satisfies $b\ge a+k$ and
-\[
+Can two disjoint intervals of consecutive positive integers with the same length have the same least common multiple? A counterexample consists of positive integers $a,b,k$ with $b\ge a+k$ and
+$$
 \operatorname{lcm}(a,\ldots,a+k-1)=\operatorname{lcm}(b,\ldots,b+k-1).
-\]
-The catalog starts are $n=a-1$ and $m=b-1$. The public sources checked still describe this equal-length problem as open. Erdős's examples at unequal lengths do not meet this specification. [Statement](https://www.erdosproblems.com/677) · [Recent status and literature](https://erdosproblems.ai/problems/677)
+$$
+The catalog uses starts $n=a-1$ and $m=b-1$. The equal-length problem remains open. [Problem statement](https://www.erdosproblems.com/677) · [Literature and status](https://erdosproblems.ai/problems/677)
 
-## Exact search with no upper bound on the later start
+## Search results
 
-Let $P_k(a)=\prod_{i=0}^{k-1}(a+i)$ and let $g_k(a)$ be the product divided by the LCM. If $c_q(a)$ counts multiples of $q$ in the interval, then
-\[
-v_p(g_k(a))=\sum_{e:\,p^e<k}\max(0,c_{p^e}(a)-1).
-\]
-Indeed, the valuation of the product counts every multiple at every power, and the valuation of the LCM counts one at each power that occurs. Powers at least $k$ cannot occur twice. For each prime the scanner tabulates the expression over one period, the largest power $p^e<k$. These periods are pairwise coprime, so the Chinese remainder theorem gives the possible values of $g_k$ by combining the prime contributions. This uses the classical product-to-LCM quotient. [Farhi and Kane](https://cseweb.ucsd.edu/~dakane/lcm.pdf)
+No counterexample in **3,200,000 length-and-start cases**. Each case covers every later disjoint start $b$, with no upper bound on $b$.
 
-For a given earlier start $a$, compute its LCM $L=P_k(a)/g_k(a)$. A later match must satisfy $P_k(b)=Lg$ for one of the possible quotients $g$. The scanner rejects targets that are too small, that fail divisibility by $k!$, or that miss a modular image of the product polynomial. It inverts each surviving target by exact integer search, using
-\[
-b\le \lfloor P_k(b)^{1/k}\rfloor\le b+k-1.
-\]
-The product is strictly increasing on positive starts. Recomputing both LCMs from the original intervals verifies any match before the program saves a witness.
+| Length $k$ | Earlier start $a$ |
+| --- | --- |
+| 5–8 | 1–500,000 |
+| 9–16 | 1–100,000 |
+| 17–24 | 1–50,000 |
 
-## First search
+## Why the search covers every later start
 
-| Lengths | Earlier start $a$ | Later start $b$ |
-| --- | --- | --- |
-| 5–16 | 1–100,000 | All $b\ge a+k$ |
-| 17–24 | 1–10,000 | All $b\ge a+k$ |
+Write $P_k(a)=\prod_{i=0}^{k-1}(a+i)$ and $g_k(a)=P_k(a)/\operatorname{lcm}(a,\ldots,a+k-1)$. If $c_q(a)$ counts multiples of $q$ in the interval, then
+$$
+v_p(g_k(a))=\sum_{e\ge1,\ p^e<k}\max(0,c_{p^e}(a)-1).
+$$
+The product counts every multiple at each power. The LCM counts that power once when a multiple occurs. Powers at least $k$ occur at most once, so each prime's contribution depends only on the start modulo its largest power below $k$. These moduli are pairwise coprime. The Chinese remainder theorem therefore gives all possible quotients by combining their prime contributions. [Farhi and Kane on the product-to-LCM quotient](https://cseweb.ucsd.edu/~dakane/lcm.pdf)
 
-No counterexample was found. The bounded search covered 1,280,000 earlier-start and length pairs. The quotient and product inversion agreed with direct evaluations in 800 checks. An independent exhaustive comparison on small intervals tested all later starts permitted by the largest quotient. The historical unequal-length example was rejected.
+Given the earlier LCM $L$, a later match must have $P_k(b)=Lg$ for one of these quotients. The program keeps quotients divisible by $k!/\gcd(L,k!)$, rejects products below $P_k(a+k)$, and checks modular product residues. For each remaining product it searches for $b$ using the bound $b\le\lfloor P_k(b)^{1/k}\rfloor\le b+k-1$ and the strict increase of $P_k$. A match is accepted only after both LCMs are recomputed from the intervals.
 
-## Extended search
+The quotient and inversion passed 800 direct checks. The search also matched exhaustive comparisons over lengths 1–24 and earlier starts through 30. Those comparisons bounded the later start independently using $g_k(b)\mid(k-1)!$, which follows from $c_q(b)-1\le\lfloor(k-1)/q\rfloor$.
 
-For each earlier LCM $L$, a target product $Lg$ must be divisible by $k!$. Thus the later quotient $g$ must be divisible by $k!/\gcd(L,k!)$. It must also satisfy $Lg\ge P_k(a+k)$ since the later interval is disjoint. The scanner caches quotient lists matching the divisibility condition and uses binary search to skip the values below the lower bound. The optimized search agreed with independent brute-force checks at lengths 1–24 for earlier starts through 30. The brute-force upper bound uses $g_k(b)\mid(k-1)!$, which follows by bounding the number of multiples of each prime power in a window.
+## Reproduce
 
-| Lengths | Earlier starts covered cumulatively | Later start |
-| --- | --- | --- |
-| 5–8 | 1–500,000 | All $b\ge a+k$ |
-| 9–16 | 1–100,000 | All $b\ge a+k$ |
-| 17–24 | 1–50,000 | All $b\ge a+k$ |
-
-No counterexample was found in the cumulative 3,200,000 length and earlier-start pairs.
-
-Run from this directory with Python 3.
+From this directory, run with Python 3.
 
 ```sh
-python3 -B search.py --last-start 10000
-python3 -B search.py --first-start 10001 --last-start 100000 --last-length 16
-python3 -B search.py --first-length 5 --last-length 8 --first-start 100001 --last-start 500000
-python3 -B search.py --first-length 17 --last-length 24 --first-start 10001 --last-start 50000
-python3 -B search.py --replay counterexample.json
+python3 -B search.py --first-length 5 --last-length 8 --last-start 500000
+python3 -B search.py --first-length 9 --last-length 16 --last-start 100000
+python3 -B search.py --first-length 17 --last-length 24 --last-start 50000
 ```
 
-The final command is for a saved certificate.
+If the search finds a witness, it writes a JSON certificate. Verify it with `python3 -B search.py --replay counterexample.json`.
