@@ -58,6 +58,7 @@ The work proves real-rootedness through degree three, gives a further analytic r
 - [Tuza's triangle packing–covering conjecture](conjectures/tuza-triangle-cover/README.md)
 - [The 1/3–2/3 conjecture for finite posets](conjectures/one-third-two-thirds-posets/README.md)
 - [A new Erdős–Selfridge divisor-function exception — #647](conjectures/erdos-647/README.md)
+- [Equal LCMs of disjoint intervals — Erdős #677](conjectures/erdos-677/README.md)
 
 ## Counterexample workflow
 
