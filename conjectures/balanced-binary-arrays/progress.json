@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "additional_polynomials_verified": 1041,
-  "completed_blocks": 230,
+  "additional_polynomials_verified": 1048,
+  "completed_blocks": 240,
   "frontier_state_limit": 1800000,
   "families": {
     "2,5": {
@@ -29,17 +29,18 @@
     },
     "3,7": {
       "baseline_rows": 0,
-      "verified_rows": 58,
-      "rounds": 11,
-      "weakest_at_n": 58,
+      "verified_rows": 59,
+      "rounds": 12,
+      "weakest_at_n": 59,
       "capped_at_budget": 1800000
     },
     "4,7": {
       "baseline_rows": 0,
       "verified_rows": 47,
-      "rounds": 11,
+      "rounds": 12,
       "weakest_at_n": 47,
-      "capped_at_budget": 1800000
+      "capped_at_budget": 1800000,
+      "pruned_cap": 1800000
     },
     "5,7": {
       "baseline_rows": 0,
@@ -59,9 +60,9 @@
     },
     "3,8": {
       "baseline_rows": 0,
-      "verified_rows": 55,
-      "rounds": 11,
-      "weakest_at_n": 55,
+      "verified_rows": 56,
+      "rounds": 12,
+      "weakest_at_n": 56,
       "capped_at_budget": 1800000
     },
     "4,8": {
@@ -90,17 +91,18 @@
     },
     "3,9": {
       "baseline_rows": 0,
-      "verified_rows": 53,
-      "rounds": 11,
-      "weakest_at_n": 53,
+      "verified_rows": 54,
+      "rounds": 12,
+      "weakest_at_n": 54,
       "capped_at_budget": 1800000
     },
     "4,9": {
       "baseline_rows": 0,
       "verified_rows": 41,
-      "rounds": 11,
+      "rounds": 12,
       "weakest_at_n": 41,
-      "capped_at_budget": 1800000
+      "capped_at_budget": 1800000,
+      "pruned_cap": 1800000
     },
     "6,9": {
       "baseline_rows": 0,
@@ -112,9 +114,9 @@
     },
     "3,10": {
       "baseline_rows": 0,
-      "verified_rows": 51,
-      "rounds": 11,
-      "weakest_at_n": 51,
+      "verified_rows": 52,
+      "rounds": 12,
+      "weakest_at_n": 52,
       "capped_at_budget": 1800000
     },
     "5,10": {
@@ -135,33 +137,34 @@
     },
     "2,4": {
       "baseline_rows": 90,
-      "verified_rows": 177,
-      "rounds": 12,
-      "weakest_at_n": 177,
+      "verified_rows": 178,
+      "rounds": 13,
+      "weakest_at_n": 178,
       "capped_at_budget": 1800000
     },
     "3,5": {
       "baseline_rows": 45,
       "verified_rows": 89,
-      "rounds": 12,
+      "rounds": 13,
       "weakest_at_n": 89,
-      "capped_at_budget": 1800000
+      "capped_at_budget": 1800000,
+      "pruned_cap": 1800000
     },
     "3,6": {
       "baseline_rows": 32,
-      "verified_rows": 67,
-      "rounds": 11,
-      "weakest_at_n": 67,
+      "verified_rows": 68,
+      "rounds": 12,
+      "weakest_at_n": 68,
       "capped_at_budget": 1800000
     },
     "4,5": {
       "baseline_rows": 36,
-      "verified_rows": 82,
-      "rounds": 12,
-      "weakest_at_n": 82,
+      "verified_rows": 83,
+      "rounds": 13,
+      "weakest_at_n": 83,
       "capped_at_budget": 1800000
     }
   },
   "verified_witness_available": false,
-  "checkpoint_at_utc": "2026-12-07T11:55:14+00:00"
+  "checkpoint_at_utc": "2026-12-08T12:21:40+00:00"
 }
