@@ -1,12 +1,14 @@
 # MathProofs
 
-[Contributors](CONTRIBUTORS.md) · [MIT License](LICENSE) · [Citation](CITATION.cff)
+[How to contribute](CONTRIBUTING.md) · [Contributors](CONTRIBUTORS.md) · [MIT License](LICENSE) · [Citation](CITATION.cff)
 
 ## Searles’ conjecture
 
 The weights **35, 73, 96, 143, 192, 402, 420, 804** give 35 flippable pairs and 35 chamber facets. Both exceed the predicted maximum of 34. [Read the proof and see how to verify it.](conjectures/searles-counterexample/README.md)
 
 [![Searles verification](https://github.com/farilyaz/MathProofs/actions/workflows/verify-searles.yml/badge.svg?branch=main)](https://github.com/farilyaz/MathProofs/actions/workflows/verify-searles.yml)
+
+Want to help? [Replay the certificate](conjectures/searles-counterexample/README.md#verify-it-yourself) and [share a review or report an issue](https://github.com/farilyaz/MathProofs/issues/new?template=research-feedback.yml).
 
 ## Other results
 

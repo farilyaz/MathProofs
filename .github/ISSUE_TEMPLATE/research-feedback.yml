@@ -1,0 +1,28 @@
+name: Research feedback or contribution
+description: Share a replay, report a problem, review a proof, or propose a contribution.
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you sharing?
+      options:
+        - Independent replay
+        - Proof question or correction
+        - Verification problem
+        - Contribution or research idea
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result or file
+      description: Link the result, file, or proof step. A commit SHA helps identify the version you checked.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Explain what you found or want to work on. Include commands, exact output, witnesses, or source links where relevant.
+    validations:
+      required: true
