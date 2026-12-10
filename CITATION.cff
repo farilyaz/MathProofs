@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite MathProofs if you use its proofs or verification code."
+title: MathProofs
+type: software
+authors:
+  - given-names: Ilyas
+    alias: farilyaz
+repository-code: https://github.com/farilyaz/MathProofs
+url: https://github.com/farilyaz/MathProofs
+license: MIT

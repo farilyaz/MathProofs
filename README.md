@@ -1,12 +1,19 @@
 # MathProofs
 
-[Contributors](CONTRIBUTORS.md) · [MIT License](LICENSE)
+[Contributors](CONTRIBUTORS.md) · [MIT License](LICENSE) · [Citation](CITATION.cff)
+
+## Searles’ conjecture
+
+The weights **35, 73, 96, 143, 192, 402, 420, 804** give 35 flippable pairs and 35 chamber facets. Both exceed the predicted maximum of 34. [Read the proof and see how to verify it.](conjectures/searles-counterexample/README.md)
+
+[![Searles verification](https://github.com/farilyaz/MathProofs/actions/workflows/verify-searles.yml/badge.svg?branch=main)](https://github.com/farilyaz/MathProofs/actions/workflows/verify-searles.yml)
+
+## Other results
 
 🟢 Result complete · 🟡 Work started · 🔴 Not started
 
 | Status | Problem or result | Current outcome |
 | --- | --- | --- |
-| 🟢 | Searles’ Fibonacci conjecture | Eight weights give **35 flippable pairs and 35 chamber facets**, exceeding the predicted maximum of 34 in both cases. [Proof and exact replay](conjectures/searles-counterexample/README.md) · [Lean certificate](conjectures/searles-counterexample/SearlesCertificate.lean) |
 | 🟢 | A smaller counterexample to permutation-pattern interval rank-unimodality | Found a witness with top length **372** by adapting the earlier construction. Three consecutive ranks have sizes **4,779,709 > 4,778,890 < 4,786,406**. [Proof and replay](conjectures/permutation-interval-unimodality/SEARCH_REPORT.md#replay-and-smaller-counterexample) · [Upstream PR](https://github.com/1337isnot1337/solved-conjectures/pull/1266) |
 | 🟢 | Consecutive-width interlacing for skew Schur Ehrhart numerators | Found a **nine-letter counterexample**. The two degree-15 numerators are real-rooted and their roots fail to interlace. [Certificate](conjectures/skew-schur-ehrhart/WIDE_RUNS.md#consecutive-widths-can-fail-to-interlace) |
 | 🟢 | Skew Schur Ehrhart real-rootedness over at most three letters | Proved real-rootedness for all skew shapes in this range. [Proof](conjectures/skew-schur-ehrhart/README.md) |
