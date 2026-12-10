@@ -26,7 +26,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Replay the integer witness
-        run: python3 conjectures/searles-counterexample/verify.py
+        run: |
+          python3 conjectures/searles-counterexample/verify.py
+          python3 conjectures/searles-counterexample/verify_compact.py
       - name: Build and recheck the Lean certificate
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:

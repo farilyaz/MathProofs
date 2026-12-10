@@ -27,10 +27,10 @@ def translates(a, b):
         common = (common - 1) & free
 
 
-def verify():
+def verify_chamber(weights, witness_file):
     if not __debug__:
         raise RuntimeError("run the certificate with assertions enabled")
-    order = subset_order(WEIGHTS)
+    order = subset_order(weights)
     rank = {mask: i for i, mask in enumerate(order)}
     flippable = {
         (a, b) for a, b in pairwise(order)
@@ -38,7 +38,7 @@ def verify():
     }
     assert len(flippable) == 35
     # The data specifies one positive representation for each flipped order.
-    with Path(__file__).with_name("witnesses.csv").open(newline="") as stream:
+    with Path(__file__).with_name(witness_file).open(newline="") as stream:
         rows = reader(stream)
         assert next(rows) == ["left_mask", "right_mask", *(f"w{i}" for i in range(1, 9))]
         witnesses = {}
@@ -61,6 +61,11 @@ def verify():
         neighboring_orders.add(tuple(flipped))
     assert len(neighboring_orders) == 35
     assert (0, 1) not in flippable
+    return order
+
+
+def verify():
+    verify_chamber(WEIGHTS, "witnesses.csv")
     print("256 distinct subset sums, 35 flippable pairs, 35 distinct representable flips.")
     print("The eight-weight chamber has 35 facets. F_9 = 34.")
 
