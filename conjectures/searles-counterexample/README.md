@@ -10,6 +10,8 @@ give a strict representable comparative probability order on eight atoms with ex
 
 The **smallest possible largest positive integer weight** for an eight-weight counterexample is **100**. The weights **6, 12, 24, 33, 48, 96, 98, 100** again give 35 flippable pairs and 35 facets. [Proof of minimality and exhaustive replay](MINIMUM.md) · [Two other compact witnesses](COMPACT.md)
 
+[Sharp bounds for orders grouped by cardinality and the seven-weight search](CARDINALITY.md)
+
 ## Statement and scope
 
 In Section 3 of [Chevyrev, Searles and Slinko, *On the Number of Facets of Polytopes Representing Comparative Probability Orders*](https://arxiv.org/abs/1103.3938), Searles’ conjecture asserts $`M(n)=m(n)=F_{n+1}`$. The paper defines $`m(n)`$ as the maximum number of flippable pairs in a representable order and $`M(n)`$ as the maximum chamber facet count. The certificate gives $`m(8)\ge 35`$ and $`M(8)\ge 35`$. It does not determine the maxima or settle whether the two functions are equal.
