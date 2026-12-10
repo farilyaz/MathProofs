@@ -1,15 +1,16 @@
 {
   "schema_version": 1,
-  "additional_polynomials_verified": 1060,
-  "completed_blocks": 258,
+  "additional_polynomials_verified": 1279,
+  "completed_blocks": 314,
   "frontier_state_limit": 1800000,
   "families": {
     "2,5": {
       "baseline_rows": 0,
-      "verified_rows": 122,
-      "rounds": 17,
-      "weakest_at_n": 122,
-      "capped_at_budget": 1800000
+      "verified_rows": 126,
+      "rounds": 22,
+      "weakest_at_n": 126,
+      "capped_at_budget": 1800000,
+      "pruned_cap": 1800000
     },
     "4,6": {
       "baseline_rows": 0,
@@ -141,10 +142,11 @@
     },
     "2,4": {
       "baseline_rows": 90,
-      "verified_rows": 182,
-      "rounds": 17,
-      "weakest_at_n": 182,
-      "capped_at_budget": 1800000
+      "verified_rows": 186,
+      "rounds": 22,
+      "weakest_at_n": 186,
+      "capped_at_budget": 1800000,
+      "pruned_cap": 1800000
     },
     "3,5": {
       "baseline_rows": 45,
@@ -169,8 +171,42 @@
       "weakest_at_n": 83,
       "capped_at_budget": 1800000,
       "pruned_cap": 1800000
+    },
+    "3,4": {
+      "baseline_rows": 0,
+      "verified_rows": 86,
+      "rounds": 13,
+      "weakest_at_n": 86
+    },
+    "7,8": {
+      "baseline_rows": 0,
+      "verified_rows": 36,
+      "rounds": 11,
+      "weakest_at_n": 36,
+      "pruned_cap": 1800000
+    },
+    "7,9": {
+      "baseline_rows": 0,
+      "verified_rows": 31,
+      "rounds": 7,
+      "weakest_at_n": 31,
+      "pruned_cap": 1800000
+    },
+    "8,9": {
+      "baseline_rows": 0,
+      "verified_rows": 31,
+      "rounds": 7,
+      "weakest_at_n": 31,
+      "pruned_cap": 1800000
+    },
+    "9,10": {
+      "baseline_rows": 0,
+      "verified_rows": 27,
+      "rounds": 8,
+      "weakest_at_n": 27,
+      "pruned_cap": 1800000
     }
   },
   "verified_witness_available": false,
-  "checkpoint_at_utc": "2026-12-09T12:07:32+00:00"
+  "checkpoint_at_utc": "2026-12-10T12:24:54+00:00"
 }
