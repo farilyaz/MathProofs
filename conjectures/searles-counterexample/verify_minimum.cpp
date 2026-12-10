@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
+#include <string_view>
 #include <utility>
 
 namespace {
@@ -13,6 +14,7 @@ namespace {
 constexpr int dimension = 8;
 constexpr int subset_count = 1 << dimension;
 constexpr int maximum_cap = 134;
+constexpr int maximum_total = 355;
 using Weights = std::array<int, dimension>;
 using Sums = std::bitset<dimension * maximum_cap + 1>;
 
@@ -47,9 +49,11 @@ int flippable_count(const Weights& weights) {
     return count;
 }
 
+enum class Bound { largest, total };
+
 class Search {
 public:
-    explicit Search(int cap) : cap(cap) {}
+    Search(Bound bound, int limit) : bound(bound), limit(limit) {}
 
     void run(int first, int last) {
         for (int weight = first; weight <= last; ++weight) {
@@ -58,7 +62,7 @@ public:
             sums.set(0).set(weight);
             visit(sums, weight, 1);
         }
-        std::cout << "cap " << cap << " first " << first << '-' << last
+        std::cout << (bound == Bound::total ? "total cap " : "cap ") << limit << " first " << first << '-' << last
                   << " vectors " << checked << " maximum " << max_score
                   << " counterexamples " << counterexamples << '\n';
     }
@@ -66,14 +70,19 @@ public:
 private:
     void visit(const Sums& sums, int total, int used) {
         const int remaining = dimension - used;
+        const int spacing = remaining * (remaining - 1) / 2;
+        const int largest_possible_total =
+            bound == Bound::total ? limit : total + remaining * limit - spacing;
         // Distinct integer subset sums require room for 0 through 255.
-        if (total + remaining * cap - remaining * (remaining - 1) / 2 < subset_count - 1)
+        if (largest_possible_total < subset_count - 1)
             return;
 
         int lower = weights[used - 1] + 1;
         if (remaining == 1)
             lower = std::max(lower, subset_count - 1 - total);
-        const int upper = cap - remaining + 1;
+        const int upper = bound == Bound::total
+            ? (limit - total - spacing) / remaining
+            : limit - remaining + 1;
         for (int weight = lower; weight <= upper; ++weight) {
             const Sums translated = sums << weight;
             if ((sums & translated).any())
@@ -96,7 +105,8 @@ private:
         }
     }
 
-    const int cap;
+    const Bound bound;
+    const int limit;
     Weights weights{};
     std::uint64_t checked = 0;
     int max_score = 0;
@@ -106,16 +116,22 @@ private:
 } // namespace
 
 int main(int argc, char** argv) {
-    if (argc != 2 && argc != 4) {
-        std::cerr << "Usage: bounded-flips CAP [FIRST LAST]\n";
+    const bool total = argc > 1 && std::string_view(argv[1]) == "--total";
+    const int offset = total ? 1 : 0;
+    if (argc != 2 + offset && argc != 4 + offset) {
+        std::cerr << "Usage: bounded-flips [--total] LIMIT [FIRST LAST]\n";
         return 1;
     }
-    const int cap = std::atoi(argv[1]);
-    const int first = argc == 4 ? std::atoi(argv[2]) : 1;
-    const int last = argc == 4 ? std::atoi(argv[3]) : cap - dimension + 1;
-    if (cap > maximum_cap || first < 1 || first > last || last > cap - dimension + 1) {
-        std::cerr << "Require 1 <= FIRST <= LAST <= CAP - 7 and CAP <= 134\n";
+    const int limit = std::atoi(argv[1 + offset]);
+    const int upper = total ? (limit - dimension * (dimension - 1) / 2) / dimension
+                            : limit - dimension + 1;
+    const int first = argc == 4 + offset ? std::atoi(argv[2 + offset]) : 1;
+    const int last = argc == 4 + offset ? std::atoi(argv[3 + offset]) : upper;
+    if (limit > (total ? maximum_total : maximum_cap) ||
+        first < 1 || first > last || last > upper) {
+        std::cerr << "Require 1 <= FIRST <= LAST within the chosen limit. "
+                     "Largest-weight cap is at most 134 and total cap at most 355.\n";
         return 1;
     }
-    Search(cap).run(first, last);
+    Search(total ? Bound::total : Bound::largest, limit).run(first, last);
 }
