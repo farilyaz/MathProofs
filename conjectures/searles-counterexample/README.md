@@ -8,7 +8,7 @@ The positive integer weights
 
 give a strict representable comparative probability order on eight atoms with exactly **35 flippable pairs**. Each of the 35 flips is representable. The corresponding hyperplane-arrangement chamber has **35 facets**. Since the ninth Fibonacci number is 34, this refutes both asserted Fibonacci equalities in Searles’ conjecture.
 
-[Two smaller witnesses and exact minimality certificates for their chambers](COMPACT.md)
+The **smallest possible largest positive integer weight** for an eight-weight counterexample is **100**. The weights **6, 12, 24, 33, 48, 96, 98, 100** again give 35 flippable pairs and 35 facets. [Proof of minimality and exhaustive replay](MINIMUM.md) · [Two other compact witnesses](COMPACT.md)
 
 ## Statement and scope
 
@@ -50,7 +50,7 @@ For each flip, the original and new weight vectors lie strictly on the same side
 
 ## Lean certificate
 
-[SearlesCertificate.lean](SearlesCertificate.lean) checks the positive weights, the strict order of all 256 subsets, the exact flippable-pair count, all 35 distinct flipped orders, and the absence of the possible extra boundary pair. It also checks a positive point on each of the 35 walls. At each wall, precisely the designated translated adjacent comparisons become equal. These are finite checks performed by Lean's kernel. The geometric passage from those checks to facets is the argument above.
+[SearlesCertificate.lean](SearlesCertificate.lean) checks the positive weights, the strict order of all 256 subsets, the exact flippable-pair count, all 35 distinct flipped orders, and the absence of the possible extra boundary pair. It also checks a positive point on each of the 35 walls. At each wall, precisely the designated translated adjacent comparisons become equal. Lean's kernel performs these finite checks for both the original vector and the weight-100 vector. The geometric passage from those checks to facets is the argument above.
 
 ## Discovery and credit
 

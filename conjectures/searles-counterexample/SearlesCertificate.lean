@@ -113,19 +113,23 @@ def witnesses : List (Pair × List Nat) := [
 ]
 
 /-- A positive integer multiple of the point on the segment where the gap vanishes. -/
-def wallWeights (p : Pair) (w : List Nat) : List Nat :=
-  let originalGap := subsetSum weights p.2 - subsetSum weights p.1
+def wallWeightsFor (base : List Nat) (p : Pair) (w : List Nat) : List Nat :=
+  let originalGap := subsetSum base p.2 - subsetSum base p.1
   let reversedGap := subsetSum w p.1 - subsetSum w p.2
-  weights.zipWith (fun old new => reversedGap * old + originalGap * new) w
+  base.zipWith (fun old new => reversedGap * old + originalGap * new) w
 
-def wallVerified (p : Pair) (w : List Nat) : Bool :=
-  let wall := wallWeights p w
+def wallVerifiedFor (base : List Nat) (order : List Mask) (p : Pair) (w : List Nat) : Bool :=
+  let wall := wallWeightsFor base p w
   wall.all (fun x => 0 < x) &&
-  (adjacent (originalOrder.map fun mask => (mask, subsetSum wall mask))).all
+  (adjacent (order.map fun mask => (mask, subsetSum wall mask))).all
     (fun ((a, left), (b, right)) =>
     if (a &&& (255 ^^^ b), b &&& (255 ^^^ a)) == p
     then left == right
     else left < right)
+
+abbrev wallWeights := wallWeightsFor weights
+
+abbrev wallVerified := wallVerifiedFor weights originalOrder
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 0
@@ -170,6 +174,108 @@ theorem every_flippable_pair_has_verified_wall {pair : Pair}
   exact ⟨witness, (List.all_eq_true.mp every_flip_represented) _ rowMember,
     (List.all_eq_true.mp every_wall_verified) _ rowMember⟩
 
+namespace Weight100
+
+def weights : List Nat := [6, 12, 24, 33, 48, 96, 98, 100]
+
+def order : List Mask := [
+  0, 1, 2, 3, 4, 5, 8, 6, 9, 7, 10, 16, 11, 17, 12, 18,
+  13, 19, 14, 20, 15, 21, 24, 22, 25, 23, 26, 32, 64, 27, 128, 33,
+  65, 28, 129, 34, 66, 29, 130, 35, 67, 30, 131, 36, 68, 31, 132, 37,
+  69, 40, 133, 72, 38, 136, 70, 41, 134, 73, 39, 137, 71, 42, 135, 74,
+  48, 138, 80, 43, 144, 75, 49, 139, 81, 44, 145, 76, 50, 140, 82, 45,
+  146, 77, 51, 141, 83, 46, 147, 78, 52, 142, 84, 47, 148, 79, 53, 143,
+  85, 56, 149, 88, 54, 152, 86, 57, 150, 89, 55, 153, 87, 58, 151, 90,
+  154, 96, 59, 160, 91, 192, 155, 97, 60, 161, 92, 193, 156, 98, 61, 162,
+  93, 194, 157, 99, 62, 163, 94, 195, 158, 100, 63, 164, 95, 196, 159, 101,
+  165, 104, 197, 168, 102, 200, 166, 105, 198, 169, 103, 201, 167, 106, 199, 170,
+  112, 202, 176, 107, 208, 171, 113, 203, 177, 108, 209, 172, 114, 204, 178, 109,
+  210, 173, 115, 205, 179, 110, 211, 174, 116, 206, 180, 111, 212, 175, 117, 207,
+  181, 120, 213, 184, 118, 216, 182, 121, 214, 185, 119, 217, 183, 122, 215, 186,
+  218, 123, 224, 187, 219, 124, 225, 188, 220, 125, 226, 189, 221, 126, 227, 190,
+  222, 127, 228, 191, 223, 229, 232, 230, 233, 231, 234, 240, 235, 241, 236, 242,
+  237, 243, 238, 244, 239, 245, 248, 246, 249, 247, 250, 251, 252, 253, 254, 255
+]
+
+def witnesses : List (Pair × List Nat) := [
+  ((27, 128), [20, 38, 74, 103, 150, 298, 304, 310]),
+  ((28, 129), [12, 26, 52, 71, 104, 206, 210, 214]),
+  ((29, 130), [20, 36, 74, 101, 148, 294, 300, 306]),
+  ((38, 136), [14, 28, 56, 75, 110, 220, 224, 228]),
+  ((40, 133), [12, 26, 50, 71, 102, 204, 208, 212]),
+  ((41, 134), [14, 26, 52, 73, 106, 212, 216, 220]),
+  ((43, 144), [14, 28, 54, 75, 108, 218, 222, 226]),
+  ((44, 145), [12, 26, 52, 71, 102, 206, 210, 214]),
+  ((45, 146), [14, 26, 54, 73, 106, 214, 218, 222]),
+  ((48, 138), [14, 26, 54, 73, 108, 216, 220, 224]),
+  ((50, 140), [14, 28, 54, 75, 110, 220, 224, 228]),
+  ((64, 27), [16, 32, 66, 89, 130, 262, 268, 272]),
+  ((65, 28), [16, 30, 60, 83, 120, 242, 248, 252]),
+  ((66, 29), [16, 34, 66, 91, 132, 266, 272, 276]),
+  ((69, 40), [16, 30, 60, 81, 118, 236, 242, 246]),
+  ((70, 41), [20, 42, 82, 111, 162, 322, 330, 336]),
+  ((72, 38), [14, 28, 56, 79, 114, 226, 232, 236]),
+  ((74, 48), [14, 28, 54, 75, 108, 216, 222, 226]),
+  ((76, 50), [14, 28, 58, 79, 114, 228, 234, 238]),
+  ((80, 43), [14, 28, 58, 79, 116, 230, 236, 240]),
+  ((81, 44), [16, 30, 60, 83, 122, 242, 248, 252]),
+  ((82, 45), [14, 30, 58, 81, 118, 234, 240, 244]),
+  ((133, 72), [16, 30, 62, 83, 122, 244, 248, 254]),
+  ((134, 73), [14, 30, 60, 81, 118, 236, 240, 246]),
+  ((136, 70), [14, 28, 56, 79, 114, 228, 232, 238]),
+  ((138, 80), [20, 40, 78, 107, 154, 310, 316, 324]),
+  ((140, 82), [20, 38, 78, 107, 154, 310, 316, 324]),
+  ((144, 75), [20, 40, 82, 111, 164, 326, 332, 340]),
+  ((145, 76), [16, 30, 60, 83, 122, 242, 246, 252]),
+  ((146, 77), [20, 42, 82, 113, 166, 330, 336, 344]),
+  ((154, 96), [16, 32, 62, 85, 124, 246, 252, 258]),
+  ((156, 98), [16, 32, 66, 89, 130, 258, 264, 270]),
+  ((160, 91), [16, 32, 66, 89, 130, 262, 266, 272]),
+  ((161, 92), [16, 30, 60, 83, 120, 242, 246, 252]),
+  ((162, 93), [16, 34, 66, 91, 132, 266, 270, 276])
+]
+
+theorem order_verified : representedBy weights order = true := by
+  decide +kernel
+
+theorem exact_flippable_count : (flippablePairs order).length = 35 := by
+  decide +kernel
+
+theorem all_pairs_have_witnesses :
+    (flippablePairs order).all (witnesses.map Prod.fst).contains = true ∧
+    (witnesses.map Prod.fst).Nodup ∧ witnesses.length = 35 := by
+  decide +kernel
+
+theorem every_flip_represented :
+    witnesses.all (fun (pair, w) => representedBy w (flippedOrder order pair)) = true := by
+  decide +kernel
+
+theorem every_wall_verified :
+    witnesses.all (fun (pair, w) => wallVerifiedFor weights order pair w) = true := by
+  decide +kernel
+
+theorem distinct_flipped_orders :
+    (witnesses.map fun row => flippedOrder order row.1).Nodup := by
+  decide +kernel
+
+theorem no_boundary_pair : ¬ Flippable order (0, 1) := by
+  rw [← mem_flippablePairs]
+  decide +kernel
+
+theorem every_flippable_pair_has_verified_wall {pair : Pair} (flips : Flippable order pair) :
+    ∃ w : List Nat,
+      representedBy w (flippedOrder order pair) = true ∧
+      wallVerifiedFor weights order pair w = true := by
+  have member := (mem_flippablePairs order pair).mpr flips
+  have inKeys : pair ∈ witnesses.map Prod.fst := by
+    simpa only [List.contains_iff_mem] using
+      (List.all_eq_true.mp all_pairs_have_witnesses.1) pair member
+  obtain ⟨⟨key, witness⟩, rowMember, rfl⟩ := List.mem_map.mp inKeys
+  exact ⟨witness, (List.all_eq_true.mp every_flip_represented) _ rowMember,
+    (List.all_eq_true.mp every_wall_verified) _ rowMember⟩
+
+end Weight100
+
 end Searles
 
 #print axioms Searles.original_order_verified
@@ -180,3 +286,11 @@ end Searles
 #print axioms Searles.distinct_flipped_orders
 #print axioms Searles.no_boundary_pair
 #print axioms Searles.every_flippable_pair_has_verified_wall
+#print axioms Searles.Weight100.order_verified
+#print axioms Searles.Weight100.exact_flippable_count
+#print axioms Searles.Weight100.all_pairs_have_witnesses
+#print axioms Searles.Weight100.every_flip_represented
+#print axioms Searles.Weight100.every_wall_verified
+#print axioms Searles.Weight100.distinct_flipped_orders
+#print axioms Searles.Weight100.no_boundary_pair
+#print axioms Searles.Weight100.every_flippable_pair_has_verified_wall

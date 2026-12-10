@@ -4,7 +4,9 @@
 
 ## Searles’ conjecture
 
-The weights **35, 73, 96, 143, 192, 402, 420, 804** give 35 flippable pairs and 35 chamber facets. Both exceed the predicted maximum of 34. [Read the proof and see how to verify it.](conjectures/searles-counterexample/README.md)
+The weights **35, 73, 96, 143, 192, 402, 420, 804** give 35 flippable pairs and 35 chamber facets. Both exceed the predicted maximum of 34. [Read and verify the proof](conjectures/searles-counterexample/README.md).
+
+A later exhaustive search found the unique eight-weight counterexample up to relabelling with all weights at most 100. Its weights are **6, 12, 24, 33, 48, 96, 98, 100**. [Minimality proof and replay](conjectures/searles-counterexample/MINIMUM.md).
 
 [![Searles verification](https://github.com/farilyaz/MathProofs/actions/workflows/verify-searles.yml/badge.svg?branch=main)](https://github.com/farilyaz/MathProofs/actions/workflows/verify-searles.yml)
 

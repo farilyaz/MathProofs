@@ -1,4 +1,4 @@
-"""Verify two compact Searles witnesses and their chamber-wise minimality."""
+"""Verify compact Searles witnesses and two chamber-wise minimality certificates."""
 
 from fractions import Fraction
 from itertools import pairwise
@@ -7,6 +7,7 @@ from verify import WEIGHTS, subset_order, verify_chamber
 
 FIRST = (6, 12, 16, 24, 32, 67, 70, 134)
 SECOND = (6, 12, 16, 24, 32, 64, 67, 134)
+WEIGHT_100 = (6, 12, 24, 33, 48, 96, 98, 100)
 
 # Each entry is (left mask, right mask, integer multiplier).
 # Sum the resulting adjacent gaps, then divide by the indicated denominator.
@@ -75,6 +76,9 @@ def verify():
         verify_gap_bound(weights, order, TOTAL[i], (1,) * 8, i + 1)
         print(f"{weights}: 35 flippable pairs and facets, "
               f"unique minimum largest weight {weights[-1]}, minimum total {sum(weights)}.")
+
+    verify_chamber(WEIGHT_100, "minimum-witnesses.csv")
+    print(f"{WEIGHT_100}: 35 flippable pairs and facets.")
 
 
 if __name__ == "__main__":
