@@ -1,0 +1,6 @@
+name = "mathproofs"
+defaultTargets = ["SearlesCertificate"]
+
+[[lean_lib]]
+name = "SearlesCertificate"
+srcDir = "conjectures/searles-counterexample"
