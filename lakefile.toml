@@ -1,6 +1,10 @@
 name = "mathproofs"
-defaultTargets = ["SearlesCertificate"]
+defaultTargets = ["SearlesCertificate", "SearlesSeven"]
 
 [[lean_lib]]
 name = "SearlesCertificate"
+srcDir = "conjectures/searles-counterexample"
+
+[[lean_lib]]
+name = "SearlesSeven"
 srcDir = "conjectures/searles-counterexample"

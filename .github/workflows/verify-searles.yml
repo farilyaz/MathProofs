@@ -39,3 +39,5 @@ jobs:
           leanchecker-args: SearlesCertificate
           use-github-cache: 'false'
           use-mathlib-cache: 'false'
+      - name: Recheck the seven-weight Lean certificate
+        run: lake env leanchecker SearlesSeven
