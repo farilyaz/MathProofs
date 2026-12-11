@@ -23,6 +23,18 @@ A convex cell splits only when its vertices occur on both strict sides of a plan
 
 For scoring, taking complements reflects the subset-sum order. The middle edge joins complementary subsets and is always disjoint. In an edge strictly above the middle, both endpoint sums exceed half the total weight. The endpoints cannot be disjoint, since the sum over two disjoint subsets is at most the total. Thus the adjacency score is one plus the number of disjoint edges strictly below the middle. [The same census also counts flippable pairs](../searles-counterexample/README.md).
 
+## Lower bounds with seven, eight, and nine primes
+
+The same direct integer replay establishes the following lower bounds.
+
+| Prime factors | Coprime adjacencies | Prime factors of the witness |
+| ---: | ---: | --- |
+| 7 | 38 | `5 11 19 127 409 863 1259` |
+| 8 | 61 | `7 53 97 271 811 1291 2579 53639` |
+| 9 | 97 | `7 47 127 541 1103 1571 1949 2179 5230403` |
+
+For eight primes, the witness is **1,412,518,179,470,060,536,937**. For nine primes, it is **870,067,212,747,783,021,760,938,107**. The verifier checks each factor by trial division and each count by sorting every divisor and computing gcds. These examples improve the earlier search counts of 60 and 96 respectively. The unrestricted maxima at those sizes remain open here.
+
 ## Replay
 
 Run from the repository root with Python 3.10 or later and a C++17 compiler.

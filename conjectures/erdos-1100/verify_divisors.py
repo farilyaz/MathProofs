@@ -1,4 +1,4 @@
-"""Check the squarefree witnesses for the first six exact values."""
+"""Check the squarefree witnesses for the exact values and lower bounds."""
 
 from itertools import pairwise
 from math import gcd, isqrt, prod
@@ -11,6 +11,9 @@ WITNESSES = (
     ((2, 3, 5, 7), 7),
     ((2, 5, 7, 11, 19), 13),
     ((3, 5, 13, 19, 29, 41), 22),
+    ((5, 11, 19, 127, 409, 863, 1259), 38),
+    ((7, 53, 97, 271, 811, 1291, 2579, 53639), 61),
+    ((7, 47, 127, 541, 1103, 1571, 1949, 2179, 5230403), 97),
 )
 
 
