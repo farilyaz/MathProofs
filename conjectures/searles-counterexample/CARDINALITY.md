@@ -2,7 +2,7 @@
 
 Call a strict subset-sum order *cardinality-separated* if every smaller subset precedes every larger subset. This condition concerns the induced order and allows arbitrary positive real weights. For example, seven weights with largest-to-smallest ratio below $4/3$ satisfy it whenever the subset sums are distinct. Adding the same sufficiently large constant to every weight preserves the within-cardinality comparisons and always gives a cardinality-separated order.
 
-For seven cardinality-separated weights, the exact maxima are **13 flippable pairs**, **13 chamber facets**, and **30 disjoint adjacent pairs**. The last quantity permits individual adjacent pairs whose translates may fail to be adjacent. This is the quantity that transfers to coprime consecutive divisors in [Erdős #1100](https://erdosproblems.ai/wiki/problems/divisors/E1100). Counts in the table are per strict order. The eight-weight entries are exact witness counts.
+For seven cardinality-separated weights, the exact maxima are **13 flippable pairs**, **13 chamber facets**, and **30 disjoint adjacent pairs**. The last quantity permits individual adjacent pairs whose translates may fail to be adjacent. This is the quantity that transfers to coprime consecutive divisors in [Erdős #1100](https://erdosproblems.ai/wiki/problems/divisors/E1100). Counts in the table are per strict order. For eight cardinality-separated weights, the exact maxima are **21 flippable pairs** and **49 disjoint adjacent pairs**.
 
 | Weights | Flippable pairs | Disjoint adjacencies |
 | --- | ---: | ---: |
@@ -19,7 +19,7 @@ Relabel the weights so that they are increasing. Subtract the smallest weight an
 
 The hyperplanes for equal-cardinality comparisons have ternary coefficient vectors with coordinate sum zero. Once the extreme deviations are fixed, these are affine walls in the sorted simplex. Keep those that enter its interior. Conversely any interior point away from the walls gives strict within-layer orders, and adding the same sufficiently large constant to all represented weights separates the layers.
 
-The checker splits the simplex along each wall, using exact homogeneous vertex coordinates. It splits a full-dimensional polytope only when its vertices occupy both strict sides. On either side, the new vertices are old vertices on that side or intersections with old crossing edges. Two distinct vertices share an edge precisely when their common active constraint normals have rank $n-3$. Each resulting full-dimensional cell gives a strict sample by taking a positive convex combination of all its vertices. At seven weights the 70 interior walls give **52,956 chambers**.
+The checker splits the simplex along each wall, using exact homogeneous vertex coordinates. It splits a full-dimensional polytope only when its vertices occupy both strict sides. On either side, the new vertices are old vertices on that side or intersections with old crossing edges. Two distinct vertices share an edge precisely when their common active constraint normals have rank $n-3$. Each resulting full-dimensional cell gives a strict sample by taking a positive convex combination of all its vertices. At seven weights the 70 interior walls give **52,956 chambers**. At eight weights the 231 interior walls give **57,475,886 chambers**. The eight-weight histogram has 6 orders with 21 flippable pairs and 212 with 49 disjoint adjacencies.
 
 For each sample, the checker sorts all subset sums. It tests adjacent masks for disjointness, and also cancels their intersections to count normalized pairs. A normalized pair with support size $d$ is flippable exactly when every one of its $2^{n-d}$ common translates occurs. The [small Python checker](verify_cardinality.py) independently tests every translate of each candidate for the four displayed orders.
 
@@ -31,12 +31,14 @@ To enumerate the bounded vectors, keep all signed differences of the prefix. App
 
 ## Replay
 
-From the repository root, compile the exact chamber checker with a C++17 compiler and the bounded search with a C++20 compiler. Both exhaustive replays can take several minutes.
+From the repository root, compile the exact chamber checker with a C++17 compiler and the bounded search with a C++20 compiler. The exhaustive replays can take several minutes each.
 
 ```sh
 proof=conjectures/searles-counterexample
 c++ -O3 -std=c++17 -DWEIGHT_COUNT=7 "$proof/cardinality_chambers.cpp" -o /tmp/cardinality-seven
 /tmp/cardinality-seven
+c++ -O3 -std=c++17 -DWEIGHT_COUNT=8 "$proof/cardinality_chambers.cpp" -o /tmp/cardinality-eight
+/tmp/cardinality-eight
 python3 "$proof/verify_cardinality.py"
 
 c++ -O3 -std=c++20 "$proof/verify_small_seven.cpp" -o /tmp/small-seven
