@@ -23,6 +23,33 @@ The checker splits the simplex along each wall, using exact homogeneous vertex c
 
 For each sample, the checker sorts all subset sums. It tests adjacent masks for disjointness, and also cancels their intersections to count normalized pairs. A normalized pair with support size $d$ is flippable exactly when every one of its $2^{n-d}$ common translates occurs. The [small Python checker](verify_cardinality.py) independently tests every translate of each candidate for the four displayed orders.
 
+## The facet from the layer boundaries
+
+Write the increasing weights as $c+x_1,\ldots,c+x_n$, where $x_1=0$. Separation between the $k$- and $(k+1)$-element subsets is equivalent to $c>T_k$, where
+```math
+T_k=\sum_{i=n-k+1}^{n}x_i-\sum_{i=1}^{k+1}x_i.
+```
+Indeed the hardest comparison is between the $k$ largest weights and the $k+1$ smallest. The difference $T_{k+1}-T_k=x_{n-k}-x_{k+2}$ increases the threshold until the middle and decreases it afterwards, with a two-term plateau if $n$ is even. In particular $\max_k T_k$ is the same linear expression $T_{\lfloor(n-1)/2\rfloor}$ throughout the increasing cone.
+
+It follows that the linear change of coordinates replacing $c$ by $c-T_{\lfloor(n-1)/2\rfloor}$ writes the full open chamber as the product of the within-cardinality deviation chamber and a positive ray. The ray contributes exactly one facet, at the central layer boundary. The other facets correspond to walls of the balanced-comparison arrangement. One may count them by checking which flipped orders have positive representations.
+
+## Sharp divisor counts for primes in a fixed multiplicative interval
+
+Fix $L>1$ and let $q_1<\cdots<q_n\le Lq_1$ be primes. If $q_1>L^{n-1}$, every product of $k$ of these primes is smaller than every product of $k+1$: the former is at most $(Lq_1)^k$, and the latter is at least $q_1^{k+1}$. Their logarithms therefore give a cardinality-separated order. Disjoint masks correspond exactly to coprime divisors of the squarefree product.
+
+Conversely, every cardinality-separated order on $n$ weights occurs for arbitrarily large primes in such an interval. Take the deviations $x_i$ of a representing vector, and choose a positive scale $t$ so small that $t(x_n-x_1)<\log L$. Place disjoint short intervals about the points $t x_i$ inside an interval of width less than $\log L$. Choose them short enough that perturbing each $t x_i$ within its interval preserves all equal-cardinality comparisons. This is possible because there are finitely many strict comparisons. For each large $X$, the prime number theorem gives a prime in every interval $[Xe^a,Xe^b]$ obtained by exponentiating one of the chosen intervals $[a,b]$. Their log deviations from $\log X$ realize the required within-cardinality comparisons. The preceding product inequalities apply for all large $X$.
+
+Hence the sharp coprime-consecutive-divisor counts for sufficiently large primes within any fixed factor $L>1$ are **30 for seven primes** and **49 for eight primes**. These statements concern the prime cluster condition. Erdős #1100 asks about the unrestricted growth with the number of primes.
+
+These prime vectors, each with largest-to-smallest ratio less than $21/20$, attain the bounds.
+
+| Primes | Coprime adjacencies |
+| --- | ---: |
+| `11003 11057 11131 11243 11287 11353 11437` | 30 |
+| `10007 10067 10111 10139 10211 10267 10301 10399` | 49 |
+
+The Python verifier checks primality by trial division and counts using sorted integer products and greatest common divisors.
+
 ## Seven small integer weights without layer separation
 
 A second exact search allows all subset-sum orders whose seven weights are positive integers at most 100. It visits **245,980,850** increasing vectors with distinct subset sums and finds a maximum of **21** flippable pairs. The vector `2 4 8 16 21 32 64` attains this value. The facet count is at most the flippable-pair count, so any seven-weight integer counterexample to either Fibonacci bound has a largest weight of at least 101. The unrestricted seven-weight case is still open here.

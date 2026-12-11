@@ -2,6 +2,7 @@
 
 from csv import DictReader
 from itertools import pairwise
+from math import gcd, isqrt, prod
 from pathlib import Path
 
 
@@ -58,6 +59,18 @@ def verify_facet_witnesses(order, flippable):
     assert checked == flippable
 
 
+def verify_divisor_example(primes, expected):
+    assert list(primes) == sorted(set(primes))
+    assert all(p > 1 and all(p % d for d in range(2, isqrt(p) + 1)) for p in primes)
+    assert 20 * primes[-1] < 21 * primes[0]
+    products = sorted(
+        prod(p for i, p in enumerate(primes) if mask & (1 << i))
+        for mask in range(1 << len(primes))
+    )
+    assert len(set(products)) == len(products)
+    assert sum(gcd(a, b) == 1 for a, b in pairwise(products)) == expected
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("run the certificate with assertions enabled")
@@ -67,3 +80,6 @@ if __name__ == "__main__":
     check((92, 98, 109, 126, 128, 130, 140, 154), 21, 43)
     check((196, 216, 229, 238, 260, 276, 286, 316), 15, 49)
     print("Verified four cardinality-layer witnesses, including all 13 seven-weight flips.")
+    verify_divisor_example((11003, 11057, 11131, 11243, 11287, 11353, 11437), 30)
+    verify_divisor_example((10007, 10067, 10111, 10139, 10211, 10267, 10301, 10399), 49)
+    print("Verified both clustered-prime examples by integer products and gcd.")
