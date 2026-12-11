@@ -10,7 +10,7 @@ give a strict representable comparative probability order on eight atoms with ex
 
 The **smallest possible largest positive integer weight** for an eight-weight counterexample is **100**. The weights **6, 12, 24, 33, 48, 96, 98, 100** again give 35 flippable pairs and 35 facets. [Proof of minimality and exhaustive replay](MINIMUM.md) · [Two other compact witnesses](COMPACT.md)
 
-[Sharp bounds for orders grouped by cardinality and the seven-weight search](CARDINALITY.md) · [Lean certificate for the seven-atom witness](SEVEN.md)
+[Sharp bounds for orders grouped by cardinality and the seven-weight search](CARDINALITY.md) · [Exact seven-atom maxima and Lean witness](SEVEN.md)
 
 ## Statement and scope
 

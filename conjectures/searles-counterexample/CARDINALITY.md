@@ -58,7 +58,7 @@ The Python verifier checks primality by trial division and counts using sorted i
 
 ## Seven small integer weights without layer separation
 
-A second exact search allows all subset-sum orders whose seven weights are positive integers at most 100. It visits **245,980,850** increasing vectors with distinct subset sums and finds a maximum of **21** flippable pairs. The vector `2 4 8 16 21 32 64` attains this value. The facet count is at most the flippable-pair count, so any seven-weight integer counterexample to either Fibonacci bound has a largest weight of at least 101. The unrestricted seven-weight case is still open here.
+A second exact search allows all subset-sum orders whose seven weights are positive integers at most 100. It visits **245,980,850** increasing vectors with distinct subset sums and finds a maximum of **21** flippable pairs. The vector `2 4 8 16 21 32 64` attains this value. The facet count is at most the flippable-pair count, so any seven-weight integer counterexample to either Fibonacci bound has a largest weight of at least 101. The [separate unrestricted chamber census](SEVEN.md) gives the same maximum of 21 without an integer weight cap.
 
 To enumerate the bounded vectors, keep all signed differences of the prefix. Appending a weight shifts those differences by that weight, its negative, or zero. An appended weight ties two subsets precisely when it belongs to the old signed difference set. For the last two new weights $w<v$, it is equivalent to exclude $w$, $v$, $v-w$, and $v+w$ from the old set. The program excludes prefixes that cannot reach total 127, since a tie-free seven-weight order needs 128 distinct nonnegative integer sums. It then scores each surviving vector by the adjacency rule above.
 
