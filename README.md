@@ -1,6 +1,6 @@
 # MathProofs
 
-[How to contribute](CONTRIBUTING.md) · [Contributors](CONTRIBUTORS.md) · [MIT License](LICENSE) · [Citation](CITATION.cff)
+[How to contribute](CONTRIBUTING.md) · [Contributors](CONTRIBUTORS.md) · [MIT License](LICENSE) · [Citation](CITATION.cff) · [Research status](RESEARCH_STATUS.md)
 
 ## Searles’ conjecture
 
@@ -26,7 +26,7 @@ Want to help? [Replay the certificate](conjectures/searles-counterexample/README
 | 🟡 | Rank-unimodality of composition ideals | More than **1.4 million** exact grid checks without a counterexample. [Search and replay](conjectures/composition-ideal-unimodality/SEARCH_REPORT.md) |
 | 🟡 | Real-rootedness for balanced binary arrays | Exact root counts passed through **156 rows** for four columns and row limit two. The general question remains open. [Search and replay](conjectures/balanced-binary-arrays/README.md) |
 | 🟡 | Erdős #677 · Equal LCMs of disjoint intervals | Ruled out **3.2 million** length-and-earlier-start cases, covering every later disjoint start for each case. [Search bounds and replay](conjectures/erdos-677/README.md) |
-| 🟡 | Erdős #1100 · Coprime consecutive divisors | Exact maxima **1, 2, 4, 7, 13, 22** through six distinct prime factors. [Proof and exhaustive replay](conjectures/erdos-1100/README.md) |
+| 🟡 | Erdős #1100 · Coprime consecutive divisors | Exact maxima **1, 2, 4, 7, 13, 22, 38** through seven distinct prime factors. [Proof and exhaustive replay](conjectures/erdos-1100/README.md) |
 | 🟡 | Gao–Gu 4.14 · The 3-adic valuation pattern | Verified a bounded range with a **2,049-digit** certificate. The all-index question remains open. [Analysis and replay](conjectures/morse-link-valuations/THREE_ADIC.md) |
 
 ## Research queue

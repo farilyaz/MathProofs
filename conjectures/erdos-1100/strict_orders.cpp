@@ -268,6 +268,7 @@ int main() {
     } else {
         assert(total == 214580603);
         assert(best == 21);
+        assert(best_disjoint == 38);
     }
     std::cout<<"Completed "<<total<<" chambers, maximum "<<best<<", maximum disjoint "<<best_disjoint<<std::endl;
 }
