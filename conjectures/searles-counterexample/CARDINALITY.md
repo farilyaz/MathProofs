@@ -2,7 +2,7 @@
 
 Call a strict subset-sum order *cardinality-separated* if every smaller subset precedes every larger subset. This condition concerns the induced order and allows arbitrary positive real weights. For example, seven weights with largest-to-smallest ratio below $4/3$ satisfy it whenever the subset sums are distinct. Adding the same sufficiently large constant to every weight preserves the within-cardinality comparisons and always gives a cardinality-separated order.
 
-For seven cardinality-separated weights, the exact maxima are **13 flippable pairs**, **13 chamber facets**, and **30 disjoint adjacent pairs**. The last quantity permits individual adjacent pairs whose translates may fail to be adjacent. This is the quantity that transfers to coprime consecutive divisors in [Erdős #1100](https://erdosproblems.ai/wiki/problems/divisors/E1100). Counts in the table are per strict order. For eight cardinality-separated weights, the exact maxima are **21 flippable pairs** and **49 disjoint adjacent pairs**.
+For seven cardinality-separated weights, the exact maxima are **13 flippable pairs**, **13 chamber facets**, and **30 disjoint adjacent pairs**. The last quantity permits individual adjacent pairs whose translates may fail to be adjacent. This is the quantity that transfers to coprime consecutive divisors in [Erdős #1100](https://erdosproblems.ai/wiki/problems/divisors/E1100). Counts in the table are per strict order. For eight cardinality-separated weights, the exact maxima are **21 flippable pairs**, **20 chamber facets**, and **49 disjoint adjacent pairs**.
 
 | Weights | Flippable pairs | Disjoint adjacencies |
 | --- | ---: | ---: |
@@ -22,6 +22,12 @@ The hyperplanes for equal-cardinality comparisons have ternary coefficient vecto
 The checker splits the simplex along each wall, using exact homogeneous vertex coordinates. It splits a full-dimensional polytope only when its vertices occupy both strict sides. On either side, the new vertices are old vertices on that side or intersections with old crossing edges. Two distinct vertices share an edge precisely when their common active constraint normals have rank $n-3$. Each resulting full-dimensional cell gives a strict sample by taking a positive convex combination of all its vertices. At seven weights the 70 interior walls give **52,956 chambers**. At eight weights the 231 interior walls give **57,475,886 chambers**. The eight-weight histogram has 6 orders with 21 flippable pairs and 212 with 49 disjoint adjacencies.
 
 For each sample, the checker sorts all subset sums. It tests adjacent masks for disjointness, and also cancels their intersections to count normalized pairs. A normalized pair with support size $d$ is flippable exactly when every one of its $2^{n-d}$ common translates occurs. The [small Python checker](verify_cardinality.py) independently tests every translate of each candidate for the four displayed orders.
+
+## Why the eight-weight facet maximum is 20
+
+The [facet certificates](layered-eight-facets.json) give six distinct orders with 21 flippable pairs, covering every order attaining the enumerated maximum. Each entry lists one flippable pair and several adjacent comparisons in the order after that flip. A positive integer combination of their gap vectors is zero. A positive representation of the flipped order would make all the listed gaps strictly positive, contradicting this identity. Thus every 21-pair order has at least one nonrepresentable flip. Every order with at most 20 flippable pairs already has at most 20 facets by Proposition 1 of the [original paper](https://arxiv.org/abs/1103.3938).
+
+For the order represented by `92 98 109 126 128 130 140 154`, the data also gives positive integer representations of the other 20 flipped orders. The facet argument therefore gives exactly 20 facets. The Python replay verifies all six strict orders and dependence certificates, and all 20 representations. The C++ replay prints the six complete-chamber representatives for comparison with the certificate orders.
 
 ## The facet from the layer boundaries
 

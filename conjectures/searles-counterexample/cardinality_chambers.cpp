@@ -102,7 +102,7 @@ void score(const Cell& cell) {
         flip_count+=hits[key]==(1<<(n-__builtin_popcount(used)));
         hits[key]=0;
     }
-    if(flip_count>best_flips || edge_count>best_edges){
+    if(flip_count>best_flips || edge_count>best_edges || (n==8 && flip_count==21)){
         best_flips=std::max(flip_count,best_flips);
         best_edges=std::max(edge_count,best_edges);
         std::cout << "Chamber " << visited+1 << " flips " << flip_count << " disjoint " << edge_count;
@@ -196,6 +196,19 @@ int main() {
     assert(planes.size()<512);
     std::cout<<unique.size()<<" interior planes"<<std::endl;
     walk(cell,q+1);
+    const int expected_flips = n == 7 ? 13 : 21;
+    const int expected_edges = n == 7 ? 30 : 49;
+    const int64_t expected_chambers = n == 7 ? 52956 : 57475886;
+    assert(best_flips == expected_flips && best_edges == expected_edges);
+    assert(visited == expected_chambers);
+    if constexpr (n == 8) {
+        int64_t top_orders = 0;
+        for (const auto& [scores, count] : histogram)
+            if (scores.first == expected_flips)
+                top_orders += count;
+        assert(top_orders == 6);
+    }
+
     std::cout<<"Completed "<<n<<" weights, "<<visited<<" chambers. Flips "<<best_flips
              <<", disjoint adjacencies "<<best_edges<<std::endl;
     for(const auto& [key,value]:histogram)
