@@ -85,7 +85,7 @@ def verify_eight_facets():
         assert signature not in seen
         seen.add(signature)
         pair = tuple(case["blocked_pair"])
-        assert pair in flippable
+        assert pair in flippable and (0, 1) not in flippable
         edges = set(pairwise(flipped_order(order, pair)))
         dependence = case["dependence"]
         assert dependence and all(m > 0 and (a, b) in edges for a, b, m in dependence)
