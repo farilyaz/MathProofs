@@ -36,6 +36,8 @@ The same direct integer replay establishes the following lower bounds.
 
 For eight primes, the witness is **1,412,518,179,470,060,536,937**. For nine primes, it is **870,067,212,747,783,021,760,938,107**. The verifier checks each factor by trial division and each count by sorting every divisor and computing gcds. The eight-, nine-, and twelve-prime examples improve the earlier search counts of 60, 96, and 398 respectively. The unrestricted maxima at those sizes remain open here.
 
+A separate construction analysis gives [an exact recurrence and an upper bound for Fibonacci-style block repetition](REPETITION.md).
+
 ## Replay
 
 Run from the repository root with Python 3.10 or later and a C++17 compiler.
