@@ -54,3 +54,5 @@ The remaining common suffix therefore starts and finishes at $00$, and can be an
 The number of individual ordered disjoint subset pairs with primary difference one is much larger. At one position the signed digit differences $-3,-2,-1,0,1,2,3$ have multiplicities $1,1,2,1,2,1,1$. If $N_m(e)$ counts ordered disjoint pairs of difference $e$, splitting off the least significant position sends $(N_m(0),N_m(1))$ to $(N_m(0)+2N_m(1),2N_m(0)+N_m(1))$. The initial pair is $(1,0)$, so $N_m(1)=(3^m-(-1)^m)/2$. The number of candidate boundaries has base $2$ per position, while the number of pairs across those boundaries has base $3$ per position.
 
 The result bounds this primary order and every additive refinement of its ties. [Erdős problem #1100](https://www.erdosproblems.com/1100) asks for the unrestricted maximum.
+
+The [higher-radix extension](RADIX.md) allows more binary coordinates per digit and gives a uniform upper bound even when the radix varies.
