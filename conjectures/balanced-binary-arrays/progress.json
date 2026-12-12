@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "additional_polynomials_verified": 1342,
-  "completed_blocks": 327,
+  "additional_polynomials_verified": 1824,
+  "completed_blocks": 390,
   "frontier_state_limit": 1800000,
   "families": {
     "2,5": {
@@ -174,9 +174,10 @@
     },
     "3,4": {
       "baseline_rows": 0,
-      "verified_rows": 149,
-      "rounds": 26,
-      "weakest_at_n": 149
+      "verified_rows": 150,
+      "rounds": 28,
+      "weakest_at_n": 150,
+      "pruned_cap": 1800000
     },
     "7,8": {
       "baseline_rows": 0,
@@ -205,8 +206,57 @@
       "rounds": 8,
       "weakest_at_n": 27,
       "pruned_cap": 1800000
+    },
+    "2,3": {
+      "baseline_rows": 0,
+      "verified_rows": 180,
+      "rounds": 10,
+      "weakest_at_n": 180
+    },
+    "2,6": {
+      "baseline_rows": 0,
+      "verified_rows": 78,
+      "rounds": 10,
+      "weakest_at_n": 78
+    },
+    "2,7": {
+      "baseline_rows": 0,
+      "verified_rows": 73,
+      "rounds": 10,
+      "weakest_at_n": 73
+    },
+    "3,11": {
+      "baseline_rows": 0,
+      "verified_rows": 31,
+      "rounds": 5,
+      "weakest_at_n": 31
+    },
+    "4,11": {
+      "baseline_rows": 0,
+      "verified_rows": 31,
+      "rounds": 6,
+      "weakest_at_n": 31
+    },
+    "5,11": {
+      "baseline_rows": 0,
+      "verified_rows": 31,
+      "rounds": 6,
+      "weakest_at_n": 31
+    },
+    "6,11": {
+      "baseline_rows": 0,
+      "verified_rows": 26,
+      "rounds": 8,
+      "weakest_at_n": 26,
+      "pruned_cap": 1800000
+    },
+    "3,12": {
+      "baseline_rows": 0,
+      "verified_rows": 31,
+      "rounds": 6,
+      "weakest_at_n": 31
     }
   },
   "verified_witness_available": false,
-  "checkpoint_at_utc": "2026-12-11T12:05:51+00:00"
+  "checkpoint_at_utc": "2026-12-12T12:46:01+00:00"
 }
