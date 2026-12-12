@@ -30,6 +30,8 @@ WEIGHT_WITNESSES = (
       64578, 66361, 78156, 116157), 895),
     ((36382, 54631, 72860, 100184, 116052, 120064, 122932, 130896, 132888,
       139244, 141742, 145654, 171542, 287504, 291332), 1311),
+    ((32768, 65536, 81920, 106496, 118784, 124928, 128000, 129536, 130304,
+      130688, 130880, 131072, 262067, 262144, 393170, 524300), 2578),
 )
 
 
@@ -48,7 +50,14 @@ def verify():
         assert actual == expected
         print(f"{len(primes)} primes, N = {prod(primes):,}, {actual} coprime adjacencies")
 
-    for weights, expected in WEIGHT_WITNESSES:
+    structured = []
+    for n, expected in enumerate((4, 10, 18, 31, 56, 96, 154, 244, 382, 598, 938, 1470, 2304), 4):
+        radix = 1 << (n - 3)
+        weights = [radix, 2 * radix, 4 * radix]
+        weights.extend(2 * radix - 3 * (1 << i) for i in range(n - 3))
+        structured.append((tuple(sorted(weights)), expected))
+
+    for weights, expected in (*WEIGHT_WITNESSES, *structured):
         assert tuple(sorted(set(weights))) == weights and weights[0] > 0
         levels = [(0, 0)]
         for i, weight in enumerate(weights):

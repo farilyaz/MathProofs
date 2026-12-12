@@ -31,3 +31,7 @@ jobs:
             c++ -O3 -std=c++17 -pthread -DWEIGHT_COUNT="$k" "$proof/strict_orders.cpp" -o /tmp/erdos-1100-orders
             /tmp/erdos-1100-orders
           done
+      - name: Replay the structured family
+        run: |
+          c++ -O3 -std=c++20 conjectures/erdos-1100/structured_orders.cpp -o /tmp/erdos-1100-structured
+          /tmp/erdos-1100-structured

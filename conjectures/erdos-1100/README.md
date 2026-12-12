@@ -37,14 +37,15 @@ The same direct integer replay establishes the following lower bounds.
 
 For eight primes, the witness is **1,412,518,179,470,060,536,937**. For nine primes, it is **870,067,212,747,783,021,760,938,107**. The verifier checks each factor by trial division and each count by sorting every divisor and computing gcds. The eight-, nine-, and twelve-prime examples improve the earlier search counts of 60, 96, and 398 respectively. The unrestricted maxima at those sizes remain open here.
 
-### Integer-weight certificates at fourteen and fifteen primes
+### Integer-weight certificates at fourteen through sixteen primes
 
 | Prime factors | Lower bound | Positive integer weights |
 | ---: | ---: | --- |
 | 14 | 895 | `16576 24890 33204 45645 52871 54702 56009 59637 60545 63441 64578 66361 78156 116157` |
 | 15 | 1,311 | `36382 54631 72860 100184 116052 120064 122932 130896 132888 139244 141742 145654 171542 287504 291332` |
+| 16 | 2,578 | `32768 65536 81920 106496 118784 124928 128000 129536 130304 130688 130880 131072 262067 262144 393170 524300` |
 
-For a strict order with $k$ positive integer weights $w_i$, choose a prime $p_i$ strictly between $2^{(k+1)w_i}$ and $2^{(k+1)w_i+1}$ by Bertrand's postulate. The intervals are disjoint. Every difference of two sums of scaled weights is an integer multiple of $k+1$. Replacing each scaled weight by the base-two logarithm of its prime changes a signed comparison by less than $k$, so all comparison signs survive. Each disjoint adjacency therefore transfers to a coprime adjacency in the squarefree product. The [replay](verify_divisors.py) sorts the integer subset sums, verifies their distinctness, and counts the disjoint adjacencies directly. It also verifies the 13-prime product independently.
+For a strict order with $k$ positive integer weights $w_i$, choose a prime $p_i$ strictly between $2^{(k+1)w_i}$ and $2^{(k+1)w_i+1}$ by Bertrand's postulate. The intervals are disjoint. Every difference of two sums of scaled weights is an integer multiple of $k+1$. Replacing each scaled weight by the base-two logarithm of its prime changes a signed comparison by less than $k$, so all comparison signs survive. Each disjoint adjacency therefore transfers to a coprime adjacency in the squarefree product. The [replay](verify_divisors.py) sorts the integer subset sums, verifies their distinctness, and counts the disjoint adjacencies directly. It also verifies the 13-prime product independently. A [structured family and streaming checker](STRUCTURED.md) give additional lower bounds through twenty-two primes.
 
 These candidates were found by varying one weight at a time. For a fixed base vector, the score changes only at integer differences of its subset sums. The sweep counts unshifted edges that survive and edges that cross between the unshifted and shifted copies. It tests each positive unit interval at its midpoint. The resulting lower bounds leave the exact maxima open at these sizes.
 
