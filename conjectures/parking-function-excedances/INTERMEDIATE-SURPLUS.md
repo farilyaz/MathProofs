@@ -11,6 +11,12 @@ locally uniformly in $z\in\mathbb C$. Consequently for every fixed $R>0$, the di
 
 Together with the [bounded-surplus-ratio theorem](EXTRA-SPACES.md), this gives a threshold at the square-root scale among sequences with $r=o(n)$. The distance from $1$ to the nearest root, multiplied by $\sqrt n$, tends to infinity exactly when $r/\sqrt n$ tends to infinity. If $r/\sqrt n$ fails to diverge, it has a subsequence converging to a finite value, along which the bounded-surplus-ratio theorem gives roots within a constant times $1/\sqrt n$.
 
+**Quantitative bound.** For absolute constants $c>0$ and $q_0>1$, if $1\le r<n$ and
+```math
+q=\min\{r/\sqrt n,\ n/r\}\ge q_0,
+```
+then $E_{m,n}$ has no roots in $|t-1|\le c\sqrt{\log(q)/n}$. For example, this gives a zero-free radius of order $\sqrt{\log n/n}$ when $r=\lfloor n^\alpha\rfloor$ with fixed $1/2<\alpha<1$.
+
 ## The rotated empirical bridge
 
 Use the [uniform circular construction](EXTRA-SPACES.md#the-parking-deficiency) with $N=n+1$, $D=r+1$, and $m$ independent preferences on the $N$-circle. Write $C_j$ for the number of preferences in the first $j$ spaces, $S_j=C_j-j$ and $B_j^{(n)}=(C_j-mj/N)/\sqrt n$. Denote the minimum of $S$ by $M$. With an independent uniform $U\in[0,1)$, the cut $k$ is the first visit of $S$ to $M+\lfloor DU\rfloor$. In particular,
@@ -48,6 +54,55 @@ The Eulerian central limit theorem gives $N(0,1/12)$ on the right. This term is 
 The empirical bound also gives uniform sub-Gaussian tails for the scaled conditional-mean fluctuation, whose absolute value is at most $2\|B^{(n)}\|_\infty$. Swapping two entries of $\pi$ changes $X$ by at most two, so the [permutation exposure bound](ASYMPTOTIC.md#convergence-for-complex-arguments) gives the same tail bound for $(X-\mathbb E[X\mid v])/\sqrt n$, uniformly in $v$. The sum therefore has uniform sub-Gaussian tails. Truncation gives convergence of each complex transform and uniform bounds on derivatives on compact sets, which imply locally uniform convergence. The same tail bound gives convergence of the first two moments.
 
 The limiting Gaussian transform is nonzero everywhere, so uniform convergence excludes zeros on any fixed closed $z$-disk for all sufficiently large $n$. If $|t-1|\le R/\sqrt n$, then for large $n$ the principal logarithm has $|\sqrt n\log t|\le 2R$. Substitution gives the asserted zero-free disk.
+
+## A uniform zero-free radius
+
+Write $d=D/\sqrt n$ and $\overline B=N^{-1}\sum_{j=0}^{N-1}B_j^{(n)}$. Use the same independent $U$ as in the parking cut, and put $K=\lfloor N(1-U)\rfloor$ modulo $N$. The cut $K$ is uniform and independent of the input circular preferences. We compare
+```math
+Z=\frac{X-c_{m,n}}{\sqrt n},
+\qquad
+W=\frac{Y_0-\mathbb E Y_0}{\sqrt n}-\big(\overline B-B_K^{(n)}\big).
+```
+The unconditional $L^2$ norm of the centered permutation errors in $Z$ is $O(\sqrt{r/n+n^{-1/2}})$ by the variance and area bounds above, uniformly for $m\ge n/2$. Replacing the first $m$ rotated bridge values by the full average changes the conditional-mean term by at most $4(1-m/N)\|B^{(n)}\|_\infty$. It remains to compare $B_k^{(n)}$ and $B_K^{(n)}$.
+
+Take $h=d^{-1/2}$. For $d$ larger than an absolute constant, the cut bound and Dvoretzky–Kiefer–Wolfowitz give $\mathbb P(|k-K|>Nh)\le C e^{-c_1 d}$, using $K$ in its unwrapped grid representative and absorbing the rounding error. On this event the fourth-moment bound on $\|B^{(n)}\|_\infty$ and Cauchy–Schwarz bound the contribution to $\mathbb E|B_k^{(n)}-B_K^{(n)}|^2$ by $C e^{-c_2 d}$.
+
+For the other event, condition on $K$ alone. Consider the next $L=\lceil Nh\rceil$ spots around the circle and the number $J$ of input preferences in those spots. Then $J\sim\operatorname{Bin}(m,L/N)$. Conditional on $J$, the preferences in the arc are uniform on its $L$ spots. If $H_\ell$ counts those in the first $\ell$ spots of the arc, the empirical bound gives
+```math
+\mathbb E\!\left[\max_{0\le\ell\le L}|H_\ell-J\ell/L|^2\mid J\right]\le C J.
+```
+The case $J=0$ is immediate, and for $J\ge1$ the inequality follows by integrating the empirical tail bound after representing the spots by rounded uniforms. Adding the drift $(J-mL/N)\ell/L$ gives
+```math
+\mathbb E\max_{0\le\ell\le L}
+ \big|B^{(n)}_{(K+\ell)\bmod N}-B_K^{(n)}\big|^2
+ \le C(L/N).
+```
+Here the centered bridge difference is $(H_\ell-m\ell/N)/\sqrt n$, including at wraparound, and both $\mathbb E J$ and $\operatorname{Var}(J)$ are at most $mL/N$. The same calculation for the preceding arc bounds the backward maximum. Thus $\|B_k^{(n)}-B_K^{(n)}\|_2=O(d^{-1/4})$. Combining the three errors yields
+```math
+\|Z-W\|_2\le C\left(\sqrt{r/n+n^{-1/2}}+d^{-1/4}\right)
+\le C q^{-1/4}.
+```
+For the last bound, $d\ge r/\sqrt n$, $q\le n/r$, and $q\le n^{1/4}$.
+
+The comparison variable $W$ has an explicit product transform. The word obtained by rotating the original independent preferences by $K$ still consists of independent uniform preferences $\xi_i$ on $\{1,\ldots,N\}$, since this is true for each value of the independent $K$. Its centered bridge average is
+```math
+\overline B-B_K^{(n)}
+=\frac1{\sqrt n}\sum_{i=1}^m\frac{(N+1)/2-\xi_i}{N},
+```
+by counting how many grid prefixes include each rotated preference. This is independent of $Y_0$. The law of $Y_0$ is a sum of independent Bernoulli laws by the negative real zeros of its Eulerian generating polynomial. Indeed a negative zero $-a$ contributes a factor $(a+t)/(a+1)$ after normalization at $t=1$. Thus $W$ has the distribution of a sum of at most $2n$ centered independent variables, each bounded in absolute value by $1/\sqrt n$. [Pitman, Eulerian polynomials and Bernoulli sums](https://statistics.berkeley.edu/sites/default/files/tech-reports/453.pdf)
+
+For any centered real random variable $\eta$ with $|\eta|\le1$, the Taylor bound $|\mathbb E e^{w\eta}-1|\le |w|^2e^{|w|}/2$ gives $|\mathbb E e^{w\eta}|\ge e^{-C|w|^2}$ for sufficiently small complex $|w|$. By multiplying these bounds, there are absolute constants $\delta,C>0$ with
+```math
+|\mathbb E e^{zW}|\ge e^{-C|z|^2}\qquad (|z|\le\delta\sqrt n).
+```
+
+Both $Z$ and $W$ have uniform sub-Gaussian tails, by the bounds above for $Z$ and the bounded independent sum for $W$. These tails imply $\mathbb E e^{s|Z|}+\mathbb E e^{s|W|}\le C e^{C s^2}$ for real $s\ge0$. Integrating the exponential derivative on the segment from $W$ to $Z$ and applying Cauchy–Schwarz therefore gives
+```math
+|\mathbb E e^{zZ}-\mathbb E e^{zW}|
+\le C |z| e^{C|z|^2}\|Z-W\|_2
+\le C |z| e^{C|z|^2}q^{-1/4}.
+```
+For a small enough absolute $\eta_0>0$ and all $q\ge q_0$ with $q_0$ large enough, this error is strictly less than $e^{-C|z|^2}$ throughout $|z|\le\eta_0\sqrt{\log q}$, taking the constant from the lower bound. That radius also lies below $\delta\sqrt n$ because $q\le n^{1/4}$. Hence the transform of $Z$ is nonzero there. Substituting $z=\sqrt n\log t$ proves the quantitative bound.
 
 ## Connection with the critical limiting laws
 
