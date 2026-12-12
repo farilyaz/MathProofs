@@ -30,6 +30,8 @@ The three-multiple family improves the comparison bound for $13\le n\le22$. The 
 
 The comparison uses Yi Yu's bound $2F_n+n-3$ with $F_1=F_2=1$. These are finite lower bounds on the extremal function, and the growth question remains open. [Yi Yu's preprint](https://aixiv.online/abs/2612.01047)
 
+Both families have [exponential base exactly the golden ratio](GROWTH.md).
+
 ## Exact enumeration
 
 Encode a subset by the mask $a$ for the $m$ weights indexed by $i$ and a subset $J$ of $B$. Set $j=\sum_{b\in J} b$. The possible digits $j$ are distinct for each of the two choices of $B$. The whole subset has weight
