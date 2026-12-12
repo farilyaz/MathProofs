@@ -15,6 +15,8 @@ For $d_m=1$, the finite accumulation set of the roots in the $y$ plane is exactl
 ```
 The nonreal limiting root measure on either open arc has arclength density $|\nabla G|/(2\pi)$. For $d_m=1$, individual roots in the interior of the arcs are spaced by $2\pi/(m|\nabla G|)$ to leading order and lie on the $G<0$ side at normal distance $2\log m/(m|\nabla G|)$ to leading order, uniformly on compact subarcs.
 
+The [fixed-deficit theorem](HALF-DENSITY-HERMITE.md) gives the extra roots near $t=-1$ and the change in arc displacement as more spaces are removed.
+
 ## The arcs and the isolated limit
 
 For $y=a+ib$ with $b>0$, the derivative $\partial_b G$ is positive, since each integrand has derivative $x^2b/|2-xy|^2$. As $b\to\infty$, $G(a+ib)$ tends to infinity. Thus for each $a\in(y_0,y_*)$ the upper arc contains exactly one point with real part $a$, and for other real parts there are no upper-arc points. The implicit function theorem gives smoothness off the real line. Continuity of $G$ and strict increase in $b$ give height tending to zero at both endpoints. For the endpoint assertion the heights stay bounded by the uniform growth estimate for $G$ at infinity. Reflecting gives the lower arc. Off the real ray $[2,\infty)$, $G$ is harmonic, so distributional integration by parts across the smooth level set gives $\Delta\max(0,G)=|\nabla G|$ times arclength there. This proves the stated density and shows that every neighborhood of an open-arc point or an endpoint contains positive limiting mass.
