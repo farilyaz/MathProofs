@@ -16,7 +16,7 @@ locally uniformly. In particular there is a fixed zero-free disk about $1$.
 
 If $\rho>1-e^{-1}$, there is a unique $t_c>1$ with $\Lambda_\rho(t_c)=1$. Every fixed disk about $t_c$ contains at least $c n$ nonreal roots of $E_{m,n}$ for all sufficiently large $n$, for a positive constant $c$ depending on the disk and $\rho$. Roots are counted with multiplicity. For $\rho\le 1-e^{-1}$, every fixed positive real point has an eventually zero-free neighborhood.
 
-The fixed disk about $1$ and the [near-capacity root theorem](EXTRA-SPACES.md) give different behavior at the two density scales. The positive-real accumulation point occurs at the tilt where the expected number of preferences per spot at the end of the street reaches one.
+The fixed disk about $1$ and the [near-capacity root theorem](EXTRA-SPACES.md) give different behavior at the two density scales. The positive-real accumulation point occurs at the tilt where the expected number of preferences per spot at the end of the street reaches one. The [exponential-rate theorem](FIXED-DENSITY-RATE.md) gives the exact rate of successful parking beyond that point.
 
 ## A limit for the parking constraint
 
