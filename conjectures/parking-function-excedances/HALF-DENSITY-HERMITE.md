@@ -14,6 +14,8 @@ m^{2-D/2}P_m(2+u/\sqrt m)
 ```
 At the open nonreal arcs, the normal displacement also depends on the deficit: in the notation of the [root-location theorem](HALF-DENSITY-ROOT-LOCATIONS.md), the nearby roots satisfy $G(y)=(d-3)\log(m)/m+O(m^{-1})$ locally along either arc. The displacement is toward $G<0$ for $d=1,2$, of order at most $m^{-1}$ for $d=3$, and toward $G>0$ for $d\ge4$.
 
+The [real-root counting refinement](HALF-DENSITY-REAL-COUNT.md) gives the logarithmic correction to the total number of real roots.
+
 ## Factorization by the unconstrained outside preferences
 
 Use the transfer construction from the half-density proof. A move of weight $1-t$ sends a special car from outside the terminal $m-1$ spaces to a terminal spot at or below its index. The regular rows, indexed $1\le i\le M=m-d$, always assign weight $t$ to each terminal spot. Their total outside weight, divided by $t$, is $b_i=M-iy$. The remaining $d$ rows are special. For fixed choices of which regular rows are outside, the transfer loss on all other choices is invariant under permutation of the regular labels. Therefore the normalized correction can be grouped exactly by the number $r$ of regular rows outside the terminal block:
