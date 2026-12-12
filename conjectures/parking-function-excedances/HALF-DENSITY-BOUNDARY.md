@@ -11,6 +11,8 @@ Suppose $m\to\infty$, $n=2m-1-d_m$, and $1\le d_m=o(m)$. The proportion of nonre
 U(y)=\max\{0,G(y)\},\qquad G(y)=\int_0^1\log|2-xy|\,dx.
 ```
 
+The [root-location theorem](HALF-DENSITY-ROOT-LOCATIONS.md) describes the arcs, local spacing, and the isolated largest-modulus root.
+
 ## The correction at one terminal spot
 
 There are $K=m-1$ relevant terminal spots. For $n=2m-2$ they start at spot $m$, so exactly one row has weight one at a terminal spot: the last car at spot $m$. Use the terminal argument of the [determinant proof](HALF-DENSITY.md#exact-summation-over-the-terminal-spaces) with artificial weight $t$ there and with the complementary category adjusted to keep the row total $d_m=m+(n-m)t$. The determinant sum remains valid for these grouped weights, for instance first on $0<t<1$ where they are positive. Recovering the true weights moves mass $1-t$ from the complement to spot $m$ in the last row.
