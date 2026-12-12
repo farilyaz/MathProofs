@@ -24,7 +24,7 @@ A convex cell splits only when its vertices occur on both strict sides of a plan
 
 For scoring, taking complements reflects the subset-sum order. The middle edge joins complementary subsets and is always disjoint. In an edge strictly above the middle, both endpoint sums exceed half the total weight. The endpoints cannot be disjoint, since the sum over two disjoint subsets is at most the total. Thus the adjacency score is one plus the number of disjoint edges strictly below the middle. [The same census also counts flippable pairs](../searles-counterexample/README.md).
 
-## Lower bounds with eight, nine, and twelve primes
+## Lower bounds beyond seven primes
 
 The same direct integer replay establishes the following lower bounds.
 
@@ -33,8 +33,20 @@ The same direct integer replay establishes the following lower bounds.
 | 8 | 61 | `7 53 97 271 811 1291 2579 53639` |
 | 9 | 97 | `7 47 127 541 1103 1571 1949 2179 5230403` |
 | 12 | 405 | `97 967 9631 299017 2200661 3646231 5225401 14278247 18314719 24367229 40831657 91422283` |
+| 13 | 597 | `233 3583 55147 3298117 35476163 64754497 99537439 328434787 442297489 620648549 1146657251 1668510637 2994370909` |
 
 For eight primes, the witness is **1,412,518,179,470,060,536,937**. For nine primes, it is **870,067,212,747,783,021,760,938,107**. The verifier checks each factor by trial division and each count by sorting every divisor and computing gcds. The eight-, nine-, and twelve-prime examples improve the earlier search counts of 60, 96, and 398 respectively. The unrestricted maxima at those sizes remain open here.
+
+### Integer-weight certificates at fourteen and fifteen primes
+
+| Prime factors | Lower bound | Positive integer weights |
+| ---: | ---: | --- |
+| 14 | 895 | `16576 24890 33204 45645 52871 54702 56009 59637 60545 63441 64578 66361 78156 116157` |
+| 15 | 1,311 | `36382 54631 72860 100184 116052 120064 122932 130896 132888 139244 141742 145654 171542 287504 291332` |
+
+For a strict order with $k$ positive integer weights $w_i$, choose a prime $p_i$ strictly between $2^{(k+1)w_i}$ and $2^{(k+1)w_i+1}$ by Bertrand's postulate. The intervals are disjoint. Every difference of two sums of scaled weights is an integer multiple of $k+1$. Replacing each scaled weight by the base-two logarithm of its prime changes a signed comparison by less than $k$, so all comparison signs survive. Each disjoint adjacency therefore transfers to a coprime adjacency in the squarefree product. The [replay](verify_divisors.py) sorts the integer subset sums, verifies their distinctness, and counts the disjoint adjacencies directly. It also verifies the 13-prime product independently.
+
+These candidates were found by varying one weight at a time. For a fixed base vector, the score changes only at integer differences of its subset sums. The sweep counts unshifted edges that survive and edges that cross between the unshifted and shifted copies. It tests each positive unit interval at its midpoint. The resulting lower bounds leave the exact maxima open at these sizes.
 
 A separate construction analysis gives [an exact recurrence and an upper bound for Fibonacci-style block repetition](REPETITION.md).
 

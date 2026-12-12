@@ -16,6 +16,20 @@ WITNESSES = (
     ((7, 47, 127, 541, 1103, 1571, 1949, 2179, 5230403), 97),
     ((97, 967, 9631, 299017, 2200661, 3646231, 5225401, 14278247, 18314719,
       24367229, 40831657, 91422283), 405),
+    ((233, 3583, 55147, 3298117, 35476163, 64754497, 99537439, 328434787, 442297489,
+      620648549, 1146657251, 1668510637, 2994370909), 597),
+)
+
+
+# Distinct integer subset sums let Bertrand's postulate transfer these orders
+# to squarefree prime products, as explained in the proof.
+WEIGHT_WITNESSES = (
+    ((6757, 10146, 13535, 18607, 21552, 22298, 22831, 24311, 24680, 25100,
+      25861, 26326, 27051), 597),
+    ((16576, 24890, 33204, 45645, 52871, 54702, 56009, 59637, 60545, 63441,
+      64578, 66361, 78156, 116157), 895),
+    ((36382, 54631, 72860, 100184, 116052, 120064, 122932, 130896, 132888,
+      139244, 141742, 145654, 171542, 287504, 291332), 1311),
 )
 
 
@@ -33,6 +47,17 @@ def verify():
         actual = sum(gcd(a, b) == 1 for a, b in pairwise(divisors))
         assert actual == expected
         print(f"{len(primes)} primes, N = {prod(primes):,}, {actual} coprime adjacencies")
+
+    for weights, expected in WEIGHT_WITNESSES:
+        assert tuple(sorted(set(weights))) == weights and weights[0] > 0
+        levels = [(0, 0)]
+        for i, weight in enumerate(weights):
+            levels += [(total + weight, mask | (1 << i)) for total, mask in levels]
+        levels.sort()
+        assert len({total for total, _ in levels}) == 1 << len(weights)
+        actual = sum((a & b) == 0 for (_, a), (_, b) in pairwise(levels))
+        assert actual == expected
+        print(f"{len(weights)} weights, {actual} disjoint adjacencies")
 
 
 if __name__ == "__main__":
