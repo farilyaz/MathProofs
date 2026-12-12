@@ -71,3 +71,5 @@ for r in range(2, 10):
 For each position let $x_i=\varphi^{r_i}$. We have $e_0\le v$, so the bound within tied groups is at most $\prod_i x_i$. Also $(r,u_b)v \le r+3F_r \le 5F_r < 3x$ because $r\le2F_r$ and $\varphi^r\ge2F_r$ for all $r\ge2$. The latter follows by induction from $r=2,3$ as both sequences satisfy the Fibonacci recurrence. Dividing the bound between groups by $\prod_i x_i$ now gives at most $3\sum_{j=0}^{m-1}\varphi^{-2j}<3\varphi$. The total is at most $(1+3\varphi)\varphi^n<6\varphi^n$.
 
 When $(r,b)$ is fixed, the strict inequality $Mv<xv$ gives a single $y<x$ such that $Mv\le yv$. We can choose $y>1$. The same two matrix sums are then $O_{r,b}(y^m)$, establishing the strict bound on the exponential base per weight.
+
+For smaller radices, [exact carry counts](CARRY-GROUPS.md) exhibit many groups with disjoint representations and quantify the loss under two explicit endpoint orders.
