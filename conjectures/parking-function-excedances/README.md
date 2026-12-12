@@ -2,6 +2,8 @@
 
 For a parking function $w=(w_1,\ldots,w_n)$, let $E_n(t)$ count parking functions with a factor of $t$ for every position $i$ with $w_i>i$. Jivin Meena's length-17 counterexample refutes Alexandersson's real-rootedness conjecture. The existing Lean development verifies the length-17 coefficient row and its nonreal-root certificate. [Author's statement and attribution](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#counterexamplesParkingPeaks) · [Published proof and Lean scope](https://itsdavis.com/solved-conjectures/results/alexandersson-parking-excedance/)
 
+The [asymptotic proof](ASYMPTOTIC.md) shows that the original unweighted polynomials have arbitrarily many distinct nonreal roots as the length increases.
+
 ## Exact root counts
 
 Every consecutive pair $E_{n-1},E_n$ strictly interlaces for $2\le n\le16$. The degree of $E_n$ is $n-1$. The first departure from real-rootedness is at length 17, and the number of nonreal roots increases in steps through length 144. The verifier uses integer arithmetic and checks that each row has only simple roots.
