@@ -51,11 +51,16 @@ def verify():
         print(f"{len(primes)} primes, N = {prod(primes):,}, {actual} coprime adjacencies")
 
     structured = []
-    for n, expected in enumerate((4, 10, 18, 31, 56, 96, 154, 244, 382, 598, 938, 1470, 2304), 4):
-        radix = 1 << (n - 3)
-        weights = [radix, 2 * radix, 4 * radix]
-        weights.extend(2 * radix - 3 * (1 << i) for i in range(n - 3))
-        structured.append((tuple(sorted(weights)), expected))
+    templates = (
+        ((1, 2, 4), (4, 10, 18, 31, 56, 96, 154, 244, 382, 598, 938, 1470, 2304)),
+        ((1, 4, 6, 8), (6, 14, 24, 43, 76, 126, 201, 339, 551, 909, 1469, 2366)),
+    )
+    for multiples, counts in templates:
+        for m, expected in enumerate(counts, 1):
+            radix = 1 << m
+            weights = [multiple * radix for multiple in multiples]
+            weights.extend(2 * radix - 3 * (1 << i) for i in range(m))
+            structured.append((tuple(sorted(weights)), expected))
 
     for weights, expected in (*WEIGHT_WITNESSES, *structured):
         assert tuple(sorted(set(weights))) == weights and weights[0] > 0
