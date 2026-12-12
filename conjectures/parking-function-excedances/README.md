@@ -6,6 +6,8 @@ The [asymptotic proof](ASYMPTOTIC.md) shows that the original unweighted polynom
 
 The [smallest-root theorem](SMALL-ROOTS.md) gives a reciprocal-gamma limit near zero. The roots of any fixed finite rank by increasing modulus are asymptotic to $-j/n$.
 
+For $n\ge2m-1$ and $m<n$, the [half-density theorem](HALF-DENSITY.md) gives an exact determinant, all simple negative roots, and strict interlacing as cars are added.
+
 ## Exact root counts
 
 Every consecutive pair $E_{n-1},E_n$ strictly interlaces for $2\le n\le16$. The degree of $E_n$ is $n-1$. The first departure from real-rootedness is at length 17, and the number of nonreal roots increases in steps through length 144. The verifier uses integer arithmetic and checks that each row has only simple roots.
