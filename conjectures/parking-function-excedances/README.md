@@ -1,11 +1,60 @@
-# Excedances of parking functions
+# Excedance roots of parking functions
 
-Research candidate from the [original shortlist](../../catalog/FINITE_COUNTEREXAMPLE_SHORTLIST.md).
+For a parking function $w=(w_1,\ldots,w_n)$, let $E_n(t)$ count parking functions with a factor of $t$ for every position $i$ with $w_i>i$. Jivin Meena's length-17 counterexample refutes Alexandersson's real-rootedness conjecture. The existing Lean development verifies the length-17 coefficient row and its nonreal-root certificate. [Author's statement and attribution](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#counterexamplesParkingPeaks) · [Published proof and Lean scope](https://itsdavis.com/solved-conjectures/results/alexandersson-parking-excedance/)
 
-A parking function is a word of positive integers whose sorted entries satisfy `b_i<=i`. Weight each by `t^#{i:w_i>i}`. The conjecture is real-rootedness and consecutive interlacing of the resulting polynomials; the source reports checks through `n=12`. [Author's statement](https://www.symmetricfunctions.com/realRootedOpenProblems.htm).
+## Exact root counts
 
-**Search plan, proposed here:** count by multiplicity vectors or a dynamic program retaining enough information about positions; avoid generating every word individually. Cross-check any optimized method against a direct implementation at small sizes. Sorting a word preserves the parking-function condition but generally changes its excedance statistic, so counting sorted words alone is incorrect.
+Every consecutive pair $E_{n-1},E_n$ strictly interlaces for $2\le n\le16$. The degree of $E_n$ is $n-1$. The first departure from real-rootedness is at length 17, and the number of nonreal roots increases in steps through length 144. The verifier uses integer arithmetic and checks that each row has only simple roots.
 
-**Certificate:** a specific `n`, exact coefficients, and an exact failure of real-rootedness; or an adjacent pair failing interlacing.
+| Lengths | Nonreal roots |
+| ---: | ---: |
+| 1–16 | 0 |
+| 17–29 | 2 |
+| 30–43 | 4 |
+| 44–54 | 6 |
+| 55–65 | 8 |
+| 66–78 | 10 |
+| 79–89 | 12 |
+| 90–99 | 14 |
+| 100–110 | 16 |
+| 111–120 | 18 |
+| 121–131 | 20 |
+| 132–143 | 22 |
+| 144 | 24 |
 
-**Assessment:** a specialized, clearly falsifiable target. More work is needed on counting than on A1–A2. The same source contains failures for a different statistic, peaks; those are not counterexamples to this excedance conjecture.
+## Coefficients and root certificates
+
+The first coefficient calculation factors the published marked-position recurrence into two binomial transforms. A state with $a$ marked positions and $u$ unmarked entries counts partial objects after processing the preceding preference values. At value $j$, choose $s$ new marks among the $j-1-a$ eligible unused positions. Insert $v$ identical unmarked entries into the existing list in $\binom{u+v}{v}$ ways. The factors are independent, which allows one transform on the marked count followed by a separate transform on the length of the unmarked list. Keep states with $a+s+u+v\ge j$ to enforce the parking prefix condition. After value $n$, the state with $k$ marks and total length $n$ is the coefficient of $x^k$ in $E_n(1+x)$. A final binomial transform gives the actual coefficients.
+
+The second calculation uses the [Worpitzky recurrence in the upstream research note](https://github.com/1337isnot1337/solved-conjectures/blob/add67fb2/research/alexandersson-parking/README.md#an-exact-recurrence-for-the-worpitzky-transform). If $q_n(m)$ is the coefficient of $t^m$ in $E_n(t)/(1-t)^{n+1}$, that recurrence is
+
+```math
+q_n(m)-q_n(m-1)=\sum_{\ell+r=n-1}(\ell+1)q_\ell(m)q_r(m-1).
+```
+
+The replay verifies equality of the full coefficient vectors from the two calculations and compares the entire length-17 row with the published certificate.
+
+To count real roots, form the Sturm chain beginning with $E_n,E_n'$. Each next polynomial is a positive multiple of the negative rational remainder. The program keeps the steps integral by using positive pseudodivision multipliers and dividing by positive coefficient content. Sturm variations at the two infinities depend only on the degrees and leading signs. A nonzero constant at the end verifies squarefreeness, so subtracting the real-root count from the degree gives the nonreal-root count with multiplicity.
+
+For interlacing, start the negative-remainder chain at $E_n,E_{n-1}$. Through $n=16$, the degrees drop by exactly one at every step and every leading coefficient is positive. Working backwards from the constant, the negative remainder gives alternating signs at the roots of the smaller polynomial. The intermediate value theorem and the signs at infinity give one root in each gap and one beyond each extreme root. This proves strict interlacing, including the two end gaps.
+
+## An infinite weighted extension
+
+For $n\ge N$, give positions $1,\dots,N-1$ weight one and positions $N,\dots,n-1$ weight $L>0$. In the weighted polynomial, each excedance contributes $t$ times its position's weight. The position $n$ can never be an excedance.
+
+If the preference at position $n-1$ is an excedance, it must equal $n$. All other preferences are at most $n-1$ by the parking prefix condition. Deleting that position leaves a parking function of length $n-1$ with the same remaining excedances. This is the [published marked-position deletion identity](https://github.com/1337isnot1337/solved-conjectures/blob/add67fb2/research/alexandersson-parking/README.md#a-multiaffine-refinement-that-would-suffice). Iterating it shows that the coefficient of $L^{n-N}$ in the weighted polynomial is $t^{n-N}E_N(t)$.
+
+Dividing by $L^{n-N}$ and sending $L$ to infinity gives coefficientwise convergence to that polynomial. Choose disjoint disks around its nonreal roots that avoid the real axis. Rouché's theorem preserves the number of roots in those disks for sufficiently large $L$. Taking $N=144$, for every $n\ge144$ there are positive position weights giving at least 24 nonreal roots. This statement allows the weights to depend on $n$. The unweighted counts are finite results.
+
+## Replay
+
+The standard-library verifier defaults to length 48. The optional GMP replay speeds up the same exact Sturm calculation. The Python and GMP versions agree through length 113. Both consume coefficient rows checked against the two recurrences and the length-17 reference.
+
+```sh
+cd conjectures/parking-function-excedances
+python3 verify_root_counts.py
+
+c++ -O3 -std=c++17 sturm_gmp.cpp $(pkg-config --cflags --libs gmpxx) -o /tmp/parking-sturm
+set -o pipefail
+python3 verify_root_counts.py --through 144 --coefficients | /tmp/parking-sturm
+```
