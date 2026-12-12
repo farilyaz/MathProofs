@@ -4,6 +4,8 @@ For a parking function $w=(w_1,\ldots,w_n)$, let $E_n(t)$ count parking function
 
 The [asymptotic proof](ASYMPTOTIC.md) shows that the original unweighted polynomials have arbitrarily many distinct nonreal roots as the length increases. A [rational certificate for two limiting conjugate pairs](LIMIT-ZEROS.md) gives explicit locations on the square-root scale. The [zero-density theorem](ZERO-DENSITY.md) gives a logarithmic count of nonreal roots in a larger shrinking window. The [extra-spaces theorem](EXTRA-SPACES.md) extends the unbounded count to parking functions with up to order √n empty spaces, for each limiting ratio of empty spaces to √n. When the surplus grows faster than $\sqrt n$ and remains $o(n)$, the [intermediate-surplus theorem](INTERMEDIATE-SURPLUS.md) gives a Gaussian limit and excludes roots from every fixed disk on the $1/\sqrt n$ scale. The [fixed-density theorem](FIXED-DENSITY.md) proves a zero-free neighborhood of $1$ when a positive fraction of spots stays empty and locates a positive-real accumulation point of nonreal roots at sufficiently high fixed density.
 
+The [smallest-root theorem](SMALL-ROOTS.md) gives a reciprocal-gamma limit near zero. The roots of any fixed finite rank by increasing modulus are asymptotic to $-j/n$.
+
 ## Exact root counts
 
 Every consecutive pair $E_{n-1},E_n$ strictly interlaces for $2\le n\le16$. The degree of $E_n$ is $n-1$. The first departure from real-rootedness is at length 17, and the number of nonreal roots increases in steps through length 144. The verifier uses integer arithmetic and checks that each row has only simple roots.
