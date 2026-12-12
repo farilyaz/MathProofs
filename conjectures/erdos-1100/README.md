@@ -51,6 +51,8 @@ These candidates were found by varying one weight at a time. For a fixed base ve
 
 A separate construction analysis gives [an exact recurrence and an upper bound for Fibonacci-style block repetition](REPETITION.md).
 
+A [paired ternary construction analysis](TERNARY.md) bounds every additive refinement of that primary order below the golden-ratio growth rate.
+
 The seven-factor census finished with `Completed 214580603 chambers, maximum 21, maximum disjoint 38`. The finite results through seven primes are complete. The larger examples give lower bounds, and the asymptotic growth question remains open.
 
 ## Replay
