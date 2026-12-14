@@ -4,6 +4,8 @@ Alexandersson asks whether every convex mixture of the descent polynomials of tw
 
 ## Width at most three
 
+ProgramComputer [posted both width-three results on December 4, 2026](https://github.com/ProgramComputer/open-math-research/pull/441). The December 14 write-up here gives an alternative certificate for the same results.
+
 [Proof draft and reproduction instructions](WIDTH-THREE.md) · [Exact certificate](verify_width_three.py) · [Independent enumeration tests](test_width_three.py)
 
 For every size and every real mixture weight in the unit interval, the zeros are real and negative if the width after deletion is at most three. The argument also proves strict interlacing under endpoint removal for connected components with positive weights. The finite inequalities are checked with integer arithmetic. The general question beyond width three remains open in this project.

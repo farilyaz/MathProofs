@@ -1,5 +1,7 @@
 # Real-rooted mixtures for semiorders of width at most three
 
+**Prior work.** ProgramComputer publicly posted [the same width-three results](https://github.com/ProgramComputer/open-math-research/pull/441) on December 4, 2026, before this December 14 draft. Their [proof](https://github.com/ProgramComputer/open-math-research/blob/6355b2e2/topics/semiorders/width-three.md) also uses endpoint determinants and reduction to squares of paths. This write-up gives an alternative positivity certificate using a degree-12 truncated reciprocal. We make no priority claim.
+
 **Theorem.** Label a unit interval order $P$ by increasing left endpoint and let
 $W_P(t)$ count its linear extensions by ordinary descents. If deleting one
 comparability gives a unit interval order $P'$ with the same label order and
