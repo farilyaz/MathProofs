@@ -28,7 +28,7 @@ Counterexamples, proofs and reproducible searches in combinatorics, number theor
 | [Skew Schur real-rootedness](conjectures/skew-schur-ehrhart/README.md) | Every eligible skew shape over **at most three letters** has a real-rooted Ehrhart numerator. |
 | [Set partitions](conjectures/set-partition-polynomials/CUBIC_REPORT.md) | The polynomial counting blocks of size at least $j$ has only real roots for $j\ge4$ and $n<4j$. |
 | [Long-cycle excedances](conjectures/long-cycle-excedances/REPORT.md) | For minimum cycle length $k\ge3$, real-rootedness and consecutive interleaving hold within the single-cycle range $k\le n<2k$. |
-| [Semiorder deletion](conjectures/semiorder-deletion/README.md) | If deletion leaves width at most two, every convex mixture of the two descent polynomials has only real roots. |
+| [Semiorder deletion](conjectures/semiorder-deletion/WIDTH-THREE.md) | Every convex mixture has only negative real zeros if deletion leaves width at most three. Computer-assisted proof draft. |
 
 **Independent checks.** [Gao–Gu 4.12](conjectures/gao-gu-4-12/README.md) and [4.13](conjectures/morse-link-valuations/PRIOR_ART.md) reproduce known counterexamples. The Erdős–Selfridge Lean work covers [448 witness rows through 100,000](https://github.com/1337isnot1337/solved-conjectures/pull/1267) and a [conditional step beyond that range](https://github.com/1337isnot1337/solved-conjectures/pull/1289).
 
