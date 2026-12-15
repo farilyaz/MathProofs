@@ -31,3 +31,11 @@ python3 -B search.py --first-length 17 --last-length 24 --last-start 50000
 ```
 
 If the search finds a witness, it writes a JSON certificate. Verify it with `python3 -B search.py --replay counterexample.json`.
+
+
+### Check the quotient tables
+
+Run `python conjectures/erdos-677/test_quotient.py` from the repository root.
+For each length from 5 to 24 and start from 1 to 200, this compares the table
+lookup with the product of the interval divided by its LCM. The first mismatch
+reports both coordinates. This checks 4,000 intervals without running the search.
