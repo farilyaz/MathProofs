@@ -17,6 +17,7 @@ Counterexamples, proofs and reproducible searches in combinatorics, number theor
 | Problem | What the example shows |
 | :--- | :--- |
 | **[Searles’ Fibonacci conjecture](conjectures/searles-counterexample/README.md)** | The weights **35, 73, 96, 143, 192, 402, 420, 804** give 256 distinct subset sums, **35 flippable pairs** and **35 chamber facets**. The conjecture predicted a maximum of **34** for each. |
+| [Weighted Morse-link numbers](conjectures/gao-gu-4-12/TAIL.md) | Starting Gao–Gu 4.12 at $n=4$ still fails. Indices **7, 8, 2055** contradict the formula for every positive $k\equiv93\pmod{32768}$. |
 | [Permutation-pattern intervals](conjectures/permutation-interval-unimodality/SEARCH_REPORT.md#replay-and-smaller-counterexample) | A smaller example with top length **372** breaks rank-unimodality. At ranks 22–24 the counts dip from 4,779,709 to 4,778,890, then rise to 4,786,406. |
 | [Skew Schur interlacing](conjectures/skew-schur-ehrhart/WIDE_RUNS.md#consecutive-widths-can-fail-to-interlace) | With **nine letters**, two consecutive widths give degree-15 polynomials with all real roots, yet the roots fail to alternate. |
 

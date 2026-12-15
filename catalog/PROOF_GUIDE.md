@@ -40,6 +40,7 @@ The unrestricted eight-atom maxima are each at least 35. Their exact values and 
 | --- | --- | --- |
 | Permutation-pattern intervals | A smaller example of top length **372** has a strict dip at ranks 22–24, with **4,779,709 > 4,778,890 < 4,786,406**. | [Adaptation of the earlier construction](../conjectures/permutation-interval-unimodality/SEARCH_REPORT.md#replay-and-smaller-counterexample) · [Merged PR #1266](https://github.com/1337isnot1337/solved-conjectures/pull/1266) |
 | Skew Schur Ehrhart numerators | Over nine letters, two consecutive widths give real-rooted degree-15 polynomials whose roots fail to interlace. The general real-rootedness question survives. | [Exact certificate](../conjectures/skew-schur-ehrhart/WIDE_RUNS.md#consecutive-widths-can-fail-to-interlace) |
+| [Gao–Gu 4.12 starting at index four](../conjectures/gao-gu-4-12/TAIL.md) | At parameter 93 the indices **7, 8, 2055** force incompatible residues modulo 4096. The proof extends to an infinite progression of parameters. | [Two exact computations](../conjectures/gao-gu-4-12/verify_tail.py) |
 | Gao–Gu 4.12 | For the parameter 2, indices **2, 3, 19** force incompatible residues modulo 32. | [Independent replay of a known example](../conjectures/gao-gu-4-12/README.md) |
 | Gao–Gu 4.13 | At **785** the 5-adic valuation is **9** instead of **8**. The mismatch recurs every 156,250 steps from that index. | [Proof and replay](../conjectures/morse-link-valuations/README.md) · [Earlier matching work](../conjectures/morse-link-valuations/PRIOR_ART.md) |
 
