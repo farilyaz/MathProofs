@@ -21,6 +21,12 @@ Counterexamples, proofs and reproducible searches in combinatorics, number theor
 | [Permutation-pattern intervals](conjectures/permutation-interval-unimodality/SEARCH_REPORT.md#replay-and-smaller-counterexample) | A smaller example with top length **372** breaks rank-unimodality. At ranks 22–24 the counts dip from 4,779,709 to 4,778,890, then rise to 4,786,406. |
 | [Skew Schur interlacing](conjectures/skew-schur-ehrhart/WIDE_RUNS.md#consecutive-widths-can-fail-to-interlace) | With **nine letters**, two consecutive widths give degree-15 polynomials with all real roots, yet the roots fail to alternate. |
 
+### Growth theorems
+
+| Problem | Result |
+| :--- | :--- |
+| [Recursive subset counts · OEIS A400093](conjectures/subset-count-growth/README.md) | $a_n>n$ for every $n\ge8$, and $a_n/n^d$ tends to infinity for every fixed $d>0$. [Integer verification](conjectures/subset-count-growth/verify_seed.py) |
+
 ### Exact results and special cases
 
 | Problem | What is proved |
