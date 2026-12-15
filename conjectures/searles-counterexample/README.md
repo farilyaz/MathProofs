@@ -1,5 +1,7 @@
 # A counterexample to Searles’ Fibonacci conjecture
 
+**[Both Searles bounds fail in every even dimension from eight onward](EVEN.md).** One explicit order has at least $F_{n+1}+F_{n-6}$ representable flips and as many distinct facets. [Verification code](verify_even.py)
+
 The positive integer weights
 
 ```

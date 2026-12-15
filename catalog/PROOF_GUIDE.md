@@ -11,6 +11,8 @@ Use this guide to find the hypotheses, certificates and search limits behind eac
 
 ## Searles’ Fibonacci conjecture
 
+**[Both Searles bounds fail in every even dimension from eight onward](../conjectures/searles-counterexample/EVEN.md).** One explicit order has at least $F_{n+1}+F_{n-6}$ representable flips and as many distinct facets. [Verification code](../conjectures/searles-counterexample/verify_even.py)
+
 **Eight weights disprove both Fibonacci predictions.**
 
 ```text

@@ -12,6 +12,8 @@ Counterexamples, proofs and reproducible searches in combinatorics, number theor
 
 ### Counterexamples
 
+**[Both Searles bounds fail in every even dimension from eight onward](conjectures/searles-counterexample/EVEN.md).** One explicit order has at least $F_{n+1}+F_{n-6}$ representable flips and as many distinct facets. [Verification code](conjectures/searles-counterexample/verify_even.py)
+
 | Problem | What the example shows |
 | :--- | :--- |
 | **[Searles’ Fibonacci conjecture](conjectures/searles-counterexample/README.md)** | The weights **35, 73, 96, 143, 192, 402, 420, 804** give 256 distinct subset sums, **35 flippable pairs** and **35 chamber facets**. The conjecture predicted a maximum of **34** for each. |
