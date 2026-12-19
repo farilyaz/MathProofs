@@ -26,6 +26,7 @@ Counterexamples, proofs and reproducible searches in combinatorics, number theor
 | Problem | Result |
 | :--- | :--- |
 | [Recursive subset counts · OEIS A400093](conjectures/subset-count-growth/README.md) | $a_n>n$ for every $n\ge8$, and $a_n/n^d$ tends to infinity for every fixed $d>0$. [Integer verification](conjectures/subset-count-growth/verify_seed.py) |
+| [Triangular binary word · OEIS A401154](conjectures/triangular-word/README.md) | Every finite pattern has a positive, smooth limiting frequency along fixed phases of $\log_2\log N$. For ones the least period is exactly one. [Exact checks](conjectures/triangular-word/verify_windows.py) |
 
 ### Exact results and special cases
 

@@ -1,6 +1,7 @@
 """Exact integer checks for the two density windows of OEIS A401154."""
 
-from math import isqrt
+from fractions import Fraction
+from math import factorial, isqrt
 
 
 def split(n):
@@ -43,7 +44,29 @@ class Counts:
         return self.prefix_sum(k) + k - 2 * self.count(k) + self.count(r)
 
 
+def verify_phase_bounds():
+    """Certify the phase interval inclusions without floating-point logs."""
+    lo = sum(Fraction(1, factorial(i)) for i in range(11))
+    hi = lo + Fraction(2, factorial(11))
+    checks = [
+        lo**30 > 20 * 5 * 10**11,
+        hi**69 < (10**15)**2,
+        lo**43 > 20 * 2 * 10**17,
+        hi**237 < (4 * 10**20)**5,
+        lo**32 > 25 * 5 * 10**11,
+        45**2 < 2 * 32**2 < 46**2,
+        lo**45 > 25 * 2 * 10**17,
+        25 / lo**30 + Fraction(4, 40**2) < Fraction(26, 10000),
+        25 / lo**30 + Fraction(4, 50**2) < Fraction(2, 1000),
+        (Fraction(345, 300) * Fraction(474, 430))**3 > 2,
+    ]
+    if not all(checks):
+        raise ArithmeticError(checks)
+    print("Phase intervals, tail margins and combined width certified")
+
+
 def verify():
+    verify_phase_bounds()
     windows = [
         (5 * 10**11, 2 * 10**15, 3943, False),
         (2 * 10**17, 8 * 10**20, 4079, True),
