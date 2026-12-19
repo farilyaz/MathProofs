@@ -2,6 +2,11 @@
 
 [Conjecture 3 and the two-factor threshold](PRODUCTS.md) · [Next digit](NEXT_DIGIT.md) · [General comparison](TRANSFER.md)
 
+**[All orders at a fixed prime](INTERPOLATION.md)** · An extension to signed
+products of any length, with a convergent interpolation when the sign
+after expanding the binomial factors alternates. Includes the prime 3.
+[Level checks](check_levels.py) · [Auxiliary checks](check_states.py)
+
 **Proof draft for independent review.** For integers $n\ge1$ put
 
 $$
