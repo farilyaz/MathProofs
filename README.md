@@ -48,7 +48,7 @@ Each entry links to the argument for the stated claim. Some results cover a rest
 
 These arguments are open for independent review.
 
-- **[Bala’s Conjecture 1 · OEIS A397436](conjectures/bala-supercongruence/README.md)** — The draft proves divisibility of $a(p^r)-a(p^{r-1})$ by $p^{3r+3}$ for every prime $p\ge5$ and $r\ge2$. [Check the cancellation](conjectures/bala-supercongruence/verify.py) · [Modular replay](conjectures/bala-supercongruence/check_modular.py)
+- **[Bala’s Conjecture 1 · OEIS A397436](conjectures/bala-supercongruence/README.md)** — The draft proves divisibility of $a(p^r)-a(p^{r-1})$ by $p^{3r+3}$ for every prime $p\ge5$ and $r\ge2$. [When does one more power divide?](conjectures/bala-supercongruence/NEXT_DIGIT.md) · [Check the predicted digit](conjectures/bala-supercongruence/check_digit.py)
 - **[Parking functions](catalog/PROOF_GUIDE.md#parking-functions-and-airy-zeros)** — With $m$ cars and $2m-1$ spaces, all roots of the excedance polynomial are real for $m\ge2$. Remove one space and the predicted fraction of nonreal roots tends to **62.1%**.
 - **[Airy zeros and the Bergman process](conjectures/parking-function-excedances/BERGMAN-LIMIT.md)** — The draft derives a random limiting pattern from a fixed function by sampling the observation height. A [separate computation](conjectures/parking-function-excedances/BERGMAN-CHECK.md) bounds the probability of an empty disk over one finite height interval.
 

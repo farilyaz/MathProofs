@@ -13,7 +13,11 @@ $$
 \boxed{a(p^r)\equiv a(p^{r-1})\pmod {p^{3r+3}}.}
 $$
 
-The exponent is sharp already at $(5,2)$. The
+The exponent is sharp already at $(5,2)$. The [next-digit theorem](NEXT_DIGIT.md)
+gives a criterion for gaining one further power at every level, including
+an unconditional extra factor of seven for $p=7$.
+
+The
 [proof of Conjecture 2](https://github.com/A-guy-with-AI/A397436-supercongruence-proof/tree/9b1aef08fe4ec8322a7ef060e777681d1a95ed04)
 uses a split into multiples and nonmultiples of $p$ and identifies the
 need for cancellation in Conjecture 1. We use the same split. The key
