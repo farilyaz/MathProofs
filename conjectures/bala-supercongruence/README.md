@@ -13,6 +13,11 @@ $$
 \boxed{a(p^r)\equiv a(p^{r-1})\pmod {p^{3r+3}}.}
 $$
 
+**[General comparison theorem](TRANSFER.md)** · A second argument uses
+the central binomial coefficient to treat arbitrary integer pairs.
+It gives a formula modulo $p^{5r}$ for $p\ge7$ and $5^{5r-1}$ for $p=5$.
+[Exact binomial checks](check_family.py)
+
 The exponent is sharp already at $(5,2)$. The [next-digit theorem](NEXT_DIGIT.md)
 gives a criterion for gaining one further power at every level, including
 an unconditional extra factor of seven for $p=7$.
