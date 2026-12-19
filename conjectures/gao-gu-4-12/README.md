@@ -25,3 +25,17 @@ python3 conjectures/gao-gu-4-12/replay.py
 The script searches $k=1,2$ and $2\le n\le19$ by intersecting residue requirements. Its first conflict is at $k=2$ with $n=2,3,19$. It then computes each witness count both by path height after each step and by decomposition at the first return, then obtains the ordinary Catalan number by the binomial formula. It reproduces all three circulated integers exactly. A search can use the same height recurrence modulo a power of two and look for incompatible residue requirements as $n$ increases. A nonzero residue determines the exact valuation when it lies below the precision, while a zero residue gives a lower bound.
 
 This is an exact Python replay with the residue argument above. The [original authors report a Lean proof for the earlier example](https://github.com/KenWuqianghao/kenwu-lab/tree/91d81a869ebcb23f3c53bd85183a44a3409fa428/results/morse-link-2adic-conjecture). The [workflow](../../catalog/COUNTEREXAMPLE_WORKFLOW.md) describes what a full Lean proof would need to connect.
+
+## Check the small cases by enumeration
+
+At semilength two, `UUDD` has up-steps from heights 0 and 1, so its
+weight is $1^4 \cdot 3^4 = 81$. The two up-steps in `UDUD` both start at
+height 0, giving weight $1$. The sum is $82$.
+
+The test lists the paths directly for semilengths 0 through 8. It compares
+the number of paths with the ordinary Catalan number and the weight sum
+with both implementations used by the certificate.
+
+```sh
+python3 -m unittest discover -s conjectures/gao-gu-4-12 -p test_paths.py
+```
