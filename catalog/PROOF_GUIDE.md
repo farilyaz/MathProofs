@@ -1,11 +1,11 @@
 # Proof guide
 
-[Back to MathProofs](../README.md) · [Verification commands](../README.md#verify-a-result) · [Research queue](RESEARCH_QUEUE.md)
+[MathProofs](../README.md) · [All problems](../conjectures/README.md) · [Contribute](../CONTRIBUTING.md) · [Verification commands](../README.md#verify-a-result) · [Research queue](RESEARCH_QUEUE.md)
 
 Use this guide to find the hypotheses, certificates and search limits behind each result.
 
 - **Counterexamples** · [Searles’ conjecture](#searles-fibonacci-conjecture) · [Permutation intervals, skew Schur and Gao–Gu](#other-counterexamples)
-- **Proofs by topic** · [Number theory](#number-theory) · [Polynomial roots](#polynomial-roots)
+- **Proofs by topic** · [Recursive sequences](#recursive-sequences) · [Number theory](#number-theory) · [Polynomial roots](#polynomial-roots)
 - **Research drafts** · [Parking functions](#parking-functions-and-airy-zeros) · [Airy zeros](#a-deterministic-function-with-random-zero-statistics)
 - **Searches** · [Open questions](#open-questions)
 
@@ -69,6 +69,13 @@ For **m cars** and **n spaces**, the [half-density proof](../conjectures/parking
 - **Prediction.** The limiting probability that the specified disk contains no zero is approximately **68.854%**.
 - **Finite check.** For heights from 12 to 13 at scale 5, the [interval calculation](../conjectures/parking-function-excedances/BERGMAN-CHECK.md) bounds this probability between **72.021% and 72.027%**. This single window cannot establish convergence. [Run the verifier](../conjectures/parking-function-excedances/certify_bergman_window.py).
 - **Supporting drafts.** [Cubic zero count](../conjectures/parking-function-excedances/CHERNOFF-ZEROS.md) · [Local counts](../conjectures/parking-function-excedances/CHERNOFF-LOCAL.md) · [Closest pair](../conjectures/parking-function-excedances/CHERNOFF-NEAREST.md) · [Recurring off-axis zeros](../conjectures/parking-function-excedances/CHERNOFF-BAND.md) · [Odd-frequency expansion](../conjectures/parking-function-excedances/MICROSCOPIC.md) · [Scaled distances](../conjectures/parking-function-excedances/ZERO-DISTANCE-LAW.md) · [Exact tail law](../conjectures/parking-function-excedances/RECIPROCAL-TAIL.md)
+
+## Recursive sequences
+
+| Sequence | Argument | What the code checks |
+| --- | --- | --- |
+| [A400093](https://oeis.org/A400093) | [Recursive subset counts](../conjectures/subset-count-growth/README.md) eventually exceed every fixed polynomial. | [Seed verifier](../conjectures/subset-count-growth/verify_seed.py) checks the finite inequalities used in the induction. |
+| [A401154](https://oeis.org/A401154) | [Triangular binary word](../conjectures/triangular-word/README.md) has a smooth frequency profile for every finite pattern. For ones the least period in $\log_2\log N$ is one. | [Window verifier](../conjectures/triangular-word/verify_windows.py) checks the density bounds and phase intervals used to exclude shorter periods. |
 
 ## Number theory
 

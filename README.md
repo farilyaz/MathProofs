@@ -1,27 +1,29 @@
 # MathProofs
 
-Counterexamples, proofs and reproducible searches in combinatorics, number theory and probability.
+Explore mathematical proofs, counterexamples and reproducible searches in combinatorics, number theory and probability.
 
 [![Searles verification](https://github.com/farilyaz/MathProofs/actions/workflows/verify-searles.yml/badge.svg?branch=main)](https://github.com/farilyaz/MathProofs/actions/workflows/verify-searles.yml)
 [![Erdős 1100 verification](https://github.com/farilyaz/MathProofs/actions/workflows/verify-erdos-1100.yml/badge.svg?branch=main)](https://github.com/farilyaz/MathProofs/actions/workflows/verify-erdos-1100.yml)
+[![Balanced arrays](https://github.com/farilyaz/MathProofs/actions/workflows/verify-arrays.yml/badge.svg?branch=main)](https://github.com/farilyaz/MathProofs/actions/workflows/verify-arrays.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[Solved!](#solved) · [Research drafts](#research-drafts) · [Open questions](#open-questions) · [Verification](#verify-a-result) · [Proof guide](catalog/PROOF_GUIDE.md)
+**[Browse all problems](conjectures/README.md)** · [Proof guide](catalog/PROOF_GUIDE.md) · [Verify a result](#verify-a-result) · **[Contribute](CONTRIBUTING.md)**
 
 ## Solved!
 
-### Counterexamples
+Each entry links to the argument for the stated claim. Some results cover a restricted range. [Research drafts](#research-drafts) and [open questions](#open-questions) are listed separately.
 
-**[Both Searles bounds fail in every even dimension from eight onward](conjectures/searles-counterexample/EVEN.md).** One explicit order has at least $F_{n+1}+F_{n-6}$ representable flips and as many distinct facets. [Verification code](conjectures/searles-counterexample/verify_even.py)
+### Counterexamples
 
 | Problem | What the example shows |
 | :--- | :--- |
-| **[Searles’ Fibonacci conjecture](conjectures/searles-counterexample/README.md)** | The weights **35, 73, 96, 143, 192, 402, 420, 804** give 256 distinct subset sums, **35 flippable pairs** and **35 chamber facets**. The conjecture predicted a maximum of **34** for each. |
+| **[Searles’ Fibonacci conjecture](conjectures/searles-counterexample/README.md)** | Eight weights give **35 flippable pairs and 35 chamber facets**, exceeding both predicted maxima of 34. [Lean certificate](conjectures/searles-counterexample/SearlesCertificate.lean) |
+| [Searles in even dimensions](conjectures/searles-counterexample/EVEN.md) | Both bounds fail in **every even dimension from eight onward**. The construction gives at least $F_{n+1}+F_{n-6}$ representable flips and as many distinct facets. [Check the examples](conjectures/searles-counterexample/verify_even.py) |
 | [Weighted Morse-link numbers](conjectures/gao-gu-4-12/TAIL.md) | Starting Gao–Gu 4.12 at $n=4$ still fails. Indices **7, 8, 2055** contradict the formula for every positive $k\equiv93\pmod{32768}$. |
 | [Permutation-pattern intervals](conjectures/permutation-interval-unimodality/SEARCH_REPORT.md#replay-and-smaller-counterexample) | A smaller example with top length **372** breaks rank-unimodality. At ranks 22–24 the counts dip from 4,779,709 to 4,778,890, then rise to 4,786,406. |
 | [Skew Schur interlacing](conjectures/skew-schur-ehrhart/WIDE_RUNS.md#consecutive-widths-can-fail-to-interlace) | With **nine letters**, two consecutive widths give degree-15 polynomials with all real roots, yet the roots fail to alternate. |
 
-### Growth theorems
+### Recursive sequences
 
 | Problem | Result |
 | :--- | :--- |
@@ -59,11 +61,17 @@ These arguments are open for independent review.
 | [Balanced binary arrays](conjectures/balanced-binary-arrays/README.md) | Checked four columns with row cap two through **186 rows**. A [direct enumerator](conjectures/balanced-binary-arrays/verify_small_arrays.py) cross-checks 56 small cases. |
 | [General skew Schur real-rootedness](conjectures/skew-schur-ehrhart/SEARCH_EXTENSIONS.md) | The [search log](conjectures/skew-schur-ehrhart/prime-alphabet-checkpoint.json) records tests on larger alphabets. |
 
-[Browse open issues](https://github.com/farilyaz/MathProofs/issues) · [Good first issues](https://github.com/farilyaz/MathProofs/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Research queue](catalog/RESEARCH_QUEUE.md) · [Problem catalog](catalog/)
+[Research queue](catalog/RESEARCH_QUEUE.md) · [Open issues](https://github.com/farilyaz/MathProofs/issues)
+
+## Contribute
+
+New here? Try a [good first issue](https://github.com/farilyaz/MathProofs/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or [report a proof gap, earlier source or verification result](https://github.com/farilyaz/MathProofs/issues/new?template=research-feedback.yml).
+
+The **[contributor guide](CONTRIBUTING.md)** includes four quick checks, expected results and instructions for your first pull request.
 
 ## Verify a result
 
-Run the **Searles counterexample** check with Python 3.10 or newer. It uses only the standard library.
+The **Searles counterexample** uses eight weights — **35, 73, 96, 143, 192, 402, 420, 804**. Check all 256 subset sums with Python 3.10+ and the standard library.
 
 ```sh
 git clone https://github.com/farilyaz/MathProofs.git
@@ -95,4 +103,4 @@ For other results, the [proof guide](catalog/PROOF_GUIDE.md) links to the suppor
 
 ---
 
-Maintained by [Ilyas](https://github.com/farilyaz). [Citation](CITATION.cff) · [MIT license](LICENSE) · [Upstream work](RESEARCH_STATUS.md)
+Maintained by [Ilyas](https://github.com/farilyaz). [Citation](CITATION.cff) · [MIT license](LICENSE) · [Upstream notes, 11 Dec 2026](RESEARCH_STATUS.md)
