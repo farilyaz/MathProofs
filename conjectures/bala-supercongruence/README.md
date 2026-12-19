@@ -1,5 +1,7 @@
 # Three extra powers of p in Bala's binomial sum
 
+[Conjecture 3 and the two-factor threshold](PRODUCTS.md) · [Next digit](NEXT_DIGIT.md) · [General comparison](TRANSFER.md)
+
 **Proof draft for independent review.** For integers $n\ge1$ put
 
 $$

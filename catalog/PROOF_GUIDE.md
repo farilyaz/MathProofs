@@ -79,6 +79,8 @@ For **m cars** and **n spaces**, the [half-density proof](../conjectures/parking
 
 ## Number theory
 
+**[Bala’s product conjecture](../conjectures/bala-supercongruence/PRODUCTS.md)** (proof draft). Sections 2–4 prove the threshold for arbitrary signed products. Section 5 extends the comparison to cutoffs that can cross higher powers of the prime. [Direct checks](../conjectures/bala-supercongruence/check_products.py)
+
 **[Two-parameter comparison](../conjectures/bala-supercongruence/TRANSFER.md)** (proof draft). Section 5 uses the central binomial coefficient to eliminate the same error term for every integer pair. [Exact replay](../conjectures/bala-supercongruence/check_family.py)
 
 **[Bala’s first supercongruence for A397436](../conjectures/bala-supercongruence/README.md)** (proof draft). Section 1 isolates the two moments that cancel. Sections 2–5 derive the harmonic estimates, and Section 6 checks the exceptional pair $(5,2)$ directly. [Exact checks](../conjectures/bala-supercongruence/verify.py) · [Modular check](../conjectures/bala-supercongruence/check_modular.py)
