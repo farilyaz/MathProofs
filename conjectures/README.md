@@ -25,6 +25,7 @@ This directory includes completed arguments, finite checks and proposed projects
 
 ## Recursive sequences and valuations
 
+- [Bala’s binomial supercongruence · A397436, Conjecture 1 (proof draft)](bala-supercongruence/README.md)
 - [Superpolynomial growth of the recursive subset counts A400093](subset-count-growth/README.md)
 - [A smooth oscillation law for Shentu's triangular binary word](triangular-word/README.md)
 - [Gao–Gu Conjecture 4.12](gao-gu-4-12/README.md)

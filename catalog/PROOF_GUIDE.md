@@ -79,6 +79,8 @@ For **m cars** and **n spaces**, the [half-density proof](../conjectures/parking
 
 ## Number theory
 
+**[Bala’s first supercongruence for A397436](../conjectures/bala-supercongruence/README.md)** (proof draft). Section 1 isolates the two moments that cancel. Sections 2–5 derive the harmonic estimates, and Section 6 checks the exceptional pair $(5,2)$ directly. [Exact checks](../conjectures/bala-supercongruence/verify.py) · [Modular check](../conjectures/bala-supercongruence/check_modular.py)
+
 | Problem | Result and scope |
 | --- | --- |
 | [Erdős #1100](../conjectures/erdos-1100/README.md) | The exact maxima for coprime consecutive divisor pairs of squarefree integers with one through seven prime factors are **1, 2, 4, 7, 13, 22, 38**. The proof combines explicit witnesses with exhaustive upper bounds. [Verify the divisors](../conjectures/erdos-1100/verify_divisors.py) · [Chamber enumeration](../conjectures/erdos-1100/strict_orders.cpp) · [PR #1324](https://github.com/1337isnot1337/solved-conjectures/pull/1324) |
