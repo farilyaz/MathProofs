@@ -50,10 +50,13 @@ Each row states the scope of the result. The special cases below leave the gener
 
 ## Research drafts
 
+**[All fifteen sporadic Apéry-like sequences](catalog/SPORADIC_TOWERS.md)** — Eight cases from earlier preprints and seven local proof drafts. [Run all 11 checks](catalog/SPORADIC_TOWERS.md#reproduce-the-finite-checks).
+
 These arguments are open for independent review. [Send a correction or earlier reference](https://github.com/farilyaz/MathProofs/issues/new?template=research-feedback.yml).
 
 | Draft | Claim under review |
 | :--- | :--- |
+| **[Almkvist–Zudilin η](conjectures/almkvist-eta/README.md)** | Signed interpolation for $p\ge11$ with the quadratic character modulo five. [Symbolic calculation](conjectures/almkvist-eta/check_reduction.py) |
 | **[Zagier’s sequence F](conjectures/zagier-f/README.md)** | Two Franel transforms give signed interpolation for every prime $p\ge5$. A single series fails for $F(5^r)$. [Reproduce the calculation](conjectures/zagier-f/verify.py) |
 | **[Zagier’s sequence B](conjectures/zagier-b/README.md)** | Signed analytic interpolation for every prime $p\ge5$. At $p=5$ a single series cannot interpolate $B_{5^r}$. [Check the obstruction](conjectures/zagier-b/verify.py) |
 | **[Cooper’s s₁₈](conjectures/cooper-s18/README.md)** | Signed interpolation for every prime $p\ge11$. A single series fails at eleven. [Reproduce the obstruction](conjectures/cooper-s18/verify.py) |

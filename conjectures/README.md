@@ -25,6 +25,7 @@ This directory includes completed arguments, finite checks and proposed projects
 
 ## Recursive sequences and valuations
 
+- [Almkvist–Zudilin η and the character modulo five (proof draft)](almkvist-eta/README.md)
 - [Zagier’s sequence F and the two Franel transforms (proof draft)](zagier-f/README.md)
 - [Signed analytic interpolation for Zagier’s sequence B (proof draft)](zagier-b/README.md)
 - [Cooper’s s₁₈ and signed interpolation (proof draft)](cooper-s18/README.md)

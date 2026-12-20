@@ -6,7 +6,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "conjectures/README.md"
-PAGES = [ROOT / name for name in ("README.md", "CONTRIBUTING.md", "catalog/PROOF_GUIDE.md")] + [INDEX]
+PAGES = [ROOT / name for name in ("README.md", "CONTRIBUTING.md", "catalog/PROOF_GUIDE.md", "catalog/SPORADIC_TOWERS.md")] + [INDEX]
 
 
 def headings(path):

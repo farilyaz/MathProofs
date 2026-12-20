@@ -79,6 +79,8 @@ For **m cars** and **n spaces**, the [half-density proof](../conjectures/parking
 
 ## Number theory
 
+**[Fifteen sporadic sequences](SPORADIC_TOWERS.md)** — Compare the eight cases from prior preprints with the seven local drafts, including [η](../conjectures/almkvist-eta/README.md). [Run the finite checks](../scripts/check_sporadic.py)
+
 **[Zagier’s sequence F](../conjectures/zagier-f/README.md)** (proof draft). Sections 3–4 pair two solutions of the Franel recurrence. Section 7 obtains the sign from sequence C. Section 8 rules out a single series at five. [Integer checks](../conjectures/zagier-f/verify.py)
 
 **[Zagier’s sequence B](../conjectures/zagier-b/README.md)** (proof draft). Section 4 computes the sign by pairing residue classes. Section 6 proves that one series cannot suffice for the powers of five. [Integer checks](../conjectures/zagier-b/verify.py)
