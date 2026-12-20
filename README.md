@@ -54,6 +54,7 @@ These arguments are open for independent review. [Send a correction or earlier r
 
 | Draft | Claim under review |
 | :--- | :--- |
+| **[Cooper’s s₇](conjectures/cooper-s7/README.md)** | For every prime $p\ge7$, one analytic function interpolates each tower $s_7(mp^r)$. [Check the boundary cases](conjectures/cooper-s7/verify.py) |
 | **[Fourth powers of binomial coefficients](conjectures/fourth-powers/README.md)** | A single analytic function interpolates each prime-power tower of Cooper’s $s_{10}$ for every odd prime. [Check the reduction](conjectures/fourth-powers/check_reduction.py) |
 | **[Apéry numbers for ζ(2) · Zagier’s D](conjectures/apery-zeta-two/README.md)** | A single analytic function interpolates each prime-power tower for every odd prime. This addresses the D case of Blanco Gómez’s conjecture. [Residue checks](conjectures/apery-zeta-two/verify.py) · [Reduction checks](conjectures/apery-zeta-two/check_reduction.py) |
 | **[Bala’s product conjecture · exact factor threshold](conjectures/bala-supercongruence/PRODUCTS.md)** | The known one-factor counterexample rules out the unrestricted claim. The draft proves the congruence for **every product of two or more factors**, with arbitrary integer parameters and any positive integer cutoff multiplier. [Replay](conjectures/bala-supercongruence/check_products.py) |
