@@ -41,7 +41,7 @@ To [report a finding](https://github.com/farilyaz/MathProofs/issues/new?template
    ```
 
 2. Keep each change focused. Put proof notes, code and small witnesses together in `conjectures/<topic>/`. For a new topic, link its README from the [index](conjectures/README.md).
-3. Run the relevant checks and inspect `git diff`. Keep build output, local environments and unrelated search checkpoints out of the commit.
+3. Run `python3 scripts/check_docs.py` from the root to check the main navigation links and topic index. This also runs on every pull request. Run the relevant proof checks and inspect `git diff`. Keep build output, local environments and unrelated search checkpoints out of the commit.
 4. Commit the intended files, push your branch and open a pull request to `farilyaz/MathProofs:main`. Link any related issue and include the commands and outcomes. Documentation changes can describe the links or calculations checked.
 
 ## What reviewers need

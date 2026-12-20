@@ -1,11 +1,11 @@
-## What changed?
+## Change
 
-<!-- Name the result or file and explain the change. -->
+<!-- What did you change and why? Link a related issue if there is one. -->
 
-## Evidence and verification
+## How to check it
 
-<!-- Include the commands and outcomes, or link the supporting proof and sources. -->
+<!-- Include commands and outcomes. For documentation, run python3 scripts/check_docs.py. -->
 
-## Scope
+## Research scope
 
-<!-- For research changes, state what the evidence establishes and what remains open. -->
+<!-- Delete this section for routine edits. State the exact claim, prior work and limitations. For a finite search, include the bounds. -->

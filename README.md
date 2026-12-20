@@ -1,17 +1,21 @@
 # MathProofs
 
-Explore mathematical proofs, counterexamples and reproducible searches in combinatorics, number theory and probability.
+Proofs, counterexamples and reproducible searches in combinatorics, number theory and probability.
 
 [![Searles verification](https://github.com/farilyaz/MathProofs/actions/workflows/verify-searles.yml/badge.svg?branch=main)](https://github.com/farilyaz/MathProofs/actions/workflows/verify-searles.yml)
 [![Erdős 1100 verification](https://github.com/farilyaz/MathProofs/actions/workflows/verify-erdos-1100.yml/badge.svg?branch=main)](https://github.com/farilyaz/MathProofs/actions/workflows/verify-erdos-1100.yml)
 [![Balanced arrays](https://github.com/farilyaz/MathProofs/actions/workflows/verify-arrays.yml/badge.svg?branch=main)](https://github.com/farilyaz/MathProofs/actions/workflows/verify-arrays.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**[Browse all problems](conjectures/README.md)** · [Proof guide](catalog/PROOF_GUIDE.md) · [Verify a result](#verify-a-result) · **[Contribute](CONTRIBUTING.md)**
+**[Results](#solved)** · [Drafts](#research-drafts) · [Open questions](#open-questions) · [All problems](conjectures/README.md) · [Contribute](#contribute)
+
+> **Start here**
+>
+> [Run the eight-weight counterexample](#verify-a-result) with standard Python, [read the proof guide](catalog/PROOF_GUIDE.md), or [choose a first issue](https://github.com/farilyaz/MathProofs/contribute).
 
 ## Solved!
 
-Each entry links to the argument for the stated claim. Some results cover a restricted range. [Research drafts](#research-drafts) and [open questions](#open-questions) are listed separately.
+Each row states the scope of the result. The special cases below leave the general questions open where indicated.
 
 ### Counterexamples
 
@@ -46,13 +50,15 @@ Each entry links to the argument for the stated claim. Some results cover a rest
 
 ## Research drafts
 
-These arguments are open for independent review.
+These arguments are open for independent review. [Send a correction or earlier reference](https://github.com/farilyaz/MathProofs/issues/new?template=research-feedback.yml).
 
-- **[Apéry numbers for ζ(2) · Zagier’s D](conjectures/apery-zeta-two/README.md)** — A single analytic function interpolates each prime-power tower for every odd prime. This addresses the D case of Blanco Gómez’s conjecture. [Residue checks](conjectures/apery-zeta-two/verify.py) · [Reduction checks](conjectures/apery-zeta-two/check_reduction.py)
-- **[Bala’s product conjecture · exact factor threshold](conjectures/bala-supercongruence/PRODUCTS.md)** — The known one-factor counterexample rules out the unrestricted claim. The draft proves the congruence for **every product of two or more factors**, with arbitrary integer parameters and any positive integer cutoff multiplier. [Replay](conjectures/bala-supercongruence/check_products.py)
-- **[Bala’s Conjecture 1 · OEIS A397436](conjectures/bala-supercongruence/README.md)** — The draft proves divisibility of $a(p^r)-a(p^{r-1})$ by $p^{3r+3}$ for every prime $p\ge5$ and $r\ge2$. [When does one more power divide?](conjectures/bala-supercongruence/NEXT_DIGIT.md) · [Check the predicted digit](conjectures/bala-supercongruence/check_digit.py)
-- **[Parking functions](catalog/PROOF_GUIDE.md#parking-functions-and-airy-zeros)** — With $m$ cars and $2m-1$ spaces, all roots of the excedance polynomial are real for $m\ge2$. Remove one space and the predicted fraction of nonreal roots tends to **62.1%**.
-- **[Airy zeros and the Bergman process](conjectures/parking-function-excedances/BERGMAN-LIMIT.md)** — The draft derives a random limiting pattern from a fixed function by sampling the observation height. A [separate computation](conjectures/parking-function-excedances/BERGMAN-CHECK.md) bounds the probability of an empty disk over one finite height interval.
+| Draft | Claim under review |
+| :--- | :--- |
+| **[Apéry numbers for ζ(2) · Zagier’s D](conjectures/apery-zeta-two/README.md)** | A single analytic function interpolates each prime-power tower for every odd prime. This addresses the D case of Blanco Gómez’s conjecture. [Residue checks](conjectures/apery-zeta-two/verify.py) · [Reduction checks](conjectures/apery-zeta-two/check_reduction.py) |
+| **[Bala’s product conjecture · exact factor threshold](conjectures/bala-supercongruence/PRODUCTS.md)** | The known one-factor counterexample rules out the unrestricted claim. The draft proves the congruence for **every product of two or more factors**, with arbitrary integer parameters and any positive integer cutoff multiplier. [Replay](conjectures/bala-supercongruence/check_products.py) |
+| **[Bala’s Conjecture 1 · OEIS A397436](conjectures/bala-supercongruence/README.md)** | The draft proves divisibility of $a(p^r)-a(p^{r-1})$ by $p^{3r+3}$ for every prime $p\ge5$ and $r\ge2$. [When does one more power divide?](conjectures/bala-supercongruence/NEXT_DIGIT.md) · [Check the predicted digit](conjectures/bala-supercongruence/check_digit.py) |
+| **[Parking functions](catalog/PROOF_GUIDE.md#parking-functions-and-airy-zeros)** | With $m$ cars and $2m-1$ spaces, all roots of the excedance polynomial are real for $m\ge2$. Remove one space and the predicted fraction of nonreal roots tends to **62.1%**. |
+| **[Airy zeros and the Bergman process](conjectures/parking-function-excedances/BERGMAN-LIMIT.md)** | The draft derives a random limiting pattern from a fixed function by sampling the observation height. A [separate computation](conjectures/parking-function-excedances/BERGMAN-CHECK.md) bounds the probability of an empty disk over one finite height interval. |
 
 ## Open questions
 
@@ -68,9 +74,13 @@ These arguments are open for independent review.
 
 ## Contribute
 
-New here? Try a [good first issue](https://github.com/farilyaz/MathProofs/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or [report a proof gap, earlier source or verification result](https://github.com/farilyaz/MathProofs/issues/new?template=research-feedback.yml).
+| Start with | What to send |
+| --- | --- |
+| [Replay a calculation](CONTRIBUTING.md#reproduce-a-result) | Your command, output and commit hash. |
+| [Review a proof](catalog/PROOF_GUIDE.md) | The first step you would change, or a reference to an earlier result. |
+| [Pick a first issue](https://github.com/farilyaz/MathProofs/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) | A focused edit or test with instructions for checking it. |
 
-The **[contributor guide](CONTRIBUTING.md)** includes four quick checks, expected results and instructions for your first pull request.
+[Send feedback without a pull request](https://github.com/farilyaz/MathProofs/issues/new?template=research-feedback.yml) · [Open your first pull request](CONTRIBUTING.md#submit-a-change)
 
 ## Verify a result
 

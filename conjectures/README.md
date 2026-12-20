@@ -4,7 +4,7 @@
 
 This directory includes completed arguments, finite checks and proposed projects. Each link opens the notes for that problem. The [results summary](../README.md#solved) lists the claims established here.
 
-[Jump to numbered Erdős problems](#numbered-erdős-problems)
+[Combinatorics](#combinatorics-and-order-theory) · [Roots and probability](#polynomial-roots-and-probability) · [Sequences](#recursive-sequences-and-valuations) · [Graphs](#graph-theory) · [Erdős problems](#numbered-erdős-problems)
 
 ## Combinatorics and order theory
 
