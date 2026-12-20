@@ -1,7 +1,7 @@
 {
   "seed": 20261204,
   "full_limit": 180,
-  "next_index": 41629,
+  "next_index": 41630,
   "full_counts": 14352,
   "largest_dimension": 2541972,
   "largest_alphabet": 65497,
@@ -1265,7 +1265,8 @@
     "3943": 1,
     "21517": 1,
     "3221": 1,
-    "58189": 1
+    "58189": 1,
+    "2003": 1
   },
   "leading_only": 900
 }
