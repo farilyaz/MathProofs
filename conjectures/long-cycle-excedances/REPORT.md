@@ -43,7 +43,7 @@ At $(n,k)=(8,4)$ the previous gamma row is $1+52y+136y^2$ and the product in the
 
 ## Exact computation
 
-The search compared two coefficient formulas throughout the grid. One inserts the largest label or adds its $k$-cycle. The other removes the whole cycle containing that label, sums over all its possible lengths, and obtains its weight from the explicit alternating-sum formula for Eulerian numbers. The two cycle coefficient constructions were checked through size 55. Brute-force enumeration additionally reproduced 21 rows through size 8.
+The search compared two coefficient formulas throughout the grid. One inserts the largest label or adds its $k$-cycle. The other removes the whole cycle containing that label, sums over all its possible lengths, and obtains its weight from the explicit alternating-sum formula for Eulerian numbers. The two cycle coefficient constructions were checked through size 55. Brute-force enumeration additionally reproduced 21 rows through size 8. That brute-force cross-check is available on its own as a standard-library-only script, including the transitions at $n=2k$ for $(n,k)=(6,3)$ and $(8,4)$: `python3 conjectures/long-cycle-excedances/verify_direct.py`.
 
 Each consecutive gamma pair passed a positive-definite integer Bézout check. The polynomial in the original excedance variable, divided by its common factor $t$, was checked directly on all pairs with later index at most 16 and on three selected pairs at the upper boundary. The source code records the checked range for each cutoff. All arithmetic that decides a verdict is exact. [Verifier](verify.py) · [Recorded coverage](results.json) · [Bézout certificate used by the verifier](../set-partition-polynomials/THEORY.md)
 
