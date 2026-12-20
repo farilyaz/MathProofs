@@ -54,6 +54,7 @@ These arguments are open for independent review. [Send a correction or earlier r
 
 | Draft | Claim under review |
 | :--- | :--- |
+| **[Zagier’s sequence B](conjectures/zagier-b/README.md)** | Signed analytic interpolation for every prime $p\ge5$. At $p=5$ a single series cannot interpolate $B_{5^r}$. [Check the obstruction](conjectures/zagier-b/verify.py) |
 | **[Cooper’s s₇](conjectures/cooper-s7/README.md)** | For every prime $p\ge7$, one analytic function interpolates each tower $s_7(mp^r)$. [Check the boundary cases](conjectures/cooper-s7/verify.py) |
 | **[Fourth powers of binomial coefficients](conjectures/fourth-powers/README.md)** | A single analytic function interpolates each prime-power tower of Cooper’s $s_{10}$ for every odd prime. [Check the reduction](conjectures/fourth-powers/check_reduction.py) |
 | **[Apéry numbers for ζ(2) · Zagier’s D](conjectures/apery-zeta-two/README.md)** | A single analytic function interpolates each prime-power tower for every odd prime. This addresses the D case of Blanco Gómez’s conjecture. [Residue checks](conjectures/apery-zeta-two/verify.py) · [Reduction checks](conjectures/apery-zeta-two/check_reduction.py) |

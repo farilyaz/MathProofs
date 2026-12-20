@@ -25,6 +25,7 @@ This directory includes completed arguments, finite checks and proposed projects
 
 ## Recursive sequences and valuations
 
+- [Signed analytic interpolation for Zagier’s sequence B (proof draft)](zagier-b/README.md)
 - [Cooper’s s₇ and its two auxiliary sums (proof draft)](cooper-s7/README.md)
 - [Fourth powers of binomial coefficients · Cooper’s s₁₀ (proof draft)](fourth-powers/README.md)
 - [Apéry numbers for ζ(2) · Zagier’s D (proof draft)](apery-zeta-two/README.md)
