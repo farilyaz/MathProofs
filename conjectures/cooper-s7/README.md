@@ -9,7 +9,7 @@ $y=-1$, then cancels to order two.
 
 ## Claim
 
-For every prime $p\ge7$ and integer $m\ge1$, there is a series
+For every prime $p\ge5$ and integer $m\ge1$, there is a series
 $\Phi_m\in\mathbb Z_p[[z]]$ satisfying, for all $r\ge0$,
 
 $$
@@ -115,27 +115,33 @@ $$
 
 Here are details ensuring convergence after all divisions. Expand each
 $F_t$ into layers indexed by $j\ge0$ of degree at most $2j$ and
-coefficient valuation at least $j/2$. For the finite unit factors and
+coefficient valuation at least $2j/3$. For the finite unit factors and
 their reciprocals just count powers of $p$ in the linear terms. For
 $U(x)$ expand its logarithm by summing $\log(1+pq/a)$ over
-$1\le a<p$ and $0\le q<x$. Layer $j\ge1$ has degree at most $j+1$
-and valuation at least
+$1\le a<p$ and $0\le q<x$. Layer $j\ge1$ has degree at most $j+1$.
+Summing falling factorials of degree $l$ divides by $l+1$, so a lower
+bound for its valuation is
 
 $$
-j-v_p(j)-\lfloor\log_p(j+1)\rfloor\ge 2j/3.
+j-v_p(j)-\lfloor\log_p(j+1)\rfloor+
+v_p\left(\sum_{a=1}^{p-1}a^{-j}\right).
 $$
 
-Indeed summing falling factorials of degree $l$ divides by $l+1$,
-and both losses are at most $j/6$ since $p\ge7$. Exponentiation of
-the signed sum of logarithms costs at most $j/6$ more in layer $j$
-by the factorial bound. This also gives the backward extension by
+This is at least $2j/3+1/4$. For $1\le j\le9$ the bound without
+the final summand suffices except at $j=p=5$, where the inverse
+power sum vanishes modulo 5. For $j\ge10$ use
+$2\lfloor\log_5(j+1)\rfloor\le j/3-1/4$, checking the first value
+in each logarithmic interval. In the exponential a product of $l$
+logarithm layers gains $l/4$ beyond $2j/3$ at total index $j$,
+covering $v_p(l!)\le l/4$.
+This also gives the backward extension by
 the polynomial summation identity. All substitutions are integral linear.
 
 In $f_i$ the $t=0$ multiplier is $L$, $kL$ or $pk^2L$. At $t=h$
 it contains $(k-y)^2$, and at other positive digits it has an extra
 factor $p$. Counting any additional $pk$ factors in the layer index,
-the degree is at most $2j+3$ with valuation at least $j/2$.
-For $j\ge1$ reduction costs at most $2j/6$ by
+the degree is at most $2j+3$ with valuation at least $2j/3$.
+For $j\ge1$ reduction costs at most $2j/4$ by
 $v_p((2j+1)!)\le 2j/(p-1)$. Thus every positive layer vanishes
 modulo $p$ after reduction and both outputs converge on a bidisc of
 radius $p^{1/24}$. This justifies summation, evaluation and reduction
@@ -238,9 +244,9 @@ Run [the checker](verify.py) from the repository root with Python 3.10+.
 python3 -B conjectures/cooper-s7/verify.py
 ```
 
-It compares 100 vectors with direct sums, checks 3,792 digit identities
-including the odd boundary, and tests 225 differences at primes
-7, 11, 13 and 17. For forward shift $E$ the test requires
+It compares 100 vectors with direct sums, checks 4,187 digit identities
+including the odd boundary, and tests 360 differences at primes
+5, 7, 11, 13 and 17. For forward shift $E$ the test requires
 
 $$
 \prod_{b=0}^{q-1}(E-p^b)V_r\equiv0

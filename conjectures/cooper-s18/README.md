@@ -11,7 +11,7 @@ of the resulting matrix.
 
 ## Claim
 
-Let $p\ge7$ be prime and $\chi=1$ for $p\equiv1\pmod3$ and $-1$
+Let $p\ge5$ be prime and $\chi=1$ for $p\equiv1\pmod3$ and $-1$
 otherwise. For every positive integer $m$ there are power series over
 $\mathbb Z_p$ with
 
@@ -161,23 +161,29 @@ each pivot is used at most once. Total degree does not increase because
 the highest homogeneous terms of each difference cancel.
 
 Expand $H_t$ in layers $q\ge0$ with degree at most $2q$ and
-coefficient valuation at least $q/2$. Indeed, in
-$\log U(z)$ the layer from the $q$-th power in $\log(1+pa/u)$,
-summed over $0\le a<z,1\le u<p$, has degree at most $q+1$ and
-valuation at least $q-v_p(q)-\lfloor\log_p(q+1)\rfloor\ge2q/3$.
-Summing falling factorials divides by at most the index plus one.
-Exponentiation costs at most $q/6$ by the factorial bound.
+coefficient valuation at least $2q/3$ by the
+[unit factorial estimate for primes at least five](../cooper-s7/README.md#3-polynomial-reduction-and-convergence).
 The remaining unit factors and reciprocals use geometric expansions.
 
 In (1) write $p^3(x+t/p)^i=p^{3-i}(px+t)^i$, counting powers
-of $px$ in the layers. After multiplication by $d$ the degree in
-layer $q$ is at most $2q+8$. For the divisions use the sharper degree in $k$ alone.
-The table gives $k$-degree at most five in each cleared multiplier
-before inserting the layers, so the largest pivot is at most $2q+3$.
-For $q=0,1$ all pivots are units. At $q=2$ the input valuation
-is at least two (there is no loss in the logarithm or exponential
-through degree two), and at most one digit is lost. For $q\ge3$
-the net valuation is at least $q/2-(2q+2)/6>0$ and grows linearly.
+of $px$ in the layers. After multiplication by $d$ the total degree
+in layer $q$ is at most $2q+8$. For the divisions use the degree in
+$k$ alone. The table gives $k$-degree at most five in each cleared
+multiplier before inserting the layers, so the largest pivot is at
+most $2q+3$. The following bounds include $p=5$.
+
+- At $q=0$ only the pivot 3 can occur.
+- At $q=1$ the extra linear factors raise the degree to at most six,
+  so their odd part still has degree at most five. A quadratic layer
+  can come only from the first logarithm layer of the unit factorials.
+  Its valuation is at least two since the sum of inverses of nonzero
+  residues vanishes modulo $p$. This covers a possible division by 5
+  and leaves at least one digit.
+- At $q=2,3$ the valuation is at least two and the odd pivots through
+  nine lose at most one digit for any fixed prime $p\ge5$.
+- For $q\ge4$ the net valuation is at least $2q/3-(2q+2)/4>0$
+  and grows linearly.
+
 Thus the reduced numerators are integral analytic
 series on a disc of radius greater than one. Only layer zero matters
 modulo $p$. The same estimates allow specialization and odd reduction
@@ -328,9 +334,9 @@ Run [the checker](verify.py) from the repository root with Python 3.10+.
 python3 -B conjectures/cooper-s18/verify.py
 ```
 
-At primes 7, 11, 13, 17 and 19 it checks 4,774 positive-digit identities,
-including 228 nonzero fine terms with zero left coarse term. It checks
-100 reflected sums, 134 inverse congruences and 80 signed differences.
+At primes 5, 7, 11, 13, 17 and 19 it checks 5,082 positive-digit identities,
+including 243 nonzero fine terms with zero left coarse term. It checks
+100 reflected sums, 144 inverse congruences and 104 signed differences.
 For coordinate $i=0,1$ the operator
 $(E-\chi^i)\prod_{a=1}^{h-1}(E^2-p^{2a})$ kills lower degrees.
 The valuation bound at level $r$ is $hr+h(h-1)$ plus one except

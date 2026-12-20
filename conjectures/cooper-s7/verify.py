@@ -102,13 +102,13 @@ if __name__ == "__main__":
             raise ArithmeticError(n)
     print("100 vectors agree with direct binomial sums.")
     print(
-        sum(check_digits(p, n) for p in (7, 11, 13, 17) for n in range(1, 16)),
+        sum(check_digits(p, n) for p in (5, 7, 11, 13, 17) for n in range(1, 16)),
         "digit identities checked.",
     )
     print(
         sum(
             differences(p, m, last)
-            for p, last in [(7, 4), (11, 3), (13, 3), (17, 2)]
+            for p, last in [(5, 5), (7, 4), (11, 3), (13, 3), (17, 2)]
             for m in (1, 2, 3)
         ),
         "finite differences checked.",
