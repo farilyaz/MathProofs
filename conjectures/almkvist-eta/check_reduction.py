@@ -41,6 +41,8 @@ def split(j, f):
 def check():
     require_zero(D - N.subs(k, y - k))
     pairs = [(split(j, S.One), split(j, k - y / 2)) for j in range(5)]
+    for (c, _), numerator in zip(pairs, (0, -25, 0, 25, 0)):
+        require_zero(2 * c[2].subs(y, 0) - numerator)
     for h in range(1, 5):
         p = 5 * m + h
         eps = 1 if h in [1, 4] else -1

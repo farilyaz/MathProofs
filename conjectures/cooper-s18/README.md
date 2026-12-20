@@ -11,7 +11,7 @@ of the resulting matrix.
 
 ## Claim
 
-Let $p\ge11$ be prime and $\chi=1$ for $p\equiv1\pmod3$ and $-1$
+Let $p\ge7$ be prime and $\chi=1$ for $p\equiv1\pmod3$ and $-1$
 otherwise. For every positive integer $m$ there are power series over
 $\mathbb Z_p$ with
 
@@ -161,19 +161,24 @@ each pivot is used at most once. Total degree does not increase because
 the highest homogeneous terms of each difference cancel.
 
 Expand $H_t$ in layers $q\ge0$ with degree at most $2q$ and
-coefficient valuation at least $7q/10$. Indeed, in
+coefficient valuation at least $q/2$. Indeed, in
 $\log U(z)$ the layer from the $q$-th power in $\log(1+pa/u)$,
 summed over $0\le a<z,1\le u<p$, has degree at most $q+1$ and
-valuation at least $q-v_p(q)-\lfloor\log_p(q+1)\rfloor\ge4q/5$.
+valuation at least $q-v_p(q)-\lfloor\log_p(q+1)\rfloor\ge2q/3$.
 Summing falling factorials divides by at most the index plus one.
-Exponentiation costs at most $q/10$ by the factorial bound.
+Exponentiation costs at most $q/6$ by the factorial bound.
 The remaining unit factors and reciprocals use geometric expansions.
 
 In (1) write $p^3(x+t/p)^i=p^{3-i}(px+t)^i$, counting powers
 of $px$ in the layers. After multiplication by $d$ the degree in
-layer $q$ is at most $2q+8$. For $q=0,1$ all pivots are units.
-For $q\ge2$ the net valuation is at least $7q/10-(2q+5)/10>0$
-and grows linearly. Thus the reduced numerators are integral analytic
+layer $q$ is at most $2q+8$. For the divisions use the sharper degree in $k$ alone.
+The table gives $k$-degree at most five in each cleared multiplier
+before inserting the layers, so the largest pivot is at most $2q+3$.
+For $q=0,1$ all pivots are units. At $q=2$ the input valuation
+is at least two (there is no loss in the logarithm or exponential
+through degree two), and at most one digit is lost. For $q\ge3$
+the net valuation is at least $q/2-(2q+2)/6>0$ and grows linearly.
+Thus the reduced numerators are integral analytic
 series on a disc of radius greater than one. Only layer zero matters
 modulo $p$. The same estimates allow specialization and odd reduction
 after removal of a fixed linear factor at a root, using exact polynomial
@@ -323,9 +328,9 @@ Run [the checker](verify.py) from the repository root with Python 3.10+.
 python3 -B conjectures/cooper-s18/verify.py
 ```
 
-At primes 11, 13, 17 and 19 it checks 4,312 positive-digit identities,
-including 206 nonzero fine terms with zero left coarse term. It checks
-100 reflected sums, 120 inverse congruences and 64 signed differences.
+At primes 7, 11, 13, 17 and 19 it checks 4,774 positive-digit identities,
+including 228 nonzero fine terms with zero left coarse term. It checks
+100 reflected sums, 134 inverse congruences and 80 signed differences.
 For coordinate $i=0,1$ the operator
 $(E-\chi^i)\prod_{a=1}^{h-1}(E^2-p^{2a})$ kills lower degrees.
 The valuation bound at level $r$ is $hr+h(h-1)$ plus one except

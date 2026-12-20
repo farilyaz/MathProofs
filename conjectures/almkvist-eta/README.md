@@ -10,7 +10,7 @@ of the prime modulo **five**.
 
 ## Statement and coordinates
 
-Let $p\ge11$ be prime, and set $\chi=1$ for $p\equiv1,4\pmod5$
+Let $p\ge7$ be prime, and set $\chi=1$ for $p\equiv1,4\pmod5$
 and $\chi=-1$ for $p\equiv2,3\pmod5$. For every positive integer
 $m$ there are series over $\mathbb Z_p$ satisfying
 
@@ -19,8 +19,8 @@ $$
 $$
 
 with norms bounded independently of $m$ on a common closed disc
-of radius greater than one. We do not claim that the sign term must
-be nonzero. No prime below 11 is needed for this statement.
+of radius greater than one. At $m=1$ the sign term is necessary for both $p=7$ and $p=13$
+(Section 5).
 
 For positive integers $y$ put $x=k-y/2$ and
 
@@ -119,9 +119,11 @@ same index. The total degree after clearing $d$ is at most $2q+12$,
 since $A L_{\le j}dU_j$ and its companion have degree at most 11.
 The leading homogeneous terms of a difference cancel, so reduction
 never increases the total degree. Pivots are even integers through
-at most $2q+9$. At $q=0,1$ they are units even at 11. At $q\ge2$
-the loss is at most $(2q+9)/10$ by the factorial bound, strictly less
-than $7q/10$ and leaving linear growth. The reduced numerators are
+at most $2q+9$. For $q\le2$ these even pivots are below $2p$.
+For $q\ge3$ their product divides
+$2^b b!$ with $b=\lfloor(2q+9)/2\rfloor$. Thus the valuation loss
+is at most $(2q+9)/12$, strictly less than $q/2$ and leaving linear
+growth even at seven. The reduced numerators are
 therefore integral on the unit disc and analytic on a larger one.
 Only layer zero matters modulo $p$.
 
@@ -239,6 +241,91 @@ product gives $V(mp^r)=L(p^r)J^r v$ in the limit. Separating the
 first two coordinates of $v$ from the third and multiplying the first
 output by $-5/3$ yields the asserted pair.
 
+## 5. Detecting the alternating term
+
+Suppose $p\equiv2,3\pmod5$ and $m=1$. Write $[z^j]$ for coefficient
+extraction. The sign component of the first sequence satisfies
+
+$$
+[z^3]\Psi_1\equiv -p^3\sum_{p/5<t<2p/5}t^{-3}\pmod{p^4}.
+$$
+
+In particular the residues of $[z^3]\Psi_1/p^3$ are 6 modulo 7 and
+8 modulo 13. The original conjecture allows two series. This computation
+shows why one cannot always replace them by a single one.
+
+### Computing the cubic coefficient
+
+Use the original coordinates $(X_1,X_3,X_5)$, with rows and columns
+indexed by $1,3,5$. Let $w(z)$ be the alternating vector series in
+these coordinates, obtained by undoing the change of basis in Section 4.
+Then $M(z)w(z)=-w(pz)$ near zero by the product relation, and
+$w(0)=(0,0,v_3/50)^t$, where $v_3$ is the last coordinate of $v$
+in Section 4. To evaluate it modulo $p$, all transitions after the
+first are $J$ modulo $p$, so $v_3\equiv -V_3(p)$. Using
+$X(1)=(-3,-3/4,-3/16)^t$ and the second row of the table in Section 3
+at $y=1$ gives $X_5(p)\equiv-18/125$, hence $v_3\equiv6/5$.
+
+Both off-diagonal entries in the first row of $M$ vanish to order at
+least three. For column five this follows from the scaling $y^3$.
+For column three the factor is $y^2$ and the remaining coefficient
+vanishes at zero. Indeed $P_1(0,k)$ is $k$ plus terms divisible by
+$k^4$, as are the differences at zero. Thus $w_1$ starts in degree
+at least three by comparing coefficients in $M(z)w(z)=-w(pz)$,
+since $M_{11}(0)=1$ and $1+p^a$ is a unit for $a>0$. It follows that
+
+$$
+(1+p^3)[z^3]\Psi_1=\frac{v_3}{30}[y^3]M_{15}(y),
+$$
+
+using $\Psi_1=-5w_1/3$. For the right side specialize the unscaled
+first row at zero in (1). Digit zero gives only $k$. At positive digits
+the input is $p^3 B_j[(pk+t)^{-3}]$. After division by $p^3$,
+modulo $p$ only $t^{-3}B_j[1]$ survives by the estimates in Section 2.
+The fifth coefficients of $C_j$ at zero in order $j=0,\ldots,4$ are
+$0,-25/2,0,25/2,0$, by the same two polynomial reductions as in
+Section 3. Pairing $t$ with $p-t$ now gives the stated formula.
+
+If any single series at zero interpolated the tower even eventually,
+its restrictions to even and odd indices would agree respectively
+with $\Phi_1+\Psi_1$ and $\Phi_1-\Psi_1$. Uniqueness on each subsequence
+accumulating at zero would force $\Psi_1=0$. Thus a nonzero residue
+in the formula suffices to exclude any such series.
+
+### A second test using only the first six levels and a coefficient bound
+
+The first row of $M$ is $(1,0,0)$ modulo $p^3$ as a formal series at
+zero. Positive digits already have the explicit factor $p^3$ and
+Section 2 applies after removing it. For digit zero consider $x(H_0-1)$.
+The logarithm layers 1 and 2 of the unit factorials have valuation
+at least three since $\sum_{a=1}^{p-1}a^{-2}\equiv0\pmod p$ and
+$\sum_{a=1}^{p-1}a^{-1}\equiv0\pmod{p^2}$ by pairing $a,p-a$.
+Layers 3 through 7 of the logarithm have valuation at least three
+by power summation. Exponentiation preserves this bound through
+layer 7, and no even pivot through $2q-2$ in these layers is a
+multiple of $p$. For $q\ge8$ the bound $q/2-(q-1)/6\ge 3$
+applies since the $k$-degree is at most $2q+1$.
+This proves the row congruence. It persists in the inverse and in
+the products in Section 4, as the coordinate change preserves the
+first coordinate. All positive degree coefficients of $\Phi_1$ and
+$\Psi_1$ are therefore divisible by $p^3$.
+
+Let $E$ shift $r$ forward and $D=\prod_{a=0}^4(E-p^a)$. If one series
+sufficed, uniqueness as above would identify it with $\Phi_1$ on
+every level. Then $D$ at level zero would give a multiple of $p^{13}$,
+as each degree at least five contributes $3+0+1+2+3+4$ powers or more.
+In fact the defining binomial sums give
+
+| $p$ | $D\eta(p^r)$ at $r=0$ modulo $p^{13}$ |
+| --- | --- |
+| 7 | $2\cdot7^{12}$ |
+| 13 | $10\cdot13^{12}$ |
+
+These residues also match the cubic formula. The factor on the
+alternating cubic is $-2p^9$ modulo $p^{10}$, while the alternating
+degrees from four onward contribute at least $3+0+1+2+3+4$ powers.
+The finite data alone would not rule out polynomial interpolation.
+
 ## Replay
 
 From the repository root run the first check with standard Python 3.10+
@@ -250,10 +337,14 @@ uv run --no-project --with sympy python -B conjectures/almkvist-eta/check_reduct
 ```
 
 The [integer checker](verify.py) compares 100 terms with the recurrence,
-checks 4,312 digit identities including 224 cases where the left coarse
-term vanishes but the fine term survives, and tests 120 inverse relations
-and 96 signed differences. Since $L(z)\equiv G(mz)J\pmod p$,
+checks 4,774 digit identities including 248 cases where the left coarse
+term vanishes but the fine term survives, and tests 134 inverse relations
+and 120 signed differences. Since $L(z)\equiv G(mz)J\pmod p$,
 the operator $(E-J_{ii})\prod_{a=1}^{h-1}(E^2-p^{2a})$ for forward
 shift $E$ on coordinate $i$ at level $r$ gives valuation at least
 $hr+h(h-1)$, plus one in the first two coordinates or for $h>2$.
-Neither checker verifies the analytic convergence argument.
+The sign check evaluates the left arm modulo $p^{13+r}$ and divides
+by $p^r$ only at the end, maintaining the valuation separately from
+the unit part at each step. It compares the fifth difference with the
+predicted cubic at 7 and 13. Neither checker verifies the analytic
+convergence argument.

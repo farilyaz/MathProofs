@@ -165,9 +165,9 @@ def check_tower(p, m, last):
 
 
 if __name__ == "__main__":
-    for p in [11, 13, 17, 19]:
+    for p in [7, 11, 13, 17, 19]:
         print(p, test_digits(p))
-    for p in (11, 13, 17, 19):
+    for p in (7, 11, 13, 17, 19):
         chi = 1 if p % 3 == 1 else -1
         for m in range(1, 2 * p + 1):
             a, b = vec(m)
@@ -175,7 +175,7 @@ if __name__ == "__main__":
             diff = a + 3 * b + F(8 * m, 3) * c - chi * (4 * m + 1) * (c + 3 * d)
             if diff.denominator % p == 0 or diff.numerator % p:
                 raise ArithmeticError((p, m))
-    print("120 inverse matrix checks passed.")
+    print("134 inverse matrix checks passed.")
     for n in range(1, 101):
         full = tuple(
             sum(S(n, k) * F(n - 2 * k, n) ** i for k in range(n + 1)) * F(3, 2)
@@ -185,7 +185,7 @@ if __name__ == "__main__":
             raise ArithmeticError(n)
     print("100 reflected sums passed.")
     print(
-        sum(check_tower(p, m, 3) for p in (11, 13, 17, 19) for m in (1, 2)),
+        sum(check_tower(p, m, 3) for p in (7, 11, 13, 17, 19) for m in (1, 2)),
         "signed differences passed.",
     )
     row = [residue(11, 11**j, 10 + j) for j in range(2, 6)]

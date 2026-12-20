@@ -117,7 +117,60 @@ def tower(p, m, last):
     return count
 
 
+def eta_residue(p, j):
+    """Left-arm sum modulo p^13. Carry j extra digits until division by n."""
+    h = 13 + j
+    n = p**j
+    mod = p**h
+    unit = 1
+    power = 0
+
+    def update(a, b):
+        nonlocal unit, power
+        while a % p == 0:
+            a //= p
+            power += 1
+        while b % p == 0:
+            b //= p
+            power -= 1
+        unit = unit * a * pow(b, -1, mod) % mod
+
+    for i in range(1, n + 1):
+        update(3 * n + i, i)
+    update(5, 4)
+    total = 0
+    for k in range(n // 5 + 1):
+        if power < 0:
+            raise ArithmeticError(k)
+        total = (total + unit * p**power * (n - 2 * k)) % mod
+        if k < n // 5:
+            update(
+                -((n - k) ** 3) * prod(n - 5 * k - i for i in range(5)),
+                (k + 1) ** 3 * prod(4 * n - 5 * k - i for i in range(1, 6)),
+            )
+    value, rem = divmod(total, n)
+    if rem:
+        raise ArithmeticError((p, j))
+    return value
+
+
+def sign_check(p, expected):
+    row = [eta_residue(p, j) for j in range(6)]
+    print(p, "six residues:", row)
+    for j in range(4):
+        if row[j] != (-F(5, 3) * vec(p**j)[0]) % p**13:
+            raise ArithmeticError((p, j))
+    for i in range(5):
+        row = [(y - p**i * x) % p**13 for x, y in zip(row, row[1:])]
+    cubic = -sum(pow(t, -3, p) for t in range(p // 5 + 1, 2 * p // 5 + 1)) % p
+    if not cubic or (-2 * cubic) % p != expected or row != [expected * p**12]:
+        raise ArithmeticError((p, cubic, row))
+    print(p, "alternating cubic divided by p^3 modulo p:", cubic)
+
+
 if __name__ == "__main__":
+    sign_check(7, 2)
+    sign_check(13, 10)
     a, b = 0, 1
     for n in range(100):
         a, (b, r) = (
@@ -129,7 +182,7 @@ if __name__ == "__main__":
         if r or b != F(-5, 3) * vec(n + 1)[0]:
             raise ArithmeticError(n)
     print("100 recurrence checks passed.")
-    for p in (11, 13, 17, 19):
+    for p in (7, 11, 13, 17, 19):
         print(p, test_digits(p))
         print(sum(tower(p, m, 3) for m in (1, 2)), "signed differences.")
         for m in range(1, 2 * p + 1):

@@ -5,7 +5,7 @@
 **Proposed resolution under review.** Eight cases have arguments in
 Roberto Blanco Gómez’s preprints. Seven further arguments are drafts in
 this repository. Taken together they would establish the interpolation
-conjecture for all fifteen sequences for every prime $p\ge11$.
+conjecture for all fifteen sequences for every prime $p\ge7$.
 The numerical checks do not establish this conclusion by themselves.
 
 ## What the conjecture asks
@@ -46,15 +46,18 @@ at 2 and 3. The prime column gives the range claimed in each draft.
 | [Zagier F](../conjectures/zagier-f/README.md) | $p\ge5$ | Modulo three | Exterior determinant in Section 3 and comparison with C in Section 7. |
 | [Cooper s₇](../conjectures/cooper-s7/README.md) | $p\ge7$ | Single | Boundary term at odd indices and divisibility at $y=-1$. |
 | [Cooper s₁₀](../conjectures/fourth-powers/README.md) | $p\ge3$ | Single | Cancellation at all fractional parameters $j/4$. |
-| [Cooper s₁₈](../conjectures/cooper-s18/README.md) | $p\ge11$ | Modulo three | Rank of the residue at $y=-1/4$ and the analytic inverse. |
-| [Almkvist–Zudilin η](../conjectures/almkvist-eta/README.md) | $p\ge11$ | Modulo five | Two simultaneous intersections at $y=-2/3$ and the determinant in Section 4. |
+| [Cooper s₁₈](../conjectures/cooper-s18/README.md) | $p\ge7$ | Modulo three | Rank of the residue at $y=-1/4$ and the analytic inverse. |
+| [Almkvist–Zudilin η](../conjectures/almkvist-eta/README.md) | $p\ge7$ | Modulo five | Two simultaneous intersections at $y=-2/3$ and the determinant in Section 4. |
 
 The signed formulas allow a zero second series. The drafts give separate
 arguments that a single series cannot suffice for $B(5^r)$, $F(5^r)$
-and $s_{18}(11^r)$. Those arguments use the coefficient bounds as
-well as the finite calculations. No necessity claim is made for $\eta$.
+$s_{18}(11^r)$, $\eta(7^r)$ and $\eta(13^r)$. Those arguments use the
+coefficient bounds as well as the finite calculations. For η there is
+also an [explicit formula for the alternating cubic](../conjectures/almkvist-eta/README.md#5-detecting-the-alternating-term).
 
 ## Reproduce the finite checks
+
+[GitHub Actions](https://github.com/farilyaz/MathProofs/actions/workflows/verify-sporadic.yml) runs the finite checks when a draft or its verification code changes.
 
 From the repository root with [uv](https://github.com/astral-sh/uv) run
 

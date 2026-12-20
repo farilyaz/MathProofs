@@ -1,0 +1,38 @@
+name: Replay sporadic sequence checks
+
+on:
+  push:
+    branches: [main]
+    paths: &sporadic_paths
+      - .github/workflows/verify-sporadic.yml
+      - scripts/check_sporadic.py
+      - catalog/SPORADIC_TOWERS.md
+      - conjectures/almkvist-eta/**
+      - conjectures/apery-zeta-two/**
+      - conjectures/cooper-s7/**
+      - conjectures/cooper-s18/**
+      - conjectures/fourth-powers/**
+      - conjectures/zagier-b/**
+      - conjectures/zagier-f/**
+  pull_request:
+    branches: [main]
+    paths: *sporadic_paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  finite-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install the symbolic algebra dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/sporadic"
+          "$RUNNER_TEMP/sporadic/bin/python" -m pip install --only-binary=:all: sympy==1.14.0 mpmath==1.3.0
+      - name: Run the integer and symbolic checks
+        run: '"$RUNNER_TEMP/sporadic/bin/python" -B scripts/check_sporadic.py'
