@@ -27,6 +27,7 @@ This directory includes completed arguments, finite checks and proposed projects
 
 - [Zagier’s sequence F and the two Franel transforms (proof draft)](zagier-f/README.md)
 - [Signed analytic interpolation for Zagier’s sequence B (proof draft)](zagier-b/README.md)
+- [Cooper’s s₁₈ and signed interpolation (proof draft)](cooper-s18/README.md)
 - [Cooper’s s₇ and its two auxiliary sums (proof draft)](cooper-s7/README.md)
 - [Fourth powers of binomial coefficients · Cooper’s s₁₀ (proof draft)](fourth-powers/README.md)
 - [Apéry numbers for ζ(2) · Zagier’s D (proof draft)](apery-zeta-two/README.md)

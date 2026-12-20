@@ -83,6 +83,8 @@ For **m cars** and **n spaces**, the [half-density proof](../conjectures/parking
 
 **[Zagier’s sequence B](../conjectures/zagier-b/README.md)** (proof draft). Section 4 computes the sign by pairing residue classes. Section 6 proves that one series cannot suffice for the powers of five. [Integer checks](../conjectures/zagier-b/verify.py)
 
+**[Cooper’s s₁₈](../conjectures/cooper-s18/README.md)** (proof draft). Section 2 splits a fine term between neighboring indices. Sections 4–5 remove poles in the inverse matrix. [Exact checks](../conjectures/cooper-s18/verify.py)
+
 **[Cooper’s s₇](../conjectures/cooper-s7/README.md)** (proof draft). Section 2 includes the extra term at odd indices. Section 4 removes the apparent double pole at $y=-1$. [Exact checks](../conjectures/cooper-s7/verify.py)
 
 **[Fourth powers of binomial coefficients](../conjectures/fourth-powers/README.md)** (proof draft). Sections 3–4 address cancellation at fractional parameters. Section 5 constructs the interpolating series. [Integer checks](../conjectures/fourth-powers/verify.py) · [Reduction checks](../conjectures/fourth-powers/check_reduction.py)
