@@ -22,14 +22,13 @@ def main():
 
     print("SymPy", sympy.__version__, flush=True)
     for topic in TOPICS:
-        for name in ("verify.py", "check_reduction.py"):
+        checks = ["verify.py"]
+        if topic in ("almkvist-eta", "apery-zeta-two", "cooper-s18", "fourth-powers"):
+            checks.append("check_reduction.py")
+        if topic == "almkvist-eta":
+            checks.append("check_five.py")
+        for name in checks:
             path = ROOT / topic / name
-            if name == "check_reduction.py" and topic in (
-                "cooper-s7",
-                "zagier-b",
-                "zagier-f",
-            ):
-                continue
             print(f"\n{topic}/{name}", flush=True)
             subprocess.run(
                 [sys.executable, "-B", str(path)], check=True, cwd=path.parent

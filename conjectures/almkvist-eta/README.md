@@ -20,7 +20,7 @@ $$
 
 with norms bounded independently of $m$ on a common closed disc
 of radius greater than one. At $m=1$ the sign term is necessary for both $p=7$ and $p=13$
-(Section 5).
+(Section 5). A [separate finite argument](FIVE.md) rules out one integral series at five.
 
 For positive integers $y$ put $x=k-y/2$ and
 

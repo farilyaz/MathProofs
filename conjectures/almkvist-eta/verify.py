@@ -117,9 +117,9 @@ def tower(p, m, last):
     return count
 
 
-def eta_residue(p, j):
-    """Left-arm sum modulo p^13. Carry j extra digits until division by n."""
-    h = 13 + j
+def eta_residue(p, j, precision=13):
+    """Left-arm sum modulo p^precision. Carry j extra digits until division by n."""
+    h = precision + j
     n = p**j
     mod = p**h
     unit = 1
