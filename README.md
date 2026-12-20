@@ -54,6 +54,7 @@ These arguments are open for independent review. [Send a correction or earlier r
 
 | Draft | Claim under review |
 | :--- | :--- |
+| **[Zagier’s sequence F](conjectures/zagier-f/README.md)** | Two Franel transforms give signed interpolation for every prime $p\ge5$. A single series fails for $F(5^r)$. [Reproduce the calculation](conjectures/zagier-f/verify.py) |
 | **[Zagier’s sequence B](conjectures/zagier-b/README.md)** | Signed analytic interpolation for every prime $p\ge5$. At $p=5$ a single series cannot interpolate $B_{5^r}$. [Check the obstruction](conjectures/zagier-b/verify.py) |
 | **[Cooper’s s₇](conjectures/cooper-s7/README.md)** | For every prime $p\ge7$, one analytic function interpolates each tower $s_7(mp^r)$. [Check the boundary cases](conjectures/cooper-s7/verify.py) |
 | **[Fourth powers of binomial coefficients](conjectures/fourth-powers/README.md)** | A single analytic function interpolates each prime-power tower of Cooper’s $s_{10}$ for every odd prime. [Check the reduction](conjectures/fourth-powers/check_reduction.py) |

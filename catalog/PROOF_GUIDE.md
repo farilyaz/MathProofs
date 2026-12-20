@@ -79,6 +79,8 @@ For **m cars** and **n spaces**, the [half-density proof](../conjectures/parking
 
 ## Number theory
 
+**[Zagier’s sequence F](../conjectures/zagier-f/README.md)** (proof draft). Sections 3–4 pair two solutions of the Franel recurrence. Section 7 obtains the sign from sequence C. Section 8 rules out a single series at five. [Integer checks](../conjectures/zagier-f/verify.py)
+
 **[Zagier’s sequence B](../conjectures/zagier-b/README.md)** (proof draft). Section 4 computes the sign by pairing residue classes. Section 6 proves that one series cannot suffice for the powers of five. [Integer checks](../conjectures/zagier-b/verify.py)
 
 **[Cooper’s s₇](../conjectures/cooper-s7/README.md)** (proof draft). Section 2 includes the extra term at odd indices. Section 4 removes the apparent double pole at $y=-1$. [Exact checks](../conjectures/cooper-s7/verify.py)
