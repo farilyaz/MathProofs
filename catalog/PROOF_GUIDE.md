@@ -79,6 +79,8 @@ For **m cars** and **n spaces**, the [half-density proof](../conjectures/parking
 
 ## Number theory
 
+**[Apéry numbers for ζ(2)](../conjectures/apery-zeta-two/README.md)** (proof draft). Sections 2–3 use a residue sum to cancel the exceptional parameters in the reduction. Sections 4–5 construct the interpolating function. [Exact tests](../conjectures/apery-zeta-two/verify.py) · [Polynomial reduction](../conjectures/apery-zeta-two/check_reduction.py)
+
 **[Interpolation of truncated products](../conjectures/bala-supercongruence/INTERPOLATION.md)** (proof draft). Section 3 reduces moments by summation by parts. Section 5 proves convergence in the alternating case, including the first level. [Level checks](../conjectures/bala-supercongruence/check_levels.py) · [Auxiliary checks](../conjectures/bala-supercongruence/check_states.py)
 
 **[Bala’s product conjecture](../conjectures/bala-supercongruence/PRODUCTS.md)** (proof draft). Sections 2–4 prove the threshold for arbitrary signed products. Section 5 extends the comparison to cutoffs that can cross higher powers of the prime. [Direct checks](../conjectures/bala-supercongruence/check_products.py)

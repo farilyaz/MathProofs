@@ -25,6 +25,7 @@ This directory includes completed arguments, finite checks and proposed projects
 
 ## Recursive sequences and valuations
 
+- [Apéry numbers for ζ(2) · Zagier’s D (proof draft)](apery-zeta-two/README.md)
 - [Bala’s binomial supercongruences · A397436 (proof drafts)](bala-supercongruence/README.md)
 - [Superpolynomial growth of the recursive subset counts A400093](subset-count-growth/README.md)
 - [A smooth oscillation law for Shentu's triangular binary word](triangular-word/README.md)
