@@ -4,6 +4,16 @@
 
 You can contribute by checking a calculation, explaining a proof step, finding an earlier reference or writing code. A precise report is useful even if you haven't found a fix.
 
+## First check
+
+If you already have a checkout, run this from its root with Python 3.10 or newer. No packages or Lean installation are needed.
+
+```sh
+python3 -B scripts/check_quick.py
+```
+
+This checks documentation links, the eight-weight example and 56 small array cases. It stops on the first error. [Report a failed check](https://github.com/farilyaz/MathProofs/issues/new?template=replay.yml) or [send a proof correction](https://github.com/farilyaz/MathProofs/issues/new?template=research-feedback.yml).
+
 ## Pick a starting point
 
 | If you enjoy… | Try this |
@@ -43,6 +53,17 @@ To [report a finding](https://github.com/farilyaz/MathProofs/issues/new?template
 2. Keep each change focused. Put proof notes, code and small witnesses together in `conjectures/<topic>/`. For a new topic, link its README from the [index](conjectures/README.md).
 3. Run `python3 scripts/check_docs.py` from the root to check the main navigation links and topic index. This also runs on every pull request. Run the relevant proof checks and inspect `git diff`. Keep build output, local environments and unrelated search checkpoints out of the commit.
 4. Commit the intended files, push your branch and open a pull request to `farilyaz/MathProofs:main`. Link any related issue and include the commands and outcomes. Documentation changes can describe the links or calculations checked.
+
+For example, after editing the Searles explanation in your fork, review the staged diff before committing.
+
+```sh
+git add conjectures/searles-counterexample/README.md
+git diff --cached
+git commit -m "Explain the Searles comparison between 396 and 402"
+git push -u origin HEAD
+```
+
+[Compare your branch with main](https://github.com/farilyaz/MathProofs/compare) using **compare across forks** and select your branch.
 
 ## What reviewers need
 

@@ -1,0 +1,28 @@
+name: Verification problem
+description: Report a failing command or an unexpected result.
+body:
+  - type: input
+    id: revision
+    attributes:
+      label: Version
+      description: Paste the output of git rev-parse HEAD or link the file you ran.
+  - type: textarea
+    id: commands
+    attributes:
+      label: Commands to reproduce
+      description: Include your starting directory and any setup steps.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual results
+      description: Include the first error or mismatched value. Remove any private information.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Ubuntu 24.04, Python 3.12

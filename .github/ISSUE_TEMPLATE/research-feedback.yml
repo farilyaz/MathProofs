@@ -1,5 +1,5 @@
 name: Research feedback or contribution
-description: Share a replay, report a problem, review a proof, or propose a contribution.
+description: Review a proof, share a successful replay, or propose a contribution.
 body:
   - type: dropdown
     id: kind
@@ -8,7 +8,7 @@ body:
       options:
         - Independent replay
         - Proof question or correction
-        - Verification problem
+        - Earlier publication or attribution
         - Contribution or research idea
     validations:
       required: true
