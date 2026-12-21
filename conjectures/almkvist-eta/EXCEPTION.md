@@ -22,7 +22,7 @@ the claim would settle the prime range for this sequence among $p\ge5$.
 
 **Idea.** Remove a nonzero analytic factor and study the remaining
 normalized sum. Its values force a unique asymptotic series. Poles at
-$5^t/6$ leave a detectable contribution in degrees $4\\cdot5^t-1$,
+$5^t/6$ leave a detectable contribution in degrees $4\cdot 5^t-1$,
 forcing that series to have radius zero.
 
 ## 1. Separating a finite hypergeometric mean
