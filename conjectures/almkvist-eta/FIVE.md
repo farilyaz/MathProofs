@@ -8,8 +8,8 @@ for all $1\le r\le9$. In particular an integral interpolation with the
 quadratic character modulo five cannot cover the prime five. That
 character evaluates to zero at five, so its term vanishes for $r\ge1$.
 
-This leaves open interpolation with nonintegral coefficients, a different
-character or only a sufficiently late tail. Blanco Gómez’s
+The [separate analytic draft](EXCEPTION.md) addresses arbitrary
+coefficients and infinite subsequences, beyond this finite test. Blanco Gómez’s
 [original conjecture](https://aixiv.online/abs/2611.01460) allows finitely
 many exceptional primes and does not require integral coefficients.
 

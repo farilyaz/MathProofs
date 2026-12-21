@@ -26,7 +26,7 @@ def main():
         if topic in ("almkvist-eta", "apery-zeta-two", "cooper-s18", "fourth-powers"):
             checks.append("check_reduction.py")
         if topic == "almkvist-eta":
-            checks.append("check_five.py")
+            checks.extend(["check_five.py", "check_exception.py"])
         for name in checks:
             path = ROOT / topic / name
             print(f"\n{topic}/{name}", flush=True)

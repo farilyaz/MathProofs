@@ -6,9 +6,10 @@
 Roberto Blanco Gómez’s preprints. Seven further arguments are drafts in
 this repository. Taken together they would establish the interpolation
 conjecture for all fifteen sequences for every prime $p\ge7$. At $p=5$ the arguments cover fourteen cases.
-At five, [nine explicit values](../conjectures/almkvist-eta/FIVE.md)
-rule out a single integral series for η. The more general interpolation
-question at five remains open in this work.
+For η the [exceptional prime draft](../conjectures/almkvist-eta/EXCEPTION.md)
+rules out any analytic germ even on an infinite subsequence at five.
+The earlier [nine-point test](../conjectures/almkvist-eta/FIVE.md) only
+excludes a single series with integral coefficients.
 The numerical checks do not establish this conclusion by themselves.
 
 ## What the conjecture asks
@@ -70,7 +71,7 @@ uv run --no-project --with sympy==1.14.0 python -B scripts/check_sporadic.py
 
 With Python 3.10+ and SymPy already installed use
 `python3 -B scripts/check_sporadic.py`. The [runner](../scripts/check_sporadic.py)
-executes 12 scripts and stops on a failed check. The symbolic checks for
+executes 13 scripts and stops on a failed check. The symbolic checks for
 [s₁₈](../conjectures/cooper-s18/check_reduction.py) and
 [η](../conjectures/almkvist-eta/check_reduction.py) retain the level
 as an indeterminate. They verify the algebra used in the reduction.

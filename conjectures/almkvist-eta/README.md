@@ -21,6 +21,9 @@ $$
 with norms bounded independently of $m$ on a common closed disc
 of radius greater than one. At $m=1$ the sign term is necessary for both $p=7$ and $p=13$
 (Section 5). A [separate finite argument](FIVE.md) rules out one integral series at five.
+The [exceptional prime draft](EXCEPTION.md) goes further. For every
+positive $m$ it rules out analytic interpolation of $\eta(m5^r)$ even
+on an infinite subsequence.
 
 For positive integers $y$ put $x=k-y/2$ and
 
