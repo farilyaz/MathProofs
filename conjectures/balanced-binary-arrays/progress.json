@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "additional_polynomials_verified": 2109,
-  "completed_blocks": 423,
+  "additional_polynomials_verified": 2110,
+  "completed_blocks": 424,
   "frontier_state_limit": 1800000,
   "families": {
     "2,5": {
@@ -209,9 +209,9 @@
     },
     "2,3": {
       "baseline_rows": 0,
-      "verified_rows": 423,
-      "rounds": 27,
-      "weakest_at_n": 423
+      "verified_rows": 424,
+      "rounds": 28,
+      "weakest_at_n": 424
     },
     "2,6": {
       "baseline_rows": 0,
@@ -260,5 +260,5 @@
     }
   },
   "verified_witness_available": false,
-  "checkpoint_at_utc": "2026-12-21T06:47:03+00:00"
+  "checkpoint_at_utc": "2026-12-22T12:16:01+00:00"
 }
