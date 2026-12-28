@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "seeded_draws": 7974184,
+  "seeded_draws": 8763096,
   "seed": 720261205,
-  "all_mixtures_certified": 5602791,
-  "individual_rational_tests": 35224839,
+  "all_mixtures_certified": 6156748,
+  "individual_rational_tests": 38749164,
   "by_order_size": {
     "11": {
-      "pairs": 1993568,
-      "all_mixtures_certified": 1482294
+      "pairs": 2190784,
+      "all_mixtures_certified": 1629091
     },
     "12": {
-      "pairs": 1993544,
-      "all_mixtures_certified": 1427783
+      "pairs": 2190784,
+      "all_mixtures_certified": 1568944
     },
     "13": {
-      "pairs": 1993536,
-      "all_mixtures_certified": 1372888
+      "pairs": 2190776,
+      "all_mixtures_certified": 1508387
     },
     "14": {
-      "pairs": 1993536,
-      "all_mixtures_certified": 1319826
+      "pairs": 2190752,
+      "all_mixtures_certified": 1450326
     }
   },
   "verified_witness_available": false,
-  "checkpoint_at_utc": "2026-12-27T12:26:16+00:00"
+  "checkpoint_at_utc": "2026-12-28T12:30:33+00:00"
 }
